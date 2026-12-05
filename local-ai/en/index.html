@@ -265,6 +265,9 @@
     border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;
   }
   .dhint{font-size:12.5px;color:#6f7b87;line-height:1.6;margin-top:10px}
+  .dinfo{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+  .dinfo div{font-size:12.5px;color:#93a0ac;line-height:1.6}
+  .dinfo b{display:block;color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
 
   .rescard{
     background:#04070a;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;
@@ -471,6 +474,12 @@
               On Windows the model has to fit in VRAM to run fast. If it doesn't, part of it runs on the CPU
               and it gets more than 3× slower — the table shows that honestly.
             </p>
+
+            <div class="dinfo">
+              <div><b>How it's calculated</b>4-bit (Q4) file size, 8K context, and only 45–55% of memory bandwidth counting as real speed.</div>
+              <div><b>Human reading speed</b>about 12 tok/s in Korean. Above that line you stop waiting.</div>
+              <div><b>What isn't guaranteed</b>The same machine varies ±30% with quantisation, context length and background load.</div>
+            </div>
           </div>
 
           <div class="rescard" id="dResult" aria-live="polite"></div>
@@ -570,12 +579,12 @@
         <table>
           <thead><tr><th>Memory</th><th>Model</th><th>Size</th><th>Expected speed</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td>8GB</td><td>Qwen3.5 4B</td><td>3.3GB</td><td>~10–20 tok/s</td><td>Summaries, email, everyday chat</td></tr>
-            <tr><td>16GB</td><td><b>Qwen3.5 9B</b></td><td>6.6GB</td><td>~12–25 tok/s</td><td>Long text, translation, code (sweet spot)</td></tr>
-            <tr><td>24–32GB</td><td><b>Qwen3.5 27B</b></td><td>17GB</td><td>~8–18 tok/s</td><td>Contract review, long reports, hard reasoning</td></tr>
-            <tr><td>32GB+ (Mac/GPU)</td><td>Qwen3.5 35B-A3B (MoE)</td><td>19GB</td><td>~20–40 tok/s</td><td>35B-class writing at 3B-class speed</td></tr>
-            <tr><td>64GB</td><td>Qwen3.5 35B</td><td>24GB</td><td>~9–20 tok/s</td><td>Flagship quality, long context</td></tr>
-            <tr><td>128GB</td><td>Qwen3.5 122B</td><td>81GB</td><td>~3–6 tok/s</td><td>Large corpora, agents (slow but capable)</td></tr>
+            <tr><td>8GB</td><td>Qwen3.5 4B</td><td>3.3GB</td><td>~9–20 tok/s</td><td>Summaries, email, everyday chat</td></tr>
+            <tr><td>16GB</td><td><b>Qwen3.5 9B</b></td><td>6.6GB</td><td>~8–22 tok/s</td><td>Long text, translation, code (sweet spot)</td></tr>
+            <tr><td>24–32GB</td><td><b>Qwen3.5 27B</b></td><td>17GB</td><td>~7–15 tok/s</td><td>Contract review, long reports, hard reasoning</td></tr>
+            <tr><td>32GB+ (Mac/GPU)</td><td>Qwen3.5 35B-A3B (MoE)</td><td>19GB</td><td>~16–40 tok/s</td><td>35B-class writing at 3B-class speed</td></tr>
+            <tr><td>64GB</td><td>Qwen3.5 35B</td><td>24GB</td><td>~8–12 tok/s</td><td>Flagship quality, long context</td></tr>
+            <tr><td>128GB</td><td>Qwen3.5 122B</td><td>81GB</td><td>~2–3 tok/s</td><td>Large corpora, agents (slow but capable)</td></tr>
           </tbody>
         </table>
       </div>
@@ -856,17 +865,21 @@
 
   function speed(m, p){
     var v = p.bw / m.active * p.eff;
-    if(m.id === "35ba3b") v = Math.min(v, 90);
+    if(m.id === "35ba3b") v = Math.min(v, 70);
     return v;
   }
 
   function fits(m, p){ return (m.size + p.over) <= p.usable; }
 
-  function rng(v){
+  function rng(v, cap){
     var lo = Math.max(1, Math.round(v*0.8));
     var hi = Math.max(lo+1, Math.round(v*1.15));
+    if(cap) hi = Math.min(cap, hi);
+    if(hi <= lo) hi = lo + 1;
     return lo + "–" + hi;
   }
+
+  function capOf(m){ return (m.id === "35ba3b") ? 70 : null; }
 
   function verdict(v){
     if(v >= 25) return ["v-good","Faster than you can read. Comfortable all day."];
@@ -908,7 +921,7 @@
       rows += '<tr class="' + (isSel ? "sel" : "") + '">' +
               '<td>' + m.name + '</td>' +
               '<td class="num">' + m.size + 'GB</td>' +
-              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? rng(sp) + " tok/s" : "—") + '</td>' +
+              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? rng(sp, capOf(m)) + " tok/s" : "—") + '</td>' +
               '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? "✓" : "✗") + '</td>' +
               '</tr>';
     });
@@ -919,7 +932,7 @@
     html +=
       '<div class="res-top">' +
         '<div class="res-model"><span>Recommended model</span>' + sel.name + '</div>' +
-        '<div class="res-speed"><b>' + rng(v) + '</b><i>tok/s</i><em>estimate · conservative</em></div>' +
+        '<div class="res-speed"><b>' + rng(v, capOf(sel)) + '</b><i>tok/s</i><em>estimate · conservative</em></div>' +
       '</div>' +
       '<div><div class="speedbar"><u style="left:' + pct.toFixed(1) + '%"></u></div>' +
       '<div class="speedscale"><span>1</span><span>10</span><span>20</span><span>30</span><span>45+</span></div></div>' +
@@ -948,7 +961,7 @@
   }
 
   function applyDiag(sel, v, p){
-    oState.diag = sel.name + " · about " + rng(v) + " tok/s";
+    oState.diag = sel.name + " · about " + rng(v, capOf(sel)) + " tok/s";
     if(d.os === "iphone"){
       oState.os = "iphone"; oState.tier = "1";
     } else {
