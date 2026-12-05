@@ -4,7 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>프라이빗 로컬 AI 원스톱 세팅 — 내 맥과 아이폰에서, 구독 없이</title>
-<meta name="description" content="서버 유출 0%, AI 거절 없는 프라이빗 로컬 AI를 맥·PC·아이폰에 세팅해 드립니다. 설치 스크립트 포함, 원격 10분." />
+<meta name="description" content="서버 유출 0%, AI 거절 없는 프라이빗 로컬 AI를 맥·PC·아이폰에 세팅해 드립니다. 내 기기 사양·속도 30초 진단, 설치 스크립트 포함, 원격 10~15분." />
+<link rel="canonical" href="https://yujin0049.github.io/local-ai/" />
+<link rel="alternate" hreflang="ko" href="https://yujin0049.github.io/local-ai/" />
+<link rel="alternate" hreflang="en" href="https://yujin0049.github.io/local-ai/en/" />
+<link rel="alternate" hreflang="x-default" href="https://yujin0049.github.io/local-ai/en/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="내 맥에서 돌리는 AI — 구독도, 검열도, 유출도 없이" />
+<meta property="og:description" content="로컬 AI 원스톱 세팅. 내 기기에서 어느 모델이 몇 tok/s로 도는지 30초 만에 확인하고 신청하세요." />
+<meta property="og:image" content="https://yujin0049.github.io/local-ai/thumb_main.webp" />
+<meta property="og:url" content="https://yujin0049.github.io/local-ai/" />
+<meta name="twitter:card" content="summary_large_image" />
 <style>
   :root{
     --bg:#06080b;
@@ -30,7 +40,7 @@
     overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
+  img{max-width:100%;display:block;height:auto}
   .wrap{width:min(1120px,calc(100% - 44px));margin:0 auto}
   .accent{color:var(--teal)}
   .muted{color:var(--muted)}
@@ -56,16 +66,24 @@
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     background:rgba(6,8,11,.72);border-bottom:1px solid var(--line);
   }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
   .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
-  nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  nav .links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
   nav .links a:hover{color:var(--ink)}
+  nav .right{display:flex;align-items:center;gap:10px}
   nav .cta{
     font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;
-    background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04120f;
+    background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04120f;white-space:nowrap;
   }
-  @media(max-width:820px){nav .links{display:none}}
+  .lang{
+    display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+    border:1px solid var(--line2);border-radius:999px;padding:6px 11px;color:var(--muted);
+    white-space:nowrap;
+  }
+  .lang:hover{color:var(--ink);border-color:var(--line2)}
+  .lang b{color:var(--teal)}
+  @media(max-width:900px){nav .links{display:none}}
 
   /* ── 히어로 ── */
   .hero{padding:76px 0 40px}
@@ -88,7 +106,7 @@
   .btn{
     display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;
     padding:14px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;
-    transition:transform .18s ease,box-shadow .18s ease;
+    transition:transform .18s ease,box-shadow .18s ease;font-family:inherit;
   }
   .btn:hover{transform:translateY(-1px)}
   .btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#03110e;box-shadow:0 10px 30px rgba(34,211,238,.22)}
@@ -98,7 +116,7 @@
 
   .hero-visual{position:relative}
   .hero-visual img{
-    border-radius:22px;border:1px solid var(--line2);
+    border-radius:22px;border:1px solid var(--line2);width:100%;
     box-shadow:0 40px 120px rgba(0,0,0,.75),0 0 0 1px rgba(94,234,212,.06) inset;
   }
   .hero-visual::after{
@@ -226,16 +244,16 @@
   details[open] summary::after{content:"–"}
   details p{margin:0 0 18px;color:#b6c1cc;font-size:14.5px;line-height:1.7}
 
-  /* ── 주문 빌더 ── */
-  .builder{
-    border:1px solid rgba(94,234,212,.28);border-radius:22px;padding:30px;
+  /* ── 진단기 ── */
+  .diag{
+    border:1px solid rgba(94,234,212,.26);border-radius:24px;padding:30px;
     background:
-      radial-gradient(500px 220px at 15% 0%,rgba(94,234,212,.09),transparent 65%),
-      linear-gradient(180deg,#0e151b,#0a0f14);
+      radial-gradient(560px 240px at 88% 0%,rgba(34,211,238,.10),transparent 68%),
+      linear-gradient(180deg,#0d151b,#080c11);
   }
-  .builder-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
+  .diag-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;margin-top:22px}
+  .dctl .field{margin-bottom:16px}
+  .dctl label,.dlabel{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
   .seg{display:flex;gap:8px;flex-wrap:wrap}
   .seg button{
     border:1px solid var(--line2);background:transparent;color:#c3ccd6;border-radius:10px;
@@ -246,6 +264,59 @@
     width:100%;background:#080c11;border:1px solid var(--line2);color:var(--ink);
     border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;
   }
+  .dhint{font-size:12.5px;color:#6f7b87;line-height:1.6;margin-top:10px}
+
+  .rescard{
+    background:#04070a;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .res-model{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .res-model span{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+  .res-speed{text-align:right;line-height:1}
+  .res-speed b{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--teal)}
+  .res-speed i{font-style:normal;font-size:13px;color:var(--muted);margin-left:3px}
+  .res-speed em{display:block;font-style:normal;font-size:11.5px;color:#6f7b87;margin-top:6px}
+  .speedbar{position:relative;height:8px;border-radius:999px;
+    background:linear-gradient(90deg,#ef4444,#f59e0b 34%,#5eead4 68%,#22d3ee);
+    opacity:.9}
+  .speedbar u{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:#fff;
+    box-shadow:0 0 12px rgba(255,255,255,.8);transform:translateX(-50%)}
+  .speedscale{display:flex;justify-content:space-between;font-size:10.5px;color:#5f6b76;margin-top:6px;letter-spacing:.04em}
+  .res-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+  .res-meta div span{color:var(--muted);font-size:11.5px;display:block}
+  .res-meta div b{font-size:13.5px}
+  .res-work{font-size:13px;color:#bcc7d2;line-height:1.6}
+  .res-work b{color:var(--ink);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .res-work ul{margin:0;padding-left:16px}
+  .res-work li{margin-bottom:3px}
+  .verdict{font-size:13px;padding:10px 13px;border-radius:10px;line-height:1.55}
+  .v-good{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.28);color:#bff3e9}
+  .v-mid{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);color:#f6d9a5}
+  .v-bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);color:#f4bcbc}
+  .mtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mtbl th{background:transparent;border-bottom:1px solid rgba(255,255,255,.09);padding:7px 4px;font-size:10.5px;letter-spacing:.08em}
+  .mtbl td{padding:7px 4px;border-bottom:1px dashed rgba(255,255,255,.07);color:#aab6c2}
+  .mtbl tr:last-child td{border-bottom:0}
+  .mtbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mtbl tr.sel td{color:var(--teal)}
+  .mtbl tr.sel td:first-child::before{content:"▸ ";color:var(--teal)}
+  .yes{color:#5eead4}
+  .no{color:#5b6672}
+  .res-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .res-cta .btn{padding:12px 18px;font-size:14px;flex:1;justify-content:center;min-width:150px}
+  @media(max-width:900px){.diag-grid{grid-template-columns:1fr}.diag{padding:22px}.res-meta{grid-template-columns:1fr 1fr}}
+
+  /* ── 주문 빌더 ── */
+  .builder{
+    border:1px solid rgba(94,234,212,.28);border-radius:22px;padding:30px;
+    background:
+      radial-gradient(500px 220px at 15% 0%,rgba(94,234,212,.09),transparent 65%),
+      linear-gradient(180deg,#0e151b,#0a0f14);
+  }
+  .builder-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
   .out{
     background:#04070a;border:1px solid var(--line);border-radius:14px;padding:18px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#cfe0ea;
@@ -269,6 +340,7 @@
   footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:12.5px;color:#6b7681}
   footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer .warn{max-width:56em;line-height:1.7;margin-top:14px}
+  footer a:hover{color:var(--ink)}
 
   .reveal{opacity:0;transform:translateY(14px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
   .d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}
@@ -284,13 +356,16 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="dot"></span>PRIVATE LOCAL AI</a>
     <div class="links">
-      <a href="#why">왜 필요한가</a>
+      <a href="#diag">사양 진단</a>
       <a href="#pricing">가격</a>
-      <a href="#spec">사양별 세팅</a>
+      <a href="#spec">모델표</a>
       <a href="#security">보안</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="cta" href="#order">신청하기</a>
+    <div class="right">
+      <a class="lang" href="en/" hreflang="en" lang="en"><b>KO</b> / EN</a>
+      <a class="cta" href="#order">신청하기</a>
+    </div>
   </div>
 </nav>
 
@@ -305,8 +380,8 @@
         설치 스크립트까지 만들어 드리고, 안 되면 다시 세팅해 드립니다.
       </p>
       <div class="hero-cta reveal d3">
-        <a class="btn btn-primary" href="#pricing">가격 보기 →</a>
-        <a class="btn btn-ghost" href="#order">내 사양으로 견적</a>
+        <a class="btn btn-primary" href="#diag">내 기기로 30초 진단 →</a>
+        <a class="btn btn-ghost" href="#pricing">가격 보기</a>
       </div>
       <div class="facts reveal d3">
         <div><b>4B~35B</b> 사양 맞춤 모델</div>
@@ -315,13 +390,97 @@
       </div>
     </div>
     <div class="hero-visual reveal d2">
-      <img src="thumb_main.png" alt="맥북과 아이폰, 그 사이의 프라이빗 AI 보호막" />
+      <img src="thumb_main.webp" width="1200" height="800" fetchpriority="high"
+           alt="맥북과 아이폰, 그 사이의 프라이빗 AI 보호막" />
       <div class="float"><b>127.0.0.1</b>내 컴퓨터 안에서만 실행</div>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- 진단기 -->
+  <section id="diag">
+    <div class="wrap">
+      <div class="diag">
+        <div class="eyebrow">SPEC · SPEED DIAGNOSIS</div>
+        <h2 style="margin-bottom:8px">내 기기에서 어느 모델이, 몇 tok/s로 돌까</h2>
+        <p class="sub" style="margin-bottom:0">
+          기기와 메모리만 고르면 바로 계산됩니다. 속도는 메모리 대역폭 ÷ 모델 크기로 계산한
+          <b>보수적 예상치</b>이고, 실제 환경에서 ±30% 차이가 날 수 있습니다.
+        </p>
+
+        <div class="diag-grid">
+          <!-- 선택 -->
+          <div class="dctl">
+            <div class="field">
+              <label>기기</label>
+              <div class="seg" id="dOS">
+                <button type="button" data-v="macos" aria-pressed="true">macOS</button>
+                <button type="button" data-v="windows">Windows</button>
+                <button type="button" data-v="pc">일반 PC</button>
+                <button type="button" data-v="iphone">아이폰만</button>
+              </div>
+            </div>
+
+            <div class="field" id="dChipBox">
+              <label>칩</label>
+              <select id="dChip">
+                <option value="m1">M1 (2020)</option>
+                <option value="m1p">M1 Pro</option>
+                <option value="m1m">M1 Max</option>
+                <option value="m2">M2</option>
+                <option value="m2p">M2 Pro</option>
+                <option value="m2m">M2 Max</option>
+                <option value="m3">M3</option>
+                <option value="m3p">M3 Pro</option>
+                <option value="m3m">M3 Max</option>
+                <option value="m4" selected>M4</option>
+                <option value="m4p">M4 Pro</option>
+                <option value="m4m">M4 Max</option>
+              </select>
+            </div>
+
+            <div class="field" id="dGpuBox" style="display:none">
+              <label>그래픽카드</label>
+              <select id="dGpu">
+                <option value="none" selected>내장 그래픽 (외장 없음)</option>
+                <option value="rtx3060">RTX 3060 12GB</option>
+                <option value="rtx4060">RTX 4060 8GB</option>
+                <option value="rtx4060ti">RTX 4060 Ti 16GB</option>
+                <option value="rtx4070">RTX 4070 12GB</option>
+                <option value="rtx4080">RTX 4080 16GB</option>
+                <option value="rtx4090">RTX 4090 24GB</option>
+                <option value="rtx5070">RTX 5070 12GB</option>
+                <option value="rtx5080">RTX 5080 16GB</option>
+                <option value="rtx5090">RTX 5090 32GB</option>
+              </select>
+            </div>
+
+            <div class="field" id="dRamBox">
+              <label>메모리</label>
+              <div class="seg" id="dRam">
+                <button type="button" data-v="8">8GB</button>
+                <button type="button" data-v="16" aria-pressed="true">16GB</button>
+                <button type="button" data-v="24">24GB</button>
+                <button type="button" data-v="32">32GB</button>
+                <button type="button" data-v="64">64GB</button>
+                <button type="button" data-v="128">128GB</button>
+              </div>
+            </div>
+
+            <p class="dhint">
+              Windows는 그래픽카드 메모리(VRAM)에 모델이 들어가야 빠릅니다.
+              들어가지 않으면 일부를 CPU로 돌리므로 3배 이상 느려집니다 — 표에 그대로 표시합니다.
+            </p>
+          </div>
+
+          <!-- 결과 -->
+          <div class="rescard" id="dResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 문제 -->
   <section id="why">
     <div class="wrap">
@@ -396,6 +555,9 @@
           <a class="btn btn-ghost" href="#order" data-tier="3">프로로 신청</a>
         </article>
       </div>
+      <p class="sub" style="margin:18px 0 0;font-size:13px">
+        해외에서 쓰신다면 영문·달러 가격 페이지도 있습니다 — <a href="en/" hreflang="en" style="color:var(--teal)">EN / USD</a>
+      </p>
     </div>
   </section>
 
@@ -407,18 +569,20 @@
       <p class="sub">무조건 큰 모델이 좋은 게 아닙니다. 메모리에 맞지 않으면 느려지고, 결국 안 쓰게 됩니다.</p>
       <div class="tablewrap scroll">
         <table>
-          <thead><tr><th>메모리</th><th>선정 모델</th><th>크기</th><th>잘 맞는 작업</th></tr></thead>
+          <thead><tr><th>메모리</th><th>선정 모델</th><th>크기</th><th>예상 속도</th><th>잘 맞는 작업</th></tr></thead>
           <tbody>
-            <tr><td>8GB</td><td>Qwen3.5 4B</td><td>3.3GB</td><td>요약·메일·일상 대화</td></tr>
-            <tr><td>16GB</td><td><b>Qwen3.5 9B</b></td><td>6.6GB</td><td>긴 글·번역·코드 (가성비 최적점)</td></tr>
-            <tr><td>24~32GB</td><td><b>Qwen3.5 27B</b></td><td>17GB</td><td>계약서 검토·장문 리포트·복잡한 추론</td></tr>
-            <tr><td>64GB</td><td>Qwen3.5 35B</td><td>24GB</td><td>플래그십급, 긴 문맥 작업</td></tr>
-            <tr><td>128GB</td><td>Qwen3.5 122B</td><td>81GB</td><td>대형 문서·에이전트</td></tr>
+            <tr><td>8GB</td><td>Qwen3.5 4B</td><td>3.3GB</td><td>약 10~20 tok/s</td><td>요약·메일·일상 대화</td></tr>
+            <tr><td>16GB</td><td><b>Qwen3.5 9B</b></td><td>6.6GB</td><td>약 12~25 tok/s</td><td>긴 글·번역·코드 (가성비 최적점)</td></tr>
+            <tr><td>24~32GB</td><td><b>Qwen3.5 27B</b></td><td>17GB</td><td>약 8~18 tok/s</td><td>계약서 검토·장문 리포트·복잡한 추론</td></tr>
+            <tr><td>32GB+ (Mac·GPU)</td><td>Qwen3.5 35B-A3B (MoE)</td><td>19GB</td><td>약 20~40 tok/s</td><td>35B급 문장 + 3B급 속도 (활성 3.6GB)</td></tr>
+            <tr><td>64GB</td><td>Qwen3.5 35B</td><td>24GB</td><td>약 9~20 tok/s</td><td>플래그십급, 긴 문맥 작업</td></tr>
+            <tr><td>128GB</td><td>Qwen3.5 122B</td><td>81GB</td><td>약 3~6 tok/s</td><td>대형 문서·에이전트 (속도는 느림)</td></tr>
           </tbody>
         </table>
       </div>
       <p class="sub" style="margin-top:16px;font-size:13.5px">
-        ※ 다운로드 실패 시 대체 모델로 자동 전환합니다(Qwen3 abliterated → Dolphin3).
+        ※ 속도는 메모리 대역폭 기준 보수적 추정치이며, 칩·GPU·양자화 방식에 따라 달라집니다. 위 진단기로 내 기기 값을 확인하세요.
+        다운로드 실패 시 대체 모델로 자동 전환합니다(Qwen3 abliterated → Dolphin3).
         아이폰 단독은 1B~4B까지이며, 27B급은 폰에서 물리적으로 불가능합니다 — 이 부분은 과장하지 않습니다.
       </p>
     </div>
@@ -449,7 +613,7 @@
         <div class="line">[내 맥] <span class="box">Ollama 127.0.0.1:11434</span> ── <span class="box">Open WebUI 127.0.0.1:3000</span></div>
         <div class="line">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
         <div class="line">&nbsp;&nbsp;&nbsp;└──────── <span class="box">Tailscale 사설망 (WireGuard)</span> ────────┘</div>
-        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
         <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="box">[내 아이폰 · LTE]</span></div>
       </div>
       <div class="sec-grid">
@@ -469,6 +633,11 @@
       <p class="sub">과장하지 않기 위해, 불리한 내용도 그대로 적었습니다.</p>
 
       <details open>
+        <summary>진단기에 나온 tok/s, 실제로 그렇게 나오나요?</summary>
+        <p>보수적으로 잡은 예상치입니다. 메모리 대역폭 ÷ 모델 크기 × 효율(0.45~0.55)로 계산하고, 실제 측정에서 ±30% 차이가 납니다.
+        같은 기기라도 양자화 방식·컨텍스트 길이·백그라운드 작업에 따라 달라집니다. 계약 전에 실제 기기에서 측정한 값을 함께 보내드립니다.</p>
+      </details>
+      <details>
         <summary>아이폰만 있는데 149,000원 상품이 되나요?</summary>
         <p>아니요. 베스트·프로는 맥이나 PC가 필요합니다. 폰만 있으면 라이트(49,000원)를 권합니다. 폰 단독으로 27B 모델을 돌리는 것은 불가능합니다.</p>
       </details>
@@ -496,6 +665,10 @@
         <summary>AI 답변이 틀리면요?</summary>
         <p>로컬 모델도 틀립니다. 계약서·의료·법률 판단은 원문과 전문가 확인이 필요합니다. 이 점은 설명서와 상세페이지에 명시합니다.</p>
       </details>
+      <details>
+        <summary>해외에서도 신청할 수 있나요?</summary>
+        <p>네. 영문 페이지(<a href="en/" style="color:var(--teal)">EN / USD</a>)에서 같은 내용을 달러 가격으로 볼 수 있습니다. 시간대는 한국 기준으로 맞추고, 원격 세션 일정은 서로 가능한 시간으로 잡습니다.</p>
+      </details>
     </div>
   </section>
 
@@ -505,7 +678,7 @@
       <div class="builder">
         <div class="eyebrow">QUICK ORDER</div>
         <h2 style="margin-bottom:8px">내 사양으로 주문 문구 만들기</h2>
-        <p class="sub" style="margin-bottom:24px">고르면 아래에 주문 문구가 생성됩니다. 복사해서 카톡·문의 채널에 붙여 넣으세요. (결제는 상담 후 진행됩니다)</p>
+        <p class="sub" style="margin-bottom:24px">고르면 아래에 주문 문구가 생성됩니다. 복사해서 신청서·카톡·메일 어디에든 붙여 넣으세요. (결제는 상담 후 진행됩니다)</p>
         <div class="builder-grid">
           <div>
             <div class="field">
@@ -553,7 +726,7 @@
             </div>
           </div>
           <div>
-            <label style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8e9aa6;margin-bottom:7px;font-weight:700">주문 문구</label>
+            <span class="dlabel">주문 문구</span>
             <div class="out" id="out"></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
               <button class="btn btn-ghost copy" id="copyBtn" type="button" style="margin-top:0;flex:1;min-width:140px">문구 복사</button>
@@ -571,8 +744,8 @@
     <div class="wrap">
       <div class="final">
         <h2>구독을 끊는 가장 확실한 방법은,<br>내 AI를 갖는 것입니다.</h2>
-        <p>사양 스크린샷 한 장이면 시작됩니다. 안 되는 기기라면 결제를 받지 않습니다.</p>
-        <a class="btn btn-primary" href="#order">내 사양으로 시작하기</a>
+        <p>사양 스크린샷 한 장이면 시작됩니다. 안 되는 기기라면 비용을 받지 않습니다.</p>
+        <a class="btn btn-primary" href="#diag">내 기기로 먼저 진단하기</a>
       </div>
     </div>
   </section>
@@ -582,7 +755,7 @@
   <div class="wrap">
     <div class="row">
       <div>© 2026 PRIVATE LOCAL AI · 대표 김유진 · yujin06344@gmail.com</div>
-      <div>이용약관 · 개인정보처리방침 · 환불정책</div>
+      <div><a href="en/">English (USD)</a> · 이용약관 · 개인정보처리방침 · 환불정책</div>
     </div>
     <p class="warn">
       본 상품은 오픈소스 모델을 고객 기기에서 실행하는 환경 구축 용역이며, 모델 자체를 판매하지 않습니다.
@@ -594,82 +767,312 @@
 
 <script>
 (function(){
-  const PRICE = {1:49000, 2:149000, 3:290000};
-  const NAME  = {1:"라이트 · 아이폰 단독", 2:"베스트 · 맥/PC + 아이폰 연결", 3:"프로 · 프라이빗 문서챗"};
-  const state = {tier:"2", os:"macos", ram:"16", iphone:"yes", use:"업무"};
+  "use strict";
 
-  function seg(id, key, after){
-    const box = document.getElementById(id);
+  /* ═══════════ 공통 상수 ═══════════ */
+  var PRICE = {1:49000, 2:149000, 3:290000};
+  var NAME  = {1:"라이트 · 아이폰 단독", 2:"베스트 · 맥/PC + 아이폰 연결", 3:"프로 · 프라이빗 문서챗"};
+
+  /* ═══════════ 진단기 데이터 ═══════════ */
+  // bw: 메모리 대역폭 GB/s — tok/s의 상한을 결정하는 실제 값
+  var MAC = {
+    m1:{bw:68,  n:"M1"},
+    m1p:{bw:200,n:"M1 Pro"},
+    m1m:{bw:400,n:"M1 Max"},
+    m2:{bw:100, n:"M2"},
+    m2p:{bw:200,n:"M2 Pro"},
+    m2m:{bw:400,n:"M2 Max"},
+    m3:{bw:100, n:"M3"},
+    m3p:{bw:150,n:"M3 Pro"},
+    m3m:{bw:350,n:"M3 Max"},
+    m4:{bw:120, n:"M4"},
+    m4p:{bw:273,n:"M4 Pro"},
+    m4m:{bw:410,n:"M4 Max"}
+  };
+  var GPU = {
+    rtx3060:{bw:360,  v:12, n:"RTX 3060 12GB"},
+    rtx4060:{bw:272,  v:8,  n:"RTX 4060 8GB"},
+    rtx4060ti:{bw:288,v:16, n:"RTX 4060 Ti 16GB"},
+    rtx4070:{bw:504,  v:12, n:"RTX 4070 12GB"},
+    rtx4080:{bw:717,  v:16, n:"RTX 4080 16GB"},
+    rtx4090:{bw:1008, v:24, n:"RTX 4090 24GB"},
+    rtx5070:{bw:672,  v:12, n:"RTX 5070 12GB"},
+    rtx5080:{bw:960,  v:16, n:"RTX 5080 16GB"},
+    rtx5090:{bw:1792, v:32, n:"RTX 5090 32GB"}
+  };
+
+  // size: Q4 양자화 기준 파일 크기(GB) · active: 토큰당 실제로 읽는 양(GB)
+  var MODELS = [
+    {id:"122b", name:"Qwen3.5 122B", size:81, active:81, mem:128,
+     work:["대형 코퍼스 분석","에이전트 워크플로","다국어 장문 문서","최상위 추론"]},
+    {id:"35b", name:"Qwen3.5 35B", size:24, active:24, mem:32,
+     work:["장문 리포트·분석","긴 문맥 문서","복잡한 코드 작업","고품질 한국어 집필"]},
+    {id:"35ba3b", name:"Qwen3.5 35B-A3B (MoE)", size:19, active:3.6, mem:32,
+     work:["35B급 문장 품질","활성 3.6GB로 빠른 응답","대화형 장문 작업","코드·리팩터링"]},
+    {id:"27b", name:"Qwen3.5 27B", size:17, active:17, mem:24,
+     work:["계약서·장문 리포트 검토","다단계 추론","내 PDF 로컬 RAG","복잡한 코드 리뷰"]},
+    {id:"9b", name:"Qwen3.5 9B", size:6.6, active:6.6, mem:12,
+     work:["긴 글 요약·번역","회의록·보고서 초안","코드 도움","한국어 품질 체감 상승"]},
+    {id:"4b", name:"Qwen3.5 4B", size:3.3, active:3.3, mem:8,
+     work:["메일·공지 초안","문서 요약·키워드","짧은 번역","일상 질문"]}
+  ];
+
+  var d = {os:"macos", chip:"m4", ram:"16", gpu:"none"};
+
+  function profile(){
+    var ram = +d.ram, c, g;
+    if(d.os === "macos"){
+      c = MAC[d.chip];
+      return {bw:c.bw, eff:.55, usable:ram*0.72, over:1.8, cpuOnly:false,
+              label:"macOS · " + c.n + " · " + ram + "GB"};
+    }
+    if(d.os === "windows"){
+      if(d.gpu === "none"){
+        return {bw:55, eff:.45, usable:ram*0.8, over:3, cpuOnly:true,
+                label:"Windows · 내장 그래픽 · " + ram + "GB"};
+      }
+      g = GPU[d.gpu];
+      return {bw:g.bw, eff:.5, usable:(g.v - 1.8), over:1.8, cpuOnly:false, vram:g.v,
+              label:"Windows · " + g.n + " · RAM " + ram + "GB"};
+    }
+    if(d.os === "pc"){
+      return {bw:55, eff:.45, usable:ram*0.8, over:3, cpuOnly:true,
+              label:"일반 PC (CPU 추론) · " + ram + "GB"};
+    }
+    return {bw:60, eff:.45, usable:5.5, over:1.2, cpuOnly:true, iphone:true, label:"iPhone 단독 (PocketPal)"};
+  }
+
+  function speed(m, p){
+    var v = p.bw / m.active * p.eff;
+    if(m.id === "35ba3b") v = Math.min(v, 90);
+    return v;
+  }
+
+  function fits(m, p){
+    return (m.size + p.over) <= p.usable;
+  }
+
+  function rng(v){
+    var lo = Math.max(1, Math.round(v*0.8));
+    var hi = Math.max(lo+1, Math.round(v*1.15));
+    return lo + "–" + hi;
+  }
+
+  function verdict(v){
+    if(v >= 25) return ["v-good","읽는 속도보다 빠릅니다. 하루 종일 쓰는 체감이 쾌적합니다."];
+    if(v >= 15) return ["v-good","실사용에 충분합니다. 답변이 또박또박 나옵니다."];
+    if(v >= 8)  return ["v-mid","쓸 만합니다. 긴 답변에서는 잠깐 기다림이 있습니다."];
+    if(v >= 4)  return ["v-mid","짧은 요약·초안 위주로 권합니다. 장문은 기다려야 합니다."];
+    return ["v-bad","이 사양에서는 권장하지 않습니다. 더 작은 모델로 낮추거나 기기를 바꾸세요."];
+  }
+
+  function renderDiag(){
+    var p = profile();
+    var rows = "", sel = null;
+
+    // 들어가는 것 중 속도 8 이상인 가장 큰 모델 (없으면 가장 작은 것)
+    var usableList = MODELS.filter(function(m){ return fits(m, p); });
+    for(var i=0;i<usableList.length;i++){
+      if(speed(usableList[i], p) >= 8){ sel = usableList[i]; break; }
+    }
+    if(!sel && usableList.length) sel = usableList[usableList.length-1];
+
+    var html = "";
+
+    if(!sel){
+      html += '<div class="res-top"><div class="res-model"><span>진단 결과</span>이 사양에서는 어렵습니다</div>' +
+              '<div class="res-speed"><b>—</b><i>tok/s</i><em>' + p.label + '</em></div></div>' +
+              '<div class="verdict v-bad">로컬 모델(최소 4B·3.3GB)을 올릴 메모리가 부족합니다. ' +
+              '클라우드 AI를 그대로 쓰시거나, 메모리를 늘리는 것을 먼저 권합니다. 결제를 받지 않습니다.</div>';
+      document.getElementById("dResult").innerHTML = html;
+      return;
+    }
+
+    var v = speed(sel, p);
+    var vd = verdict(v);
+    var pct = Math.max(2, Math.min(100, (v/45)*100));
+
+    // 모델별 표
+    MODELS.forEach(function(m){
+      var ok = fits(m, p);
+      var sp = speed(m, p);
+      var isSel = (m.id === sel.id);
+      rows += '<tr class="' + (isSel ? "sel" : "") + '">' +
+              '<td>' + m.name + '</td>' +
+              '<td class="num">' + m.size + 'GB</td>' +
+              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? rng(sp) + " tok/s" : "—") + '</td>' +
+              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? "✓" : "✗") + '</td>' +
+              '</tr>';
+    });
+
+    var work = sel.work.map(function(w){ return "<li>" + w + "</li>"; }).join("");
+
+    html +=
+      '<div class="res-top">' +
+        '<div class="res-model"><span>추천 모델</span>' + sel.name + '</div>' +
+        '<div class="res-speed"><b>' + rng(v) + '</b><i>tok/s</i><em>예상 · 보수치</em></div>' +
+      '</div>' +
+      '<div><div class="speedbar"><u style="left:' + pct.toFixed(1) + '%"></u></div>' +
+      '<div class="speedscale"><span>1</span><span>10</span><span>20</span><span>30</span><span>45+</span></div></div>' +
+      '<div class="res-meta">' +
+        '<div><span>모델 파일</span><b>' + sel.size + 'GB</b></div>' +
+        '<div><span>필요 메모리</span><b>' + (sel.size + p.over).toFixed(1) + 'GB 이상</b></div>' +
+        '<div><span>내 기기</span><b>' + p.label + '</b></div>' +
+        '<div><span>지금 쓸 수 있는 최대</span><b>' + MODELS.filter(function(m){return fits(m,p);})[0].name.replace(" (MoE)","") + '</b></div>' +
+      '</div>' +
+      '<div class="verdict ' + vd[0] + '">' + vd[1] + '</div>' +
+      '<div class="res-work"><b>이 사양으로 가능한 작업</b><ul>' + work + '</ul></div>' +
+      '<div class="scroll"><table class="mtbl">' +
+        '<thead><tr><th>모델</th><th class="num">크기</th><th class="num">속도</th><th class="num">가능</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>' +
+      '<div class="res-cta">' +
+        '<button type="button" class="btn btn-primary" id="diagApply">이 사양으로 세팅 신청 →</button>' +
+        '<a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfY5o7GDtYYHS8KBAuP1RtPnTv2EZ9KevF1xAkktM3ky1yXyQ/viewform" target="_blank" rel="noopener">신청서만 먼저 보기</a>' +
+      '</div>';
+
+    document.getElementById("dResult").innerHTML = html;
+
+    var apply = document.getElementById("diagApply");
+    if(apply){
+      apply.addEventListener("click", function(){
+        applyDiag(sel, v, p);
+      });
+    }
+  }
+
+  function applyDiag(sel, v, p){
+    oState.diag = sel.name + " · 약 " + rng(v) + " tok/s";
+    if(d.os === "iphone"){
+      oState.os = "iphone"; oState.tier = "1";
+    } else {
+      if(oState.os === "iphone") oState.os = "macos";
+      oState.os = (d.os === "windows") ? "windows" : "macos";
+      if(oState.tier === "1") oState.tier = "2";
+    }
+    oState.ram = String(Math.min(128, Math.max(8, +d.ram)));
+    var ramSel = document.getElementById("ram");
+    var found = false;
+    for(var i=0;i<ramSel.options.length;i++){
+      if(ramSel.options[i].value === oState.ram){ found = true; break; }
+    }
+    if(!found) oState.ram = "128";
+    ramSel.value = oState.ram;
+    syncBuilder();
+    renderOrder();
+    var target = document.getElementById("order");
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ═══════════ 진단기 이벤트 ═══════════ */
+  function segInit(id, key, onChange){
+    var box = document.getElementById(id);
+    if(!box) return;
     box.addEventListener("click", function(e){
-      const b = e.target.closest("button[data-v]");
+      var b = e.target.closest("button[data-v]");
       if(!b) return;
-      box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+      box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       b.setAttribute("aria-pressed","true");
-      state[key] = b.dataset.v;
-      if(key === "os" && state.os === "iphone"){
-        state.tier = "1";
-        document.querySelectorAll("#segTier button").forEach(x =>
-          x.setAttribute("aria-pressed", x.dataset.v === "1" ? "true" : "false"));
-      }
-      if(key === "tier" && state.tier === "1"){
-        state.os = "iphone";
-        document.querySelectorAll("#segOS button").forEach(x =>
-          x.setAttribute("aria-pressed", x.dataset.v === "iphone" ? "true" : "false"));
-      }
-      render();
+      d[key] = b.dataset.v;
+      if(onChange) onChange();
+      renderDiag();
     });
   }
-  seg("segTier","tier"); seg("segOS","os"); seg("segIphone","iphone"); seg("segUse","use");
-  document.getElementById("ram").addEventListener("change", e => { state.ram = e.target.value; render(); });
 
-  function render(){
-    const isPhoneOnly = state.os === "iphone";
+  segInit("dOS", "os", function(){
+    document.getElementById("dChipBox").style.display = (d.os === "macos") ? "" : "none";
+    document.getElementById("dGpuBox").style.display = (d.os === "windows") ? "" : "none";
+    document.getElementById("dRamBox").style.display = (d.os === "iphone") ? "none" : "";
+  });
+  segInit("dRam", "ram");
+
+  document.getElementById("dChip").addEventListener("change", function(e){ d.chip = e.target.value; renderDiag(); });
+  document.getElementById("dGpu").addEventListener("change", function(e){ d.gpu = e.target.value; renderDiag(); });
+
+  /* ═══════════ 주문 빌더 ═══════════ */
+  var oState = {tier:"2", os:"macos", ram:"16", iphone:"yes", use:"업무", diag:null};
+
+  function bseg(id, key){
+    var box = document.getElementById(id);
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if(!b) return;
+      box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      oState[key] = b.dataset.v;
+      if(key === "os" && oState.os === "iphone"){
+        oState.tier = "1";
+        document.querySelectorAll("#segTier button").forEach(function(x){
+          x.setAttribute("aria-pressed", x.dataset.v === "1" ? "true" : "false");
+        });
+      }
+      if(key === "tier" && oState.tier === "1"){
+        oState.os = "iphone";
+        document.querySelectorAll("#segOS button").forEach(function(x){
+          x.setAttribute("aria-pressed", x.dataset.v === "iphone" ? "true" : "false");
+        });
+      }
+      renderOrder();
+    });
+  }
+  bseg("segTier","tier"); bseg("segOS","os"); bseg("segIphone","iphone"); bseg("segUse","use");
+  document.getElementById("ram").addEventListener("change", function(e){ oState.ram = e.target.value; renderOrder(); });
+
+  function renderOrder(){
+    var isPhoneOnly = oState.os === "iphone";
     document.getElementById("ram").disabled = isPhoneOnly;
-    const osLabel = {macos:"macOS", windows:"Windows", iphone:"iPhone 단독"}[state.os];
-    const lines = [
+    var osLabel = {macos:"macOS", windows:"Windows", iphone:"iPhone 단독"}[oState.os];
+    var lines = [
       "[프라이빗 로컬 AI 세팅 신청]",
-      "상품 : " + NAME[state.tier] + " (" + PRICE[state.tier].toLocaleString("ko-KR") + "원)",
-      "기기 : " + osLabel + (isPhoneOnly ? "" : " / RAM " + state.ram + "GB"),
-      "아이폰 연동 : " + (isPhoneOnly ? "해당 없음(폰 단독)" : (state.iphone === "yes" ? "예" : "아니요")),
-      "주 용도 : " + state.use,
-      "",
-      "기기 정보 스크린샷 첨부 예정입니다.",
-      "가능한 모델과 진행 일정 회신 부탁드립니다."
+      "상품 : " + NAME[oState.tier] + " (" + PRICE[oState.tier].toLocaleString("ko-KR") + "원)",
+      "기기 : " + osLabel + (isPhoneOnly ? "" : " / RAM " + oState.ram + "GB"),
+      "아이폰 연동 : " + (isPhoneOnly ? "해당 없음(폰 단독)" : (oState.iphone === "yes" ? "예" : "아니요")),
+      "주 용도 : " + oState.use
     ];
+    if(oState.diag) lines.push("진단 결과 : " + oState.diag);
+    lines.push("", "기기 정보 스크린샷 첨부 예정입니다.", "가능한 모델과 진행 일정 회신 부탁드립니다.");
     document.getElementById("out").textContent = lines.join("\n");
-    document.getElementById("quote").innerHTML = "예상 금액 <b>" + PRICE[state.tier].toLocaleString("ko-KR") + "원</b> · 상담 후 확정";
+    document.getElementById("quote").innerHTML =
+      "예상 금액 <b>" + PRICE[oState.tier].toLocaleString("ko-KR") + "원</b> · 상담 후 확정";
+  }
+
+  function syncBuilder(){
+    document.querySelectorAll("#segTier button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.v === oState.tier ? "true" : "false");
+    });
+    document.querySelectorAll("#segOS button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.v === oState.os ? "true" : "false");
+    });
   }
 
   document.getElementById("copyBtn").addEventListener("click", async function(){
-    const txt = document.getElementById("out").textContent;
-    const btn = this;
+    var txt = document.getElementById("out").textContent;
+    var btn = this;
     try{
       await navigator.clipboard.writeText(txt);
       btn.textContent = "복사됨 ✓";
     }catch(e){
-      const ta = document.createElement("textarea");
+      var ta = document.createElement("textarea");
       ta.value = txt; document.body.appendChild(ta); ta.select();
       document.execCommand("copy"); document.body.removeChild(ta);
       btn.textContent = "복사됨 ✓";
     }
-    setTimeout(() => { btn.textContent = "문구 복사"; }, 1800);
+    setTimeout(function(){ btn.textContent = "문구 복사"; }, 1800);
   });
 
-  document.querySelectorAll('a[data-tier]').forEach(a => {
+  document.querySelectorAll('a[data-tier]').forEach(function(a){
     a.addEventListener("click", function(){
-      const v = this.dataset.tier;
-      state.tier = v;
-      if(v === "1"){ state.os = "iphone"; }
-      else if(state.os === "iphone"){ state.os = "macos"; }
-      document.querySelectorAll("#segTier button").forEach(x =>
-        x.setAttribute("aria-pressed", x.dataset.v === state.tier ? "true" : "false"));
-      document.querySelectorAll("#segOS button").forEach(x =>
-        x.setAttribute("aria-pressed", x.dataset.v === state.os ? "true" : "false"));
-      render();
+      var v = this.dataset.tier;
+      oState.tier = v;
+      if(v === "1"){ oState.os = "iphone"; }
+      else if(oState.os === "iphone"){ oState.os = "macos"; }
+      syncBuilder();
+      renderOrder();
     });
   });
 
-  render();
+  /* ═══════════ 시작 ═══════════ */
+  renderDiag();
+  renderOrder();
 })();
 </script>
 </body>

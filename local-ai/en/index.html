@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Private Local AI Setup — your own Mac, iPhone, no subscription</title>
+<meta name="description" content="A private local AI set up on your Mac or PC, reachable from your iPhone. Nothing is sent to a server, no subscription, no refusals. Check your machine's model and speed in 30 seconds." />
+<link rel="canonical" href="https://yujin0049.github.io/local-ai/en/" />
+<link rel="alternate" hreflang="ko" href="https://yujin0049.github.io/local-ai/" />
+<link rel="alternate" hreflang="en" href="https://yujin0049.github.io/local-ai/en/" />
+<link rel="alternate" hreflang="x-default" href="https://yujin0049.github.io/local-ai/en/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI that runs on your own Mac — no subscription, no cloud" />
+<meta property="og:description" content="One-time local AI setup: script, private network, iPhone access. See which model your machine can run and how fast, before you pay." />
+<meta property="og:image" content="https://yujin0049.github.io/local-ai/thumb_main.webp" />
+<meta property="og:url" content="https://yujin0049.github.io/local-ai/en/" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#06080b;
+    --bg2:#0a0e13;
+    --panel:#0d1218;
+    --panel2:#111821;
+    --line:rgba(255,255,255,.085);
+    --line2:rgba(255,255,255,.16);
+    --ink:#e9eef3;
+    --muted:#8e9aa6;
+    --teal:#5eead4;
+    --teal2:#22d3ee;
+    --warm:#f0b27a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    line-height:1.65;letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block;height:auto}
+  .wrap{width:min(1120px,calc(100% - 44px));margin:0 auto}
+  .accent{color:var(--teal)}
+  .muted{color:var(--muted)}
+
+  /* ── background light ── */
+  .glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 420px at 78% -6%, rgba(34,211,238,.16), transparent 62%),
+      radial-gradient(600px 400px at 8% 12%, rgba(94,234,212,.09), transparent 65%),
+      radial-gradient(900px 500px at 50% 118%, rgba(34,211,238,.06), transparent 70%);
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.14'/></svg>");
+    mix-blend-mode:overlay;
+  }
+  header,main,footer{position:relative;z-index:2}
+
+  /* ── nav ── */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(6,8,11,.72);border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+  nav .links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  nav .links a:hover{color:var(--ink)}
+  nav .right{display:flex;align-items:center;gap:10px}
+  nav .cta{
+    font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;
+    background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04120f;white-space:nowrap;
+  }
+  .lang{
+    display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+    border:1px solid var(--line2);border-radius:999px;padding:6px 11px;color:var(--muted);
+    white-space:nowrap;
+  }
+  .lang:hover{color:var(--ink)}
+  .lang b{color:var(--teal)}
+  @media(max-width:900px){nav .links{display:none}}
+
+  /* ── hero ── */
+  .hero{padding:76px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--teal);
+    border:1px solid rgba(94,234,212,.28);background:rgba(94,234,212,.06);
+    padding:6px 13px;border-radius:999px;
+  }
+  h1{
+    font-size:clamp(33px,4.5vw,56px);line-height:1.12;letter-spacing:-.035em;
+    margin:20px 0 18px;font-weight:800;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,#fff 10%,var(--teal) 55%,var(--teal2) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{font-size:17px;color:#b9c4cf;max-width:34em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;
+    padding:14px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease;font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#03110e;box-shadow:0 10px 30px rgba(34,211,238,.22)}
+  .btn-ghost{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.02)}
+  .facts{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:700}
+
+  .hero-visual{position:relative}
+  .hero-visual img{
+    border-radius:22px;border:1px solid var(--line2);width:100%;
+    box-shadow:0 40px 120px rgba(0,0,0,.75),0 0 0 1px rgba(94,234,212,.06) inset;
+  }
+  .hero-visual::after{
+    content:"";position:absolute;inset:-30px -20px auto auto;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(94,234,212,.18),transparent 70%);filter:blur(20px);
+  }
+  .float{
+    position:absolute;left:-18px;bottom:-20px;background:rgba(10,14,19,.92);
+    border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:12.5px;
+    backdrop-filter:blur(8px);box-shadow:0 20px 50px rgba(0,0,0,.6);
+  }
+  .float b{display:block;color:var(--teal);font-size:13px}
+  @media(max-width:900px){
+    .hero{padding:52px 0 20px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .float{left:8px;bottom:-16px}
+  }
+
+  /* ── sections ── */
+  section{padding:78px 0}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);
+    font-weight:700;margin-bottom:14px;
+  }
+  h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.24;margin:0 0 14px;font-weight:800}
+  .sub{color:var(--muted);max-width:44em;font-size:15.5px;margin-bottom:38px}
+
+  .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pain div{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:14.5px;
+  }
+  .pain div span{display:block;font-size:12px;color:var(--teal);margin-bottom:8px;font-weight:700}
+  @media(max-width:860px){.pain{grid-template-columns:1fr}}
+
+  /* ── pricing ── */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  .tier{
+    position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 24px;
+    display:flex;flex-direction:column;min-height:100%;
+  }
+  .tier.best{
+    border-color:rgba(94,234,212,.42);
+    box-shadow:0 24px 70px rgba(34,211,238,.13),0 0 0 1px rgba(94,234,212,.12) inset;
+    background:linear-gradient(180deg,#0f1a1f,#0b1116);
+  }
+  .ribbon{
+    position:absolute;top:-12px;left:24px;font-size:11px;font-weight:800;letter-spacing:.04em;
+    background:linear-gradient(135deg,var(--teal),var(--teal2));color:#03110e;
+    padding:5px 11px;border-radius:999px;
+  }
+  .tier h3{font-size:15px;font-weight:700;color:var(--teal);margin:0 0 4px}
+  .tier .name{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .price{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .price small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+  .tier .for{font-size:13px;color:var(--muted);margin:6px 0 18px}
+  .tier ul{list-style:none;padding:0;margin:0 0 22px;font-size:14px;color:#c6d0da}
+  .tier li{position:relative;padding-left:22px;margin-bottom:10px;line-height:1.5}
+  .tier li::before{
+    content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:4px;
+    background:rgba(94,234,212,.16);border:1px solid rgba(94,234,212,.45);
+  }
+  .tier li.off{color:#6d7883}
+  .tier li.off::before{background:transparent;border-color:rgba(255,255,255,.12)}
+  .tier .btn{margin-top:auto;justify-content:center;width:100%}
+  @media(max-width:900px){.tiers{grid-template-columns:1fr}}
+
+  /* ── table ── */
+  .tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:rgba(255,255,255,.02)}
+  tr:last-child td{border-bottom:0}
+  td b{color:var(--teal);font-weight:700}
+  .scroll{overflow-x:auto}
+
+  /* ── steps ── */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  .step{
+    border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.018);
+    position:relative;
+  }
+  .step::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.1em;
+  }
+  .step h4{margin:10px 0 6px;font-size:15.5px}
+  .step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* ── security ── */
+  .diagram{
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+    background:
+      radial-gradient(600px 200px at 50% 0%,rgba(34,211,238,.07),transparent 70%),
+      var(--panel);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#b9c6d2;
+    overflow-x:auto;
+  }
+  .diagram .line{white-space:nowrap;line-height:2}
+  .diagram .box{
+    display:inline-block;border:1px solid rgba(94,234,212,.4);border-radius:8px;
+    padding:2px 10px;color:var(--teal);background:rgba(94,234,212,.06);
+  }
+  .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .sec-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;background:rgba(255,255,255,.015)}
+  .sec-item b{display:block;color:var(--ink);margin-bottom:4px;font-size:14.5px}
+  .sec-item span{color:var(--muted);font-size:13.5px}
+  @media(max-width:820px){.sec-grid{grid-template-columns:1fr}}
+
+  /* ── FAQ ── */
+  details{
+    border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:10px;
+    background:rgba(255,255,255,.015);transition:border-color .2s;
+  }
+  details[open]{border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.03)}
+  summary{
+    cursor:pointer;list-style:none;padding:17px 0;font-weight:650;font-size:15px;
+    display:flex;justify-content:space-between;gap:16px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--teal);font-size:20px;font-weight:400;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:#b6c1cc;font-size:14.5px;line-height:1.7}
+
+  /* ── diagnoser ── */
+  .diag{
+    border:1px solid rgba(94,234,212,.26);border-radius:24px;padding:30px;
+    background:
+      radial-gradient(560px 240px at 88% 0%,rgba(34,211,238,.10),transparent 68%),
+      linear-gradient(180deg,#0d151b,#080c11);
+  }
+  .diag-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;margin-top:22px}
+  .dctl .field{margin-bottom:16px}
+  .dctl label,.dlabel{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{
+    border:1px solid var(--line2);background:transparent;color:#c3ccd6;border-radius:10px;
+    padding:9px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .seg button[aria-pressed="true"]{background:rgba(94,234,212,.14);border-color:rgba(94,234,212,.55);color:var(--teal)}
+  select,input[type=text]{
+    width:100%;background:#080c11;border:1px solid var(--line2);color:var(--ink);
+    border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;
+  }
+  .dhint{font-size:12.5px;color:#6f7b87;line-height:1.6;margin-top:10px}
+
+  .rescard{
+    background:#04070a;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .res-model{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .res-model span{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+  .res-speed{text-align:right;line-height:1}
+  .res-speed b{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--teal)}
+  .res-speed i{font-style:normal;font-size:13px;color:var(--muted);margin-left:3px}
+  .res-speed em{display:block;font-style:normal;font-size:11.5px;color:#6f7b87;margin-top:6px}
+  .speedbar{position:relative;height:8px;border-radius:999px;
+    background:linear-gradient(90deg,#ef4444,#f59e0b 34%,#5eead4 68%,#22d3ee);
+    opacity:.9}
+  .speedbar u{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:#fff;
+    box-shadow:0 0 12px rgba(255,255,255,.8);transform:translateX(-50%)}
+  .speedscale{display:flex;justify-content:space-between;font-size:10.5px;color:#5f6b76;margin-top:6px;letter-spacing:.04em}
+  .res-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+  .res-meta div span{color:var(--muted);font-size:11.5px;display:block}
+  .res-meta div b{font-size:13.5px}
+  .res-work{font-size:13px;color:#bcc7d2;line-height:1.6}
+  .res-work b{color:var(--ink);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .res-work ul{margin:0;padding-left:16px}
+  .res-work li{margin-bottom:3px}
+  .verdict{font-size:13px;padding:10px 13px;border-radius:10px;line-height:1.55}
+  .v-good{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.28);color:#bff3e9}
+  .v-mid{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);color:#f6d9a5}
+  .v-bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);color:#f4bcbc}
+  .mtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mtbl th{background:transparent;border-bottom:1px solid rgba(255,255,255,.09);padding:7px 4px;font-size:10.5px;letter-spacing:.08em}
+  .mtbl td{padding:7px 4px;border-bottom:1px dashed rgba(255,255,255,.07);color:#aab6c2}
+  .mtbl tr:last-child td{border-bottom:0}
+  .mtbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mtbl tr.sel td{color:var(--teal)}
+  .mtbl tr.sel td:first-child::before{content:"▸ ";color:var(--teal)}
+  .yes{color:#5eead4}
+  .no{color:#5b6672}
+  .res-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .res-cta .btn{padding:12px 18px;font-size:14px;flex:1;justify-content:center;min-width:150px}
+  @media(max-width:900px){.diag-grid{grid-template-columns:1fr}.diag{padding:22px}}
+
+  /* ── order builder ── */
+  .builder{
+    border:1px solid rgba(94,234,212,.28);border-radius:22px;padding:30px;
+    background:
+      radial-gradient(500px 220px at 15% 0%,rgba(94,234,212,.09),transparent 65%),
+      linear-gradient(180deg,#0e151b,#0a0f14);
+  }
+  .builder-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
+  .out{
+    background:#04070a;border:1px solid var(--line);border-radius:14px;padding:18px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#cfe0ea;
+    white-space:pre-wrap;min-height:168px;line-height:1.8;
+  }
+  .copy{margin-top:12px;width:100%;justify-content:center}
+  .quote{font-size:13px;color:var(--muted);margin-top:10px}
+  .quote b{color:var(--teal);font-size:16px}
+  @media(max-width:860px){.builder-grid{grid-template-columns:1fr}.builder{padding:24px}}
+
+  /* ── CTA ── */
+  .final{
+    text-align:center;border:1px solid var(--line);border-radius:24px;padding:56px 30px;
+    background:
+      radial-gradient(600px 280px at 50% 0%,rgba(34,211,238,.12),transparent 70%),
+      linear-gradient(180deg,#0b1117,#070a0e);
+  }
+  .final h2{margin-bottom:12px}
+  .final p{color:var(--muted);margin:0 auto 26px;max-width:38em}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:12.5px;color:#6b7681}
+  footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .warn{max-width:56em;line-height:1.7;margin-top:14px}
+  footer a:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}
+  @keyframes up{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>PRIVATE LOCAL AI</a>
+    <div class="links">
+      <a href="#diag">Check my device</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#spec">Models</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="right">
+      <a class="lang" href="../" hreflang="ko" lang="ko">KO / <b>EN</b></a>
+      <a class="cta" href="#order">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge reveal">0% leaves your device · no account · works offline</span>
+      <h1 class="reveal d1">An AI that lives on your Mac.<br><span class="grad">No subscription. No filters. No leaks.</span></h1>
+      <p class="lead reveal d2">
+        I install a local AI on your Mac or PC, and connect it to your iPhone so it works outside the house too.
+        Your conversations never leave the machine, and you pay once.
+        You get the install script, a private network, and a setup that keeps working without me.
+      </p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary" href="#diag">Check my device in 30s →</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      </div>
+      <div class="facts reveal d3">
+        <div><b>4B–35B</b> matched to your RAM</div>
+        <div><b>10–15 min</b> remote setup</div>
+        <div><b>7 days</b> free re-setup</div>
+      </div>
+    </div>
+    <div class="hero-visual reveal d2">
+      <img src="../thumb_main.webp" width="1200" height="800" fetchpriority="high"
+           alt="A laptop and a phone with a private AI layer between them" />
+      <div class="float"><b>127.0.0.1</b>runs only inside your computer</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- diagnoser -->
+  <section id="diag">
+    <div class="wrap">
+      <div class="diag">
+        <div class="eyebrow">SPEC · SPEED DIAGNOSIS</div>
+        <h2 style="margin-bottom:8px">Which model your machine can run — and how fast</h2>
+        <p class="sub" style="margin-bottom:0">
+          Pick your device and memory. Speed is estimated from memory bandwidth ÷ model size, deliberately
+          on the <b>conservative</b> side; real-world numbers vary by roughly ±30%.
+        </p>
+
+        <div class="diag-grid">
+          <div class="dctl">
+            <div class="field">
+              <label>Device</label>
+              <div class="seg" id="dOS">
+                <button type="button" data-v="macos" aria-pressed="true">macOS</button>
+                <button type="button" data-v="windows">Windows</button>
+                <button type="button" data-v="pc">PC (no GPU)</button>
+                <button type="button" data-v="iphone">iPhone only</button>
+              </div>
+            </div>
+
+            <div class="field" id="dChipBox">
+              <label>Chip</label>
+              <select id="dChip">
+                <option value="m1">M1 (2020)</option>
+                <option value="m1p">M1 Pro</option>
+                <option value="m1m">M1 Max</option>
+                <option value="m2">M2</option>
+                <option value="m2p">M2 Pro</option>
+                <option value="m2m">M2 Max</option>
+                <option value="m3">M3</option>
+                <option value="m3p">M3 Pro</option>
+                <option value="m3m">M3 Max</option>
+                <option value="m4" selected>M4</option>
+                <option value="m4p">M4 Pro</option>
+                <option value="m4m">M4 Max</option>
+              </select>
+            </div>
+
+            <div class="field" id="dGpuBox" style="display:none">
+              <label>Graphics card</label>
+              <select id="dGpu">
+                <option value="none" selected>Integrated graphics (no dGPU)</option>
+                <option value="rtx3060">RTX 3060 12GB</option>
+                <option value="rtx4060">RTX 4060 8GB</option>
+                <option value="rtx4060ti">RTX 4060 Ti 16GB</option>
+                <option value="rtx4070">RTX 4070 12GB</option>
+                <option value="rtx4080">RTX 4080 16GB</option>
+                <option value="rtx4090">RTX 4090 24GB</option>
+                <option value="rtx5070">RTX 5070 12GB</option>
+                <option value="rtx5080">RTX 5080 16GB</option>
+                <option value="rtx5090">RTX 5090 32GB</option>
+              </select>
+            </div>
+
+            <div class="field" id="dRamBox">
+              <label>Memory</label>
+              <div class="seg" id="dRam">
+                <button type="button" data-v="8">8GB</button>
+                <button type="button" data-v="16" aria-pressed="true">16GB</button>
+                <button type="button" data-v="24">24GB</button>
+                <button type="button" data-v="32">32GB</button>
+                <button type="button" data-v="64">64GB</button>
+                <button type="button" data-v="128">128GB</button>
+              </div>
+            </div>
+
+            <p class="dhint">
+              On Windows the model has to fit in VRAM to run fast. If it doesn't, part of it runs on the CPU
+              and it gets more than 3× slower — the table shows that honestly.
+            </p>
+          </div>
+
+          <div class="rescard" id="dResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- why -->
+  <section id="why">
+    <div class="wrap">
+      <div class="eyebrow">WHY NOW</div>
+      <h2>A monthly bill, and your contracts on someone else's server.<br>Move it into your own machine.</h2>
+      <p class="sub">Cloud AI is convenient, but it costs you money, control, and sometimes confidentiality.</p>
+      <div class="pain">
+        <div><span>01 · Cost</span>$20 a month × 3 years = $720. You pay for the months you never open it.</div>
+        <div><span>02 · Leakage</span>The moment a contract, a patient note or an unpublished draft goes to an outside server, you lose control of it.</div>
+        <div><span>03 · Refusals</span>A perfectly ordinary work request, answered with "I can't help with that".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="eyebrow">PRICING</div>
+      <h2>Pay once, keep using it</h2>
+      <p class="sub">One price covers installation, configuration and the guide. The models are open source — no extra fees, ever.</p>
+
+      <div class="tiers">
+        <article class="tier">
+          <h3>LIGHT</h3>
+          <div class="name">iPhone only</div>
+          <div class="price">$39<small>USD</small></div>
+          <p class="for">If you just want to try it</p>
+          <ul>
+            <li>PocketPal AI install guide</li>
+            <li>1B–4B model recommendation</li>
+            <li>Offline operation verified</li>
+            <li>6-prompt starter pack</li>
+            <li>7 days of chat support</li>
+            <li class="off">Mac / PC install</li>
+            <li class="off">iPhone remote access</li>
+          </ul>
+          <a class="btn btn-ghost" href="#order" data-tier="1">Start with Light</a>
+        </article>
+
+        <article class="tier best">
+          <span class="ribbon">Most chosen</span>
+          <h3>BEST</h3>
+          <div class="name">Mac / PC + iPhone</div>
+          <div class="price">$99<small>USD</small></div>
+          <p class="for">Turn the laptop you already own into your AI</p>
+          <ul>
+            <li>4B–35B model selected and installed</li>
+            <li>One-click install script (.sh / .ps1)</li>
+            <li>Tailscale private network</li>
+            <li>3-step iPhone guide</li>
+            <li>Open WebUI interface</li>
+            <li>Remote session, 10–15 min</li>
+            <li>7 days of free re-setup</li>
+          </ul>
+          <a class="btn btn-primary" href="#order" data-tier="2">Start with Best</a>
+        </article>
+
+        <article class="tier">
+          <h3>PRO</h3>
+          <div class="name">Private document chat</div>
+          <div class="price">$199<small>USD</small></div>
+          <p class="for">If your documents have to stay in-house</p>
+          <ul>
+            <li>Everything in Best</li>
+            <li>1:1 setup for your hardware</li>
+            <li>Local RAG over your PDFs and contracts</li>
+            <li>Written manual for your staff</li>
+            <li>Disclaimer and licence documents</li>
+            <li>Remote session, 30–40 min</li>
+            <li>30 days of priority support</li>
+          </ul>
+          <a class="btn btn-ghost" href="#order" data-tier="3">Start with Pro</a>
+        </article>
+      </div>
+      <p class="sub" style="margin:18px 0 0;font-size:13px">
+        In Korea and paying in KRW? The Korean page lists ₩49,000 / ₩149,000 / ₩290,000 —
+        <a href="../" hreflang="ko" style="color:var(--teal)">KO / KRW</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- models -->
+  <section id="spec">
+    <div class="wrap">
+      <div class="eyebrow">SPEC MATCH</div>
+      <h2>Tell me the specs, and the model picks itself</h2>
+      <p class="sub">Bigger isn't better. If it doesn't fit the memory, it crawls — and you stop using it.</p>
+      <div class="tablewrap scroll">
+        <table>
+          <thead><tr><th>Memory</th><th>Model</th><th>Size</th><th>Expected speed</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td>8GB</td><td>Qwen3.5 4B</td><td>3.3GB</td><td>~10–20 tok/s</td><td>Summaries, email, everyday chat</td></tr>
+            <tr><td>16GB</td><td><b>Qwen3.5 9B</b></td><td>6.6GB</td><td>~12–25 tok/s</td><td>Long text, translation, code (sweet spot)</td></tr>
+            <tr><td>24–32GB</td><td><b>Qwen3.5 27B</b></td><td>17GB</td><td>~8–18 tok/s</td><td>Contract review, long reports, hard reasoning</td></tr>
+            <tr><td>32GB+ (Mac/GPU)</td><td>Qwen3.5 35B-A3B (MoE)</td><td>19GB</td><td>~20–40 tok/s</td><td>35B-class writing at 3B-class speed</td></tr>
+            <tr><td>64GB</td><td>Qwen3.5 35B</td><td>24GB</td><td>~9–20 tok/s</td><td>Flagship quality, long context</td></tr>
+            <tr><td>128GB</td><td>Qwen3.5 122B</td><td>81GB</td><td>~3–6 tok/s</td><td>Large corpora, agents (slow but capable)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:16px;font-size:13.5px">
+        ※ Speeds are conservative estimates from memory bandwidth; your chip, GPU and quantisation change them.
+        Use the diagnoser above for your own machine. If a download fails, the setup falls back to an alternative
+        model (Qwen3 abliterated → Dolphin3). On an iPhone alone the ceiling is 1B–4B — a 27B model on a phone is
+        physically impossible, and I won't pretend otherwise.
+      </p>
+    </div>
+  </section>
+
+  <!-- how -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>Four steps, start to finish</h2>
+      <p class="sub">All you do is send one screenshot of your specs and pay.</p>
+      <div class="steps">
+        <div class="step"><h4>Send your specs</h4><p>A screenshot of your device info and what you want to use it for.</p></div>
+        <div class="step"><h4>Model confirmed</h4><p>I pick the model and a fallback, and tell you why.</p></div>
+        <div class="step"><h4>Setup</h4><p>Script delivered, or a remote session — your choice.</p></div>
+        <div class="step"><h4>Verify &amp; hand over</h4><p>Three test questions, then the manual and the keys.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- security -->
+  <section id="security">
+    <div class="wrap">
+      <div class="eyebrow">PRIVACY BY DESIGN</div>
+      <h2>Why I can say "nothing leaves the device"</h2>
+      <p class="sub">It isn't a promise, it's a question of which ports are open.</p>
+      <div class="diagram">
+        <div class="line">[your Mac] <span class="box">Ollama 127.0.0.1:11434</span> ── <span class="box">Open WebUI 127.0.0.1:3000</span></div>
+        <div class="line">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;└──────── <span class="box">Tailscale private net (WireGuard)</span> ────────┘</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="box">[your iPhone · LTE]</span></div>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-item"><b>Inference stays on the machine</b><span>Prompts are never sent to an outside API.</span></div>
+        <div class="sec-item"><b>Ports bound to localhost</b><span>No router port-forwarding. Nothing is exposed to the internet.</span></div>
+        <div class="sec-item"><b>Remote access, private network only</b><span>Only devices signed into your own account can reach it.</span></div>
+        <div class="sec-item"><b>No subscription</b><span>If a price changes or a service shuts down, your AI stays.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow">FAQ</div>
+      <h2>Before you pay</h2>
+      <p class="sub">The uncomfortable answers are here too.</p>
+
+      <details open>
+        <summary>Are those tok/s numbers real?</summary>
+        <p>They're deliberately conservative estimates: memory bandwidth ÷ model size × an efficiency factor of
+        0.45–0.55, and real measurements land within about ±30%. Quantisation, context length and background load
+        all move it. Before you pay, I measure the real number on your machine and send it to you.</p>
+      </details>
+      <details>
+        <summary>I only have an iPhone. Can I buy Best?</summary>
+        <p>No. Best and Pro need a Mac or PC. With a phone alone, take Light ($39). A 27B model on a phone is not possible.</p>
+      </details>
+      <details>
+        <summary>What does "uncensored" actually mean?</summary>
+        <p>That the model doesn't refuse ordinary requests. Cloud providers block perfectly normal work and creative
+        requests with their safety layers; a local model has no layer in between. It is not a tool for illegal content:
+        child sexual abuse material, weapons or drug manufacturing, and unauthorised access to other systems are refused.</p>
+      </details>
+      <details>
+        <summary>I have an Intel Mac. Will it work?</summary>
+        <p>It installs, but it is far slower than Apple Silicon. Send your specs and I'll judge whether it's usable
+        first — if it isn't, I don't take the payment.</p>
+      </details>
+      <details>
+        <summary>Will this upset my company's security policy?</summary>
+        <p>No data leaving the device helps, but your company sets its own rules. Get your IT or security contact to
+        sign off before installing it on a work machine. Pro includes a written architecture description you can hand them.</p>
+      </details>
+      <details>
+        <summary>Does my iPhone stop working when the computer is off?</summary>
+        <p>Yes. The computer at home has to be awake. I set it up so it doesn't fall into sleep mode.</p>
+      </details>
+      <details>
+        <summary>What's the refund policy?</summary>
+        <p>Full refund before work starts. After that, a partial refund based on what's left. If the result doesn't work
+        as described, you get a re-setup or a full refund.</p>
+      </details>
+      <details>
+        <summary>What if the AI gets things wrong?</summary>
+        <p>Local models get things wrong too. Contracts, medical and legal judgements need the source document and a
+        professional. That's stated in the manual as well.</p>
+      </details>
+      <details>
+        <summary>How do I pay from outside Korea?</summary>
+        <p>Send the request, and I confirm scope and the exact amount with you first. The payment link (card) is sent
+        after that confirmation — nothing is charged before you've agreed to the amount.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- order -->
+  <section id="order">
+    <div class="wrap">
+      <div class="builder">
+        <div class="eyebrow">QUICK ORDER</div>
+        <h2 style="margin-bottom:8px">Build your request</h2>
+        <p class="sub" style="margin-bottom:24px">
+          Pick your options and the message writes itself. Copy it into the form, or into an email.
+          (The web form is in Korean — if that's awkward, email the same text to
+          <a href="mailto:yujin06344@gmail.com" style="color:var(--teal)">yujin06344@gmail.com</a>.)
+        </p>
+        <div class="builder-grid">
+          <div>
+            <div class="field">
+              <label>Package</label>
+              <div class="seg" id="segTier">
+                <button type="button" data-v="1">Light $39</button>
+                <button type="button" data-v="2" aria-pressed="true">Best $99</button>
+                <button type="button" data-v="3">Pro $199</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Device</label>
+              <div class="seg" id="segOS">
+                <button type="button" data-v="macos" aria-pressed="true">macOS</button>
+                <button type="button" data-v="windows">Windows</button>
+                <button type="button" data-v="iphone">iPhone only</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Memory</label>
+              <select id="ram">
+                <option value="8">8GB</option>
+                <option value="16" selected>16GB</option>
+                <option value="24">24GB</option>
+                <option value="32">32GB</option>
+                <option value="64">64GB</option>
+                <option value="128">128GB or more</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>iPhone access</label>
+              <div class="seg" id="segIphone">
+                <button type="button" data-v="yes" aria-pressed="true">Yes</button>
+                <button type="button" data-v="no">No</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Main use</label>
+              <div class="seg" id="segUse">
+                <button type="button" data-v="work" aria-pressed="true">Work documents</button>
+                <button type="button" data-v="creative">Creative</button>
+                <button type="button" data-v="study">Study</button>
+                <button type="button" data-v="code">Code</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="dlabel">Your request</span>
+            <div class="out" id="out"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn btn-ghost copy" id="copyBtn" type="button" style="margin-top:0;flex:1;min-width:140px">Copy</button>
+              <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfY5o7GDtYYHS8KBAuP1RtPnTv2EZ9KevF1xAkktM3ky1yXyQ/viewform" target="_blank" rel="noopener" style="flex:1.4;min-width:180px">Open the form →</a>
+            </div>
+            <div class="quote" id="quote"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- final -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2>The surest way to cancel a subscription<br>is to own the AI instead.</h2>
+        <p>One screenshot of your specs is enough to start. If your device can't do it, I won't take your money.</p>
+        <a class="btn btn-primary" href="#diag">Check my device first</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 PRIVATE LOCAL AI · Yujin Kim · yujin06344@gmail.com</div>
+      <div><a href="../">한국어 (KRW)</a> · Terms · Privacy · Refunds</div>
+    </div>
+    <p class="warn">
+      This service is environment setup work: running open-source models on your own hardware. Models themselves are
+      not sold. You are responsible for the accuracy and legality of what the model produces. Illegal use — including
+      child sexual abuse material, weapons or drug manufacturing, and unauthorised access to other systems — is refused.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════ shared constants ═══════════ */
+  var PRICE = {1:39, 2:99, 3:199};
+  var NAME  = {1:"Light · iPhone only", 2:"Best · Mac/PC + iPhone", 3:"Pro · private document chat"};
+  var CUR   = "USD";
+
+  /* ═══════════ diagnoser data ═══════════ */
+  // bw: memory bandwidth in GB/s — the real ceiling on tok/s
+  var MAC = {
+    m1:{bw:68,  n:"M1"},
+    m1p:{bw:200,n:"M1 Pro"},
+    m1m:{bw:400,n:"M1 Max"},
+    m2:{bw:100, n:"M2"},
+    m2p:{bw:200,n:"M2 Pro"},
+    m2m:{bw:400,n:"M2 Max"},
+    m3:{bw:100, n:"M3"},
+    m3p:{bw:150,n:"M3 Pro"},
+    m3m:{bw:350,n:"M3 Max"},
+    m4:{bw:120, n:"M4"},
+    m4p:{bw:273,n:"M4 Pro"},
+    m4m:{bw:410,n:"M4 Max"}
+  };
+  var GPU = {
+    rtx3060:{bw:360,  v:12, n:"RTX 3060 12GB"},
+    rtx4060:{bw:272,  v:8,  n:"RTX 4060 8GB"},
+    rtx4060ti:{bw:288,v:16, n:"RTX 4060 Ti 16GB"},
+    rtx4070:{bw:504,  v:12, n:"RTX 4070 12GB"},
+    rtx4080:{bw:717,  v:16, n:"RTX 4080 16GB"},
+    rtx4090:{bw:1008, v:24, n:"RTX 4090 24GB"},
+    rtx5070:{bw:672,  v:12, n:"RTX 5070 12GB"},
+    rtx5080:{bw:960,  v:16, n:"RTX 5080 16GB"},
+    rtx5090:{bw:1792, v:32, n:"RTX 5090 32GB"}
+  };
+
+  // size: Q4 file size (GB) · active: bytes actually read per token (GB)
+  var MODELS = [
+    {id:"122b", name:"Qwen3.5 122B", size:81, active:81, mem:128,
+     work:["Large corpus analysis","Agent workflows","Multilingual long documents","Top-tier reasoning"]},
+    {id:"35b", name:"Qwen3.5 35B", size:24, active:24, mem:32,
+     work:["Long reports and analysis","Very long context","Complex code work","High-quality writing"]},
+    {id:"35ba3b", name:"Qwen3.5 35B-A3B (MoE)", size:19, active:3.6, mem:32,
+     work:["35B-class writing quality","Fast responses (3.6GB active)","Conversational long-form work","Code and refactoring"]},
+    {id:"27b", name:"Qwen3.5 27B", size:17, active:17, mem:24,
+     work:["Contract and report review","Multi-step reasoning","Local RAG over your PDFs","Complex code review"]},
+    {id:"9b", name:"Qwen3.5 9B", size:6.6, active:6.6, mem:12,
+     work:["Long summaries and translation","Meeting notes, first drafts","Coding help","A clear step up in writing"]},
+    {id:"4b", name:"Qwen3.5 4B", size:3.3, active:3.3, mem:8,
+     work:["Emails and notices","Document summaries","Short translations","Everyday questions"]}
+  ];
+
+  var d = {os:"macos", chip:"m4", ram:"16", gpu:"none"};
+
+  function profile(){
+    var ram = +d.ram, c, g;
+    if(d.os === "macos"){
+      c = MAC[d.chip];
+      return {bw:c.bw, eff:.55, usable:ram*0.72, over:1.8, label:"macOS · " + c.n + " · " + ram + "GB"};
+    }
+    if(d.os === "windows"){
+      if(d.gpu === "none"){
+        return {bw:55, eff:.45, usable:ram*0.8, over:3, cpuOnly:true,
+                label:"Windows · integrated graphics · " + ram + "GB"};
+      }
+      g = GPU[d.gpu];
+      return {bw:g.bw, eff:.5, usable:(g.v - 1.8), over:1.8, vram:g.v,
+              label:"Windows · " + g.n + " · RAM " + ram + "GB"};
+    }
+    if(d.os === "pc"){
+      return {bw:55, eff:.45, usable:ram*0.8, over:3, cpuOnly:true,
+              label:"PC, CPU inference · " + ram + "GB"};
+    }
+    return {bw:60, eff:.45, usable:5.5, over:1.2, cpuOnly:true, iphone:true, label:"iPhone only (PocketPal)"};
+  }
+
+  function speed(m, p){
+    var v = p.bw / m.active * p.eff;
+    if(m.id === "35ba3b") v = Math.min(v, 90);
+    return v;
+  }
+
+  function fits(m, p){ return (m.size + p.over) <= p.usable; }
+
+  function rng(v){
+    var lo = Math.max(1, Math.round(v*0.8));
+    var hi = Math.max(lo+1, Math.round(v*1.15));
+    return lo + "–" + hi;
+  }
+
+  function verdict(v){
+    if(v >= 25) return ["v-good","Faster than you can read. Comfortable all day."];
+    if(v >= 15) return ["v-good","Plenty for real use — answers come out steadily."];
+    if(v >= 8)  return ["v-mid","Usable. Long answers make you wait a moment."];
+    if(v >= 4)  return ["v-mid","Keep it to short summaries and drafts. Long output is slow."];
+    return ["v-bad","Not recommended on this machine. Drop to a smaller model, or change hardware."];
+  }
+
+  function renderDiag(){
+    var p = profile();
+    var rows = "", sel = null;
+
+    var usableList = MODELS.filter(function(m){ return fits(m, p); });
+    for(var i=0;i<usableList.length;i++){
+      if(speed(usableList[i], p) >= 8){ sel = usableList[i]; break; }
+    }
+    if(!sel && usableList.length) sel = usableList[usableList.length-1];
+
+    var html = "";
+
+    if(!sel){
+      html += '<div class="res-top"><div class="res-model"><span>Result</span>Not feasible on this machine</div>' +
+              '<div class="res-speed"><b>—</b><i>tok/s</i><em>' + p.label + '</em></div></div>' +
+              '<div class="verdict v-bad">There isn\'t enough memory for even the smallest model (4B · 3.3GB). ' +
+              'Stay on a cloud AI for now, or add memory first — I won\'t take a payment for this.</div>';
+      document.getElementById("dResult").innerHTML = html;
+      return;
+    }
+
+    var v = speed(sel, p);
+    var vd = verdict(v);
+    var pct = Math.max(2, Math.min(100, (v/45)*100));
+
+    MODELS.forEach(function(m){
+      var ok = fits(m, p);
+      var sp = speed(m, p);
+      var isSel = (m.id === sel.id);
+      rows += '<tr class="' + (isSel ? "sel" : "") + '">' +
+              '<td>' + m.name + '</td>' +
+              '<td class="num">' + m.size + 'GB</td>' +
+              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? rng(sp) + " tok/s" : "—") + '</td>' +
+              '<td class="num ' + (ok ? "yes" : "no") + '">' + (ok ? "✓" : "✗") + '</td>' +
+              '</tr>';
+    });
+
+    var work = sel.work.map(function(w){ return "<li>" + w + "</li>"; }).join("");
+    var maxModel = MODELS.filter(function(m){ return fits(m,p); })[0].name.replace(" (MoE)","");
+
+    html +=
+      '<div class="res-top">' +
+        '<div class="res-model"><span>Recommended model</span>' + sel.name + '</div>' +
+        '<div class="res-speed"><b>' + rng(v) + '</b><i>tok/s</i><em>estimate · conservative</em></div>' +
+      '</div>' +
+      '<div><div class="speedbar"><u style="left:' + pct.toFixed(1) + '%"></u></div>' +
+      '<div class="speedscale"><span>1</span><span>10</span><span>20</span><span>30</span><span>45+</span></div></div>' +
+      '<div class="res-meta">' +
+        '<div><span>Model file</span><b>' + sel.size + 'GB</b></div>' +
+        '<div><span>Memory needed</span><b>' + (sel.size + p.over).toFixed(1) + 'GB+</b></div>' +
+        '<div><span>Your machine</span><b>' + p.label + '</b></div>' +
+        '<div><span>Biggest you could run</span><b>' + maxModel + '</b></div>' +
+      '</div>' +
+      '<div class="verdict ' + vd[0] + '">' + vd[1] + '</div>' +
+      '<div class="res-work"><b>What this machine can do</b><ul>' + work + '</ul></div>' +
+      '<div class="scroll"><table class="mtbl">' +
+        '<thead><tr><th>Model</th><th class="num">Size</th><th class="num">Speed</th><th class="num">Fits</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>' +
+      '<div class="res-cta">' +
+        '<button type="button" class="btn btn-primary" id="diagApply">Request this setup →</button>' +
+        '<a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfY5o7GDtYYHS8KBAuP1RtPnTv2EZ9KevF1xAkktM3ky1yXyQ/viewform" target="_blank" rel="noopener">Open the form</a>' +
+      '</div>';
+
+    document.getElementById("dResult").innerHTML = html;
+
+    var apply = document.getElementById("diagApply");
+    if(apply){
+      apply.addEventListener("click", function(){ applyDiag(sel, v, p); });
+    }
+  }
+
+  function applyDiag(sel, v, p){
+    oState.diag = sel.name + " · about " + rng(v) + " tok/s";
+    if(d.os === "iphone"){
+      oState.os = "iphone"; oState.tier = "1";
+    } else {
+      oState.os = (d.os === "windows") ? "windows" : "macos";
+      if(oState.tier === "1") oState.tier = "2";
+    }
+    oState.ram = String(Math.min(128, Math.max(8, +d.ram)));
+    var ramSel = document.getElementById("ram");
+    var found = false;
+    for(var i=0;i<ramSel.options.length;i++){
+      if(ramSel.options[i].value === oState.ram){ found = true; break; }
+    }
+    if(!found) oState.ram = "128";
+    ramSel.value = oState.ram;
+    syncBuilder();
+    renderOrder();
+    var target = document.getElementById("order");
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ═══════════ diagnoser events ═══════════ */
+  function segInit(id, key, onChange){
+    var box = document.getElementById(id);
+    if(!box) return;
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if(!b) return;
+      box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      d[key] = b.dataset.v;
+      if(onChange) onChange();
+      renderDiag();
+    });
+  }
+
+  segInit("dOS", "os", function(){
+    document.getElementById("dChipBox").style.display = (d.os === "macos") ? "" : "none";
+    document.getElementById("dGpuBox").style.display = (d.os === "windows") ? "" : "none";
+    document.getElementById("dRamBox").style.display = (d.os === "iphone") ? "none" : "";
+  });
+  segInit("dRam", "ram");
+
+  document.getElementById("dChip").addEventListener("change", function(e){ d.chip = e.target.value; renderDiag(); });
+  document.getElementById("dGpu").addEventListener("change", function(e){ d.gpu = e.target.value; renderDiag(); });
+
+  /* ═══════════ order builder ═══════════ */
+  var oState = {tier:"2", os:"macos", ram:"16", iphone:"yes", use:"work", diag:null};
+
+  function bseg(id, key){
+    var box = document.getElementById(id);
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if(!b) return;
+      box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      oState[key] = b.dataset.v;
+      if(key === "os" && oState.os === "iphone"){
+        oState.tier = "1";
+        document.querySelectorAll("#segTier button").forEach(function(x){
+          x.setAttribute("aria-pressed", x.dataset.v === "1" ? "true" : "false");
+        });
+      }
+      if(key === "tier" && oState.tier === "1"){
+        oState.os = "iphone";
+        document.querySelectorAll("#segOS button").forEach(function(x){
+          x.setAttribute("aria-pressed", x.dataset.v === "iphone" ? "true" : "false");
+        });
+      }
+      renderOrder();
+    });
+  }
+  bseg("segTier","tier"); bseg("segOS","os"); bseg("segIphone","iphone"); bseg("segUse","use");
+  document.getElementById("ram").addEventListener("change", function(e){ oState.ram = e.target.value; renderOrder(); });
+
+  function renderOrder(){
+    var isPhoneOnly = oState.os === "iphone";
+    document.getElementById("ram").disabled = isPhoneOnly;
+    var osLabel = {macos:"macOS", windows:"Windows", iphone:"iPhone only"}[oState.os];
+    var lines = [
+      "[Private Local AI — setup request]",
+      "Package : " + NAME[oState.tier] + " ($" + PRICE[oState.tier] + " " + CUR + ")",
+      "Device : " + osLabel + (isPhoneOnly ? "" : " / " + oState.ram + "GB RAM"),
+      "iPhone access : " + (isPhoneOnly ? "n/a (phone only)" : (oState.iphone === "yes" ? "yes" : "no")),
+      "Main use : " + oState.use
+    ];
+    if(oState.diag) lines.push("Diagnosis : " + oState.diag);
+    lines.push("", "I'll attach a screenshot of my device specs.", "Please reply with the model you'd pick and a schedule.");
+    document.getElementById("out").textContent = lines.join("\n");
+    document.getElementById("quote").innerHTML =
+      "Estimated <b>$" + PRICE[oState.tier] + " " + CUR + "</b> · confirmed after we talk";
+  }
+
+  function syncBuilder(){
+    document.querySelectorAll("#segTier button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.v === oState.tier ? "true" : "false");
+    });
+    document.querySelectorAll("#segOS button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.v === oState.os ? "true" : "false");
+    });
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", async function(){
+    var txt = document.getElementById("out").textContent;
+    var btn = this;
+    try{
+      await navigator.clipboard.writeText(txt);
+      btn.textContent = "Copied ✓";
+    }catch(e){
+      var ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      btn.textContent = "Copied ✓";
+    }
+    setTimeout(function(){ btn.textContent = "Copy"; }, 1800);
+  });
+
+  document.querySelectorAll('a[data-tier]').forEach(function(a){
+    a.addEventListener("click", function(){
+      var v = this.dataset.tier;
+      oState.tier = v;
+      if(v === "1"){ oState.os = "iphone"; }
+      else if(oState.os === "iphone"){ oState.os = "macos"; }
+      syncBuilder();
+      renderOrder();
+    });
+  });
+
+  /* ═══════════ start ═══════════ */
+  renderDiag();
+  renderOrder();
+})();
+</script>
+</body>
+</html>
