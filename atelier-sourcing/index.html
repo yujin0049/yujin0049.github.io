@@ -103,6 +103,7 @@ header.hero{padding:96px 0 84px;position:relative;border-bottom:1px solid var(--
 .btn.ghost{background:transparent;color:var(--cream);border-color:var(--line-2)}
 .btn.ghost:hover{border-color:var(--jade-2);box-shadow:0 14px 34px -18px rgba(95,140,124,.6)}
 .btn .arrow{font-family:var(--serif);font-size:16px;letter-spacing:0}
+.req-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
 .hero-aside{border-left:1px solid var(--line);padding-left:32px;display:grid;gap:22px}
 .stat{padding-bottom:18px;border-bottom:1px solid var(--line)}
 .stat:last-child{border-bottom:0;padding-bottom:0}
@@ -941,8 +942,11 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       <div class="req-main">
         <p class="eyebrow" style="margin-bottom:14px">Anonymous Request Form</p>
         <h3>품목·사진·수량만 남기세요.<br>계좌도, 실명도 필요 없습니다.</h3>
-        <p>구글 폼은 <b>이메일·구글 계정을 수집하지 않습니다.</b> 회신 받을 연락처 한 가지(이메일 또는 오픈채팅 닉네임)만 남겨주세요. 결제 방법은 견적 확정 후 1:1로 안내합니다.</p>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdwL98bnTO4Tnix_krZpbu3GE9ScV1SarPryprKhiffmkSoow/viewform" target="_blank" rel="noopener">소싱 의뢰서 작성하기 <span class="arrow">↗</span></a>
+        <p><b>로그인도, 실명도 필요 없습니다.</b> 오른쪽 아래 <b>실시간 채팅</b>에서는 샤오홍슈·인스타 <b>캡처 사진을 그대로 첨부</b>해 보낼 수 있고, 아래 의뢰서 양식은 이메일·구글 계정을 수집하지 않습니다. 회신 받을 연락처 한 가지(이메일 또는 오픈채팅 닉네임)만 남겨주세요. 결제 방법은 견적 확정 후 1:1로 안내합니다.</p>
+        <div class="req-cta">
+          <a class="btn" href="#request" onclick="if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();}return false;">익명 1:1 채팅 열기 <span class="arrow">→</span></a>
+          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdwL98bnTO4Tnix_krZpbu3GE9ScV1SarPryprKhiffmkSoow/viewform" target="_blank" rel="noopener">의뢰서 양식으로 작성 <span class="arrow">↗</span></a>
+        </div>
         <ol class="req-steps">
           <li><span><b>의뢰</b> — 품목·참고 링크(또는 사진)·희망 수량·사이즈·색상·연락처</span></li>
           <li><span><b>3곳 비교 견적</b> — 상품가·MOQ·샘플비·납기·운임·관세까지 포함한 착지가 명세</span></li>
@@ -1170,5 +1174,18 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
   render();
 })();
 </script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b249e901c947343c8217bde/1ka3gmps';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
