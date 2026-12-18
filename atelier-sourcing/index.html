@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER SOURCING — 취향 특수 소싱 큐레이션 · 의뢰 데스크</title>
+<meta name="description" content="성수 모듈 선반·버섯 조명, 광저우 꾸뛰르 코르셋, 선전 오닉스 시그넷, 롄윈강 수제 네일. 1688 대량 발주부터 샤오홍슈·시엔위·인스타 소규모 아틀리에 게시물까지 — 같은 취향만 골라오는 중국 직소싱 큐레이션·착지가 계산기·비공개 의뢰 폼.">
+<meta property="og:title" content="ATELIER SOURCING — 취향 특수 소싱 큐레이션">
+<meta property="og:description" content="취향이 까다로우면, 소싱도 까다로워야 한다. 4대 취향 소싱 지도 · 원천 공장 감별 체크리스트 · 착지가 계산기 · 비공개 소싱 의뢰.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yujin0049.github.io/atelier-sourcing/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0908'/%3E%3Cpath d='M32 8 54 52H43.5L32 27 20.5 52H10z' fill='%23C98D93'/%3E%3Ccircle cx='32' cy='48' r='4' fill='%239FBBAE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0908;
+  --ink-2:#120E0C;
+  --ink-3:#1A1411;
+  --ink-4:#221A16;
+  --cream:#EFE7DA;
+  --cream-2:#D8CCBA;
+  --dim:#A99D8B;
+  --dim-2:#7D7263;
+  --rose:#C98D93;
+  --rose-2:#E4B7B9;
+  --rose-deep:#7E4B52;
+  --jade:#5F8C7C;
+  --jade-2:#9FBBAE;
+  --jade-deep:#2F4D44;
+  --gold:#C6A972;
+  --line:rgba(239,231,218,.14);
+  --line-2:rgba(239,231,218,.28);
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --display:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:2px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(201,141,147,.16), transparent 60%),
+    radial-gradient(900px 600px at 96% 4%, rgba(95,140,124,.15), transparent 58%),
+    radial-gradient(800px 800px at 50% 120%, rgba(198,169,114,.08), transparent 60%),
+    var(--ink);
+  color:var(--cream);
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.8;
+  letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+}
+a{color:inherit}
+::selection{background:rgba(201,141,147,.35);color:var(--cream)}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--rose-2);margin:0 0 18px}
+.eyebrow .dot{color:var(--jade-2)}
+
+/* ── NAV ── */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,9,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.brand b{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.16em}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim-2);text-transform:uppercase}
+nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--cream);border-color:var(--rose)}
+
+/* ── HERO ── */
+header.hero{padding:96px 0 84px;position:relative;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.hero-edition{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.hero-edition .rule{height:1px;width:56px;background:var(--line-2)}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(38px,6.3vw,78px);line-height:1.22;letter-spacing:-.03em;margin:0 0 30px;
+}
+.hero h1 em{font-style:normal;color:var(--rose-2);position:relative;white-space:nowrap;z-index:0}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.28em;background:linear-gradient(90deg,rgba(201,141,147,.32),rgba(95,140,124,.18));z-index:-1}
+.hero .lead{font-size:17.5px;line-height:1.95;color:var(--cream-2);max-width:60ch;margin:0 0 38px}
+.hero .lead b{color:var(--cream);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:16px 26px;border:1px solid var(--rose);color:var(--ink);
+  background:linear-gradient(120deg,var(--rose-2),var(--rose));border-radius:var(--radius);
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(201,141,147,.65);filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--jade-2);box-shadow:0 14px 34px -18px rgba(95,140,124,.6)}
+.btn .arrow{font-family:var(--serif);font-size:16px;letter-spacing:0}
+.hero-aside{border-left:1px solid var(--line);padding-left:32px;display:grid;gap:22px}
+.stat{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:0;padding-bottom:0}
+.stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim-2);text-transform:uppercase;display:block;margin-bottom:6px}
+.stat .v{font-family:var(--display);font-size:34px;font-weight:500;line-height:1.1;color:var(--cream)}
+.stat .v small{font-family:var(--serif);font-size:13px;font-weight:400;color:var(--dim);margin-left:6px}
+.stat p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--dim)}
+
+/* ── ORNAMENT ── */
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 0 8px;color:var(--rose)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line-2))}
+.orn::after{background:linear-gradient(90deg,var(--line-2),transparent)}
+.orn svg{width:56px;height:14px}
+
+/* ── SECTIONS ── */
+section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:40px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,40px);line-height:1.3;letter-spacing:-.02em;margin:0}
+.sec-head h2 i{font-family:var(--display);font-style:italic;font-weight:400;color:var(--rose-2);font-size:1.08em;margin-right:.25em}
+.sec-head p{margin:10px 0 0;color:var(--dim);font-size:14.5px;max-width:62ch}
+.sec-no{font-family:var(--display);font-size:72px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,141,147,.45);font-weight:500;letter-spacing:-.02em}
+.note{font-size:12.5px;color:var(--dim-2);line-height:1.75}
+.note b{color:var(--dim);font-weight:500}
+
+/* ── FILTER ── */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.filters button{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim);background:transparent;border:1px solid var(--line-2);border-radius:999px;
+  padding:9px 18px;cursor:pointer;transition:all .16s ease;
+}
+.filters button:hover{color:var(--cream);border-color:var(--rose)}
+.filters button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+/* ── CATEGORY CARDS ── */
+.cards{display:grid;gap:26px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(170deg,rgba(239,231,218,.055),rgba(239,231,218,.012) 45%,rgba(239,231,218,.025));
+  padding:40px 40px 36px;overflow:hidden;transition:border-color .25s ease, transform .25s ease;
+}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(239,231,218,.07);pointer-events:none}
+.card:hover{border-color:var(--line-2)}
+.card .ghost-no{position:absolute;right:26px;top:2px;font-family:var(--display);font-size:132px;line-height:1;color:rgba(239,231,218,.045);font-weight:500;pointer-events:none}
+.card[data-cat]{display:block}
+.card[hidden]{display:none}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:8px}
+.card-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--jade-2);text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.1vw,34px);letter-spacing:-.02em;margin:0 0 14px;line-height:1.3}
+.card h3 span{font-family:var(--display);font-style:italic;font-weight:400;color:var(--rose-2);font-size:.72em;margin-left:10px;letter-spacing:0}
+.tagline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--cream-2);border:1px solid rgba(201,141,147,.42);background:rgba(201,141,147,.08);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.tag.j{border-color:rgba(159,187,174,.4);background:rgba(95,140,124,.1)}
+.card-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:8px}
+.block-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim-2);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.block-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.zone{font-size:14.5px;color:var(--cream-2);margin:0 0 20px;line-height:1.8}
+.zone b{color:var(--cream);font-weight:500}
+.zone .cn{font-family:var(--mono);font-size:12px;color:var(--jade-2);margin-left:2px}
+
+/* price gap */
+.gap{display:grid;gap:0;border-top:1px solid var(--line)}
+.gap-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.gap-row .name{font-size:13.5px;color:var(--cream-2);line-height:1.55}
+.gap-row .name small{display:block;color:var(--dim-2);font-size:11.5px;font-family:var(--mono);letter-spacing:.02em;margin-top:2px}
+.gap-row .nums{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.gap-row .retail{color:var(--dim-2);text-decoration:line-through;text-decoration-color:rgba(169,157,139,.55)}
+.gap-row .to{color:var(--dim-2)}
+.gap-row .factory{color:var(--rose-2);font-weight:500}
+.gap-row .ratio{font-family:var(--display);font-style:italic;font-size:20px;color:var(--jade-2);min-width:64px;text-align:right;line-height:1}
+.gap-row .kr{display:block;text-align:right;font-family:var(--serif);font-size:11.5px;color:var(--dim);margin-top:2px}
+
+/* keyword list */
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.kw span{font-family:var(--mono);font-size:11px;color:var(--jade-2);border:1px solid rgba(159,187,174,.3);padding:4px 10px;border-radius:2px;background:rgba(95,140,124,.07);letter-spacing:.02em}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.7;color:var(--cream-2)}
+.check li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1px solid var(--rose);transform:rotate(45deg);background:rgba(201,141,147,.14)}
+.check li b{color:var(--cream);font-weight:500}
+.tip{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--jade);background:rgba(95,140,124,.08);font-size:13px;line-height:1.75;color:var(--cream-2)}
+.tip b{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--jade-2);display:block;margin-bottom:4px;font-weight:500}
+.refs{font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.06em;margin-top:16px}
+.refs a{color:var(--dim-2);text-decoration:none;border-bottom:1px dotted rgba(169,157,139,.5)}
+.refs a:hover{color:var(--rose-2)}
+
+/* ── FACTORY CHECK (section 02) ── */
+.fc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.fc{padding:28px 28px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .2s ease}
+.fc:hover{background:rgba(239,231,218,.03)}
+.fc .no{font-family:var(--display);font-style:italic;font-size:30px;color:var(--rose-2);line-height:1;display:block;margin-bottom:12px}
+.fc h4{margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+.fc h4 code{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--jade-2);background:rgba(95,140,124,.12);border:1px solid rgba(159,187,174,.25);padding:2px 6px;border-radius:2px;white-space:nowrap}
+.fc p{margin:0;font-size:13.5px;line-height:1.8;color:var(--cream-2)}
+.fc p b{color:var(--cream);font-weight:500}
+.fc p small{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--dim-2);letter-spacing:.03em}
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.dd{border:1px solid var(--line);padding:26px 28px;border-radius:var(--radius)}
+.dd h5{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--jade-2)}
+.dd.bad h5{color:var(--rose-2)}
+.dd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dd li{font-size:13.5px;line-height:1.7;color:var(--cream-2);padding-left:18px;position:relative}
+.dd li::before{content:"—";position:absolute;left:0;color:var(--dim-2)}
+.dd.bad li::before{content:"×";color:var(--rose)}
+
+/* ── CALCULATOR (section 03) ── */
+.calc{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,rgba(239,231,218,.05),rgba(239,231,218,.015))}
+.calc-form{padding:34px 34px 30px;border-right:1px solid var(--line)}
+.calc-res{padding:34px;background:linear-gradient(180deg,rgba(201,141,147,.09),rgba(95,140,124,.06));display:flex;flex-direction:column}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.field label small{color:var(--dim-2);text-transform:none;letter-spacing:0;font-family:var(--serif);font-size:11px}
+.field input[type=number]{
+  width:100%;background:rgba(11,9,8,.55);border:1px solid var(--line-2);border-radius:var(--radius);
+  color:var(--cream);font-family:var(--mono);font-size:15px;padding:12px 13px;outline:none;
+  -moz-appearance:textfield;
+}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,141,147,.14)}
+.field .hint{font-size:11.5px;color:var(--dim-2);line-height:1.55}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 12px;background:transparent;color:var(--dim);border:1px solid var(--line-2);border-radius:999px;cursor:pointer}
+.seg button:hover{color:var(--cream);border-color:var(--rose)}
+.seg button[aria-pressed="true"]{background:var(--jade);color:var(--ink);border-color:var(--jade);font-weight:500}
+.checkline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none}
+.checkline input{accent-color:var(--rose);width:15px;height:15px}
+.divider{height:1px;background:var(--line);margin:24px 0 20px}
+.res-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.res-big{font-family:var(--display);font-weight:500;font-size:clamp(46px,6.4vw,72px);line-height:1.08;letter-spacing:-.02em;color:var(--cream);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.res-big small{font-family:var(--serif);font-size:15px;color:var(--dim);letter-spacing:0;margin-left:6px;font-weight:400}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:1px solid;margin-top:8px;width:fit-content}
+.badge.exempt{color:var(--jade-2);border-color:rgba(159,187,174,.55);background:rgba(95,140,124,.14)}
+.badge.taxed{color:var(--rose-2);border-color:rgba(228,183,185,.55);background:rgba(201,141,147,.14)}
+.break{margin-top:22px;border-top:1px solid var(--line);}
+.break .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(239,231,218,.08);font-size:13px}
+.break .row span:first-child{color:var(--dim)}
+.break .row span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--cream-2);font-variant-numeric:tabular-nums}
+.break .row.total{border-bottom:0;padding-top:13px;font-size:14px}
+.break .row.total span:first-child{color:var(--cream)}
+.break .row.total span:last-child{color:var(--rose-2);font-size:15px;font-weight:500}
+.break .row.unit span:last-child{color:var(--jade-2)}
+.margin{margin-top:16px;padding:14px 16px;border:1px dashed rgba(198,169,114,.45);border-radius:var(--radius);font-size:13px;color:var(--cream-2);line-height:1.7}
+.margin b{font-family:var(--mono);color:var(--gold);font-weight:500}
+
+/* ── REQUEST (section 04) ── */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.req-main{border:1px solid var(--rose);background:linear-gradient(155deg,rgba(201,141,147,.16),rgba(11,9,8,.2) 55%,rgba(95,140,124,.12));padding:42px 40px;position:relative;overflow:hidden}
+.req-main::after{content:"SOURCE";position:absolute;right:-10px;bottom:-38px;font-family:var(--display);font-size:150px;letter-spacing:.02em;color:rgba(239,231,218,.045);pointer-events:none}
+.req-main h3{font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:0 0 14px}
+.req-main p{font-size:14.5px;line-height:1.9;color:var(--cream-2);margin:0 0 26px;max-width:46ch}
+.req-main p b{color:var(--cream);font-weight:500}
+.req-steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.req-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:13px;line-height:1.7;color:var(--cream-2)}
+.req-steps li::before{content:"0" counter(s);font-family:var(--display);font-style:italic;font-size:20px;color:var(--rose-2);line-height:1.2}
+.req-steps li b{color:var(--cream);font-weight:500}
+.req-side{display:grid;gap:22px}
+.panel{border:1px solid var(--line);padding:30px 30px 28px;border-radius:var(--radius);background:rgba(239,231,218,.025)}
+.panel h4{margin:0 0 12px;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+.panel h4 .cn{font-family:var(--mono);font-size:12px;color:var(--jade-2);display:block;margin-bottom:6px;letter-spacing:.06em;font-weight:400}
+.panel p{margin:0 0 12px;font-size:13.5px;line-height:1.8;color:var(--cream-2)}
+.panel p:last-child{margin-bottom:0}
+.panel p b{color:var(--cream);font-weight:500}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.panel li{font-size:13px;line-height:1.7;color:var(--cream-2);padding-left:20px;position:relative}
+.panel li::before{content:"◆";position:absolute;left:0;top:.05em;font-size:8px;color:var(--rose)}
+.panel.green{border-color:rgba(159,187,174,.32);background:rgba(95,140,124,.07)}
+.panel.green li::before{color:var(--jade-2)}
+.privacy{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);background:rgba(11,9,8,.35)}
+.privacy svg{flex:0 0 22px;width:22px;height:22px;margin-top:3px}
+.privacy p{margin:0;font-size:12.5px;line-height:1.75;color:var(--dim)}
+.privacy p b{color:var(--cream-2);font-weight:500}
+
+/* FAQ */
+.faq{margin-top:34px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;font-size:15.5px;font-weight:500;color:var(--cream);display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--display);font-size:22px;color:var(--rose-2);line-height:1;width:16px}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 4px 28px;font-size:13.5px;line-height:1.85;color:var(--cream-2);max-width:78ch}
+details p b{color:var(--cream);font-weight:500}
+
+/* SOURCES */
+.sources{columns:2;column-gap:40px;font-size:12px;line-height:1.75;color:var(--dim-2);margin:0;padding:0;list-style:none}
+.sources li{break-inside:avoid;margin-bottom:9px;padding-left:22px;position:relative}
+.sources li .n{position:absolute;left:0;font-family:var(--mono);color:var(--rose)}
+.sources a{color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(169,157,139,.4)}
+.sources a:hover{color:var(--rose-2)}
+
+footer{padding:54px 0 70px;color:var(--dim-2);font-size:12.5px;line-height:1.8}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+footer .fbrand{font-family:var(--display);font-size:22px;letter-spacing:.18em;color:var(--cream);font-weight:500}
+footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--dim-2);margin-top:4px}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-aside{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:28px;grid-template-columns:repeat(3,1fr)}
+  .card-grid{grid-template-columns:1fr;gap:28px}
+  .calc{grid-template-columns:1fr}
+  .calc-form{border-right:0;border-bottom:1px solid var(--line)}
+  .req{grid-template-columns:1fr}
+  .sources{columns:1}
+}
+@media (max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  header.hero{padding:64px 0 58px}
+  section{padding:64px 0}
+  .topbar nav{gap:16px}
+  .brand span{display:none}
+  .hero-aside{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr}
+  .sec-no{display:none}
+  .card{padding:28px 22px 26px}
+  .card .ghost-no{font-size:92px;right:14px}
+  .fc-grid{grid-template-columns:1fr}
+  .do-dont{grid-template-columns:1fr}
+  .field-grid{grid-template-columns:1fr}
+  .calc-form,.calc-res{padding:24px 20px}
+  .req-main{padding:30px 22px}
+  .gap-row{grid-template-columns:1fr}
+  .gap-row .nums{flex-wrap:wrap}
+  .gap-row .ratio{text-align:left}
+  .gap-row .kr{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ATELIER SOURCING 홈">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 54 52H43.5L32 27 20.5 52H10z" fill="#C98D93"/><circle cx="32" cy="48" r="4" fill="#9FBBAE"/></svg>
+      <b>ATELIER SOURCING</b><span>취향 특수 소싱 데스크</span>
+    </a>
+    <nav aria-label="섹션 이동">
+      <a href="#map">01 소싱 지도</a>
+      <a href="#factory">02 공장 감별</a>
+      <a href="#calc">03 착지가 계산기</a>
+      <a href="#request">04 소싱 의뢰</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-edition">
+          <span class="eyebrow" style="margin:0">VOL. 01 <span class="dot">·</span> 2026 WINTER EDITION</span>
+          <span class="rule"></span>
+          <span class="mono" style="font-size:10.5px;letter-spacing:.18em;color:var(--dim-2)">SEOUL — GUANGZHOU — ZHONGSHAN — LIANYUNGANG</span>
+        </div>
+        <h1>취향이 까다로우면,<br>소싱도 <em>까다로워야</em> 한다.</h1>
+        <p class="lead">
+          성수의 <b>모듈 선반·버섯 조명</b>, 광저우의 <b>꾸뛰르 코르셋</b>, 선전의 <b>오닉스 시그넷</b>,
+          롄윈강의 <b>수제 프레스온 네일</b>. 1688 대량 발주부터 샤오홍슈·시엔위·인스타의
+          소규모 독립 아틀리에 게시물 한 장까지 — 같은 취향을 가진 사람만을 위한 중국 직소싱 데스크.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#request">소싱 의뢰하기 <span class="arrow">→</span></a>
+          <a class="btn ghost" href="#map">4대 취향 소싱 지도 <span class="arrow">↓</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="핵심 숫자">
+        <div class="stat">
+          <span class="k">Style keyword → Process keyword</span>
+          <div class="v">+40<small>%</small></div>
+          <p>스타일 단어 대신 공정·재질어로 검색했을 때 원천 공장 매칭 확률 (1688 내부 데이터, 2026)</p>
+        </div>
+        <div class="stat">
+          <span class="k">과세 면세선 (개인통관)</span>
+          <div class="v">$150<small>이하 면세</small></div>
+          <p>넘으면 초과분이 아니라 전체 과세 · 의류·신발 13% · 일반 8% · 부가세 10%</p>
+        </div>
+        <div class="stat">
+          <span class="k">롄윈강 수제 네일 OEM</span>
+          <div class="v">¥15–20<small>/ 세트</small></div>
+          <p>기계식 1.5–5¥과 구분되는 수공정 OEM 라인 · 동하이현이 전국 수제 네일의 70%</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 <span class="dot">—</span> Curated Sourcing Map · 2026.12</p>
+        <h2><i>Four</i>취향 소싱 지도</h2>
+        <p>2026년 12월 한국에서 실제로 통하는 네 가지 취향(성수 모듈·버섯 조명 / 밤비코어·코르셋 / 비정형 실버·아쿠아 스플래시 / 꾸꾸·서리유리 네일)을 중국 핵심 산업단지와 실측 단가 갭에 붙였습니다.</p>
+      </div>
+      <div class="sec-no" aria-hidden="true">01</div>
+    </div>
+
+    <div class="filters" role="group" aria-label="카테고리 필터">
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" data-filter="furniture" aria-pressed="false">가구·조명·오브제</button>
+      <button type="button" data-filter="apparel" aria-pressed="false">꾸뛰르·빈티지 의류</button>
+      <button type="button" data-filter="jewelry" aria-pressed="false">보석·원석·유리</button>
+      <button type="button" data-filter="nail" aria-pressed="false">하이엔드 네일·파츠</button>
+    </div>
+
+    <div class="cards">
+
+      <!-- 01 FURNITURE -->
+      <article class="card" data-cat="furniture" id="furniture">
+        <span class="ghost-no" aria-hidden="true">01</span>
+        <div class="card-top">
+          <span class="card-kicker">Maison &amp; Lumière — 가구·조명·오브제</span>
+          <span class="mono" style="font-size:10.5px;color:var(--dim-2);letter-spacing:.14em">광둥 중산 <span style="color:var(--jade-2)">中山</span> · 이우 <span style="color:var(--jade-2)">义乌</span></span>
+        </div>
+        <h3>가구 · 조명 · 오브제 <span>Objets d'Atelier</span></h3>
+        <div class="tagline">
+          <span class="tag">성수 모듈 선반</span>
+          <span class="tag">버섯 조명</span>
+          <span class="tag">레진·유리 트레이 오브제</span>
+          <span class="tag j">무케렌시아 × 레브릭스 성수 팝업 (2026.12)</span>
+        </div>
+
+        <div class="card-grid">
+          <div>
+            <p class="block-label">2026 실측 단가 갭</p>
+            <div class="gap">
+              <div class="gap-row">
+                <div class="name">디자이너 레진·오브제 <small>소매(콘텐츠 마크업) → 중산 원천 공장</small></div>
+                <div>
+                  <div class="nums"><span class="retail">¥800</span><span class="to">→</span><span class="factory">¥32.5–120</span><span class="ratio">×6.7–24.6</span></div>
+                  <span class="kr">약 6,300–23,400원 (환율 195원 기준)</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">투명 아크릴 진열대 <small>소매 → 이우 공장 (48시간 발송 · 반품 배송비 포함)</small></div>
+                <div>
+                  <div class="nums"><span class="retail">¥25–35</span><span class="to">→</span><span class="factory">¥6.7</span><span class="ratio">×3.7–5.2</span></div>
+                  <span class="kr">약 1,300원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">구전(古镇) 테이블·플로어 램프 <small>1688 공장 페이지 소량 발주 실견: 1~5개부터</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥18–80</span><span class="to">/ 1~5개</span><span class="ratio"></span></div>
+                  <span class="kr">약 3,500–15,600원 · 천장·펜던트 ¥45–170 별도</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="block-label" style="margin-top:26px">공정·재질 검색 키워드</p>
+            <div class="kw">
+              <span>亚克力热弯成型</span><span>环氧树脂 浇铸</span><span>琉璃 烧制</span><span>铁艺 喷涂</span><span>复古 蘑菇台灯</span><span>模块 置物架</span><span>密度板 烤漆</span>
+            </div>
+
+            <p class="block-label">발주 체크리스트</p>
+            <ul class="check">
+              <li><b>깨지는 소재 포장</b> — 木架(목재 프레임) 또는 이중 에어캡+코너 보강 요청, 배대지 입고 실사(개봉 촬영) 옵션 필수.</li>
+              <li><b>부피무게 먼저 계산</b> — 항공 청구무게 = max(실중량, 가×세×높이(cm)÷6000). 큰 오브제는 해운 LCL(CBM·최소 1RT)과 비교.</li>
+              <li><b>전기·조명</b> — 220V·50Hz는 한국과 호환되지만 LED 어댑터·플러그·KC 인증 표기와 방수 등급을 사진으로 확인.</li>
+              <li><b>색차·마감</b> — 먹빛·청자·담홍처럼 저채도 톤은 조명에 따라 크게 달라짐. 자연광 실사·영상 요청 후 샘플 확인.</li>
+              <li><b>소량 커스텀</b> — <code>哇噢定制</code> 태그 상품으로 색상·패키지 변경, 7일 내 출고 조건 확인.</li>
+            </ul>
+
+            <div class="tip">
+              <b>Atelier Note</b>
+              성수 편집숍에서 수십만 원대에 보이는 모듈 선반·디자이너 오브제도 구조는 철제 프레임+판재, 유리·레진 캐스팅이 대부분입니다. 같은 공정 키워드로 중산·이우 원천 공장을 찾고, <b>운임·관세까지 포함한 착지가</b>로 국내가와 비교하세요. 성수에서 볼 때는 “저건 어느 공정으로 만들었나”부터 보면 됩니다.
+            </div>
+            <p class="refs">출처 1 · 5 · 6 · 8 · 14 · 16 · 17</p>
+          </div>
+
+          <div>
+            <p class="block-label">산업단지 매칭</p>
+            <p class="zone"><b>광둥 중산(中山) · 구전(古镇)</b><span class="cn">灯都古镇</span> — 조명·등기구·아크릴·레진 오브제 공장 밀집. 소량 1~4개부터 받는 공장 페이지가 실제로 많고, 디자이너 샘플·호텔·매장용 비표준 조명을 주문 생산.<br><br>
+            <b>저장 이우(义乌)</b><span class="cn">义乌国际商贸城</span> — 아크릴 소품·진열대·디스플레이·소품. 한 가지 품목을 2~3곳 동시에 샘플 발주하기 좋은 곳.<br><br>
+            <b>커스텀 깊이</b> — 색·크기 변경은 무가공 옵션이 있는 <code>哇噢定制</code> 상품이 빠르고, 마감이 비표준이면 광둥·저장 공방 직영이 낫습니다.</p>
+            <p class="block-label">국내가와 비교 기준</p>
+            <p class="zone">국내 편집숍·팝업에서 보는 <b>버섯 조명·모듈 선반·유리 트레이</b>는 디자인·큐레이션 마진이 얹힌 가격입니다. 같은 공정인지(열벤딩인지 사출인지, 수작업 캐스팅인지, 소재 두께)를 확인하지 않으면 “싸게 사서 비싸게 남는” 일이 생깁니다. 같은 사양 기준으로 비교하고, <b>샘플 1점 + 배대지 입고 검수</b>로 실물을 확인한 뒤 본발주를 잡으세요.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 APPAREL -->
+      <article class="card" data-cat="apparel" id="apparel">
+        <span class="ghost-no" aria-hidden="true">02</span>
+        <div class="card-top">
+          <span class="card-kicker">Couture &amp; Vintage — 꾸뛰르·빈티지 의류·부자재</span>
+          <span class="mono" style="font-size:10.5px;color:var(--dim-2);letter-spacing:.14em">광저우 <span style="color:var(--jade-2)">广州</span> · 항저우 <span style="color:var(--jade-2)">杭州</span></span>
+        </div>
+        <h3>꾸뛰르 · 빈티지 의류 · 부자재 <span>Haute Coûture</span></h3>
+        <div class="tagline">
+          <span class="tag">밤비코어 퍼</span>
+          <span class="tag">트위드</span>
+          <span class="tag">꾸뛰르 코르셋 디테일</span>
+          <span class="tag j">광저우 소량 커스텀</span>
+        </div>
+
+        <div class="card-grid">
+          <div>
+            <p class="block-label">시장별 실측 단가 갭 (2026)</p>
+            <div class="gap">
+              <div class="gap-row">
+                <div class="name">十三行 — 중급 빠른 신상 <small>스타일당 2–10벌 소량 혼합 · 하루 단위로 가격 변동</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥15–120</span><span class="to">/ 벌</span><span class="ratio"></span></div>
+                  <span class="kr">약 2,900–23,400원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">白马 — 중고급 여성복 <small>품질·사이즈 안정적 · 흥정 5–15%</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥50–300</span><span class="to">/ 벌</span><span class="ratio"></span></div>
+                  <span class="kr">약 9,800–58,500원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">沙河 — 최저가 대량 <small>2–5벌 · 흥정 20–40% · 품질·사이즈 편차 큼 · 교환 불가</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥5–50</span><span class="to">/ 벌</span><span class="ratio"></span></div>
+                  <span class="kr">약 1,000–9,800원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">소량 커스텀 봉제 <small>샘플 1–3벌 · 30% 선금 / 70% 선적 전 · 원단·부자재 별도</small></div>
+                <div>
+                  <div class="nums"><span class="factory">샘플비 별도</span><span class="to">· 3곳 비교</span><span class="ratio"></span></div>
+                  <span class="kr">MOQ·납기 공장별 협의</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="block-label" style="margin-top:26px">공정·재질 검색 키워드</p>
+            <div class="kw">
+              <span>手工钉珠</span><span>法式刺绣</span><span>鱼骨胸衣</span><span>蕾丝拼接</span><span>粗花呢</span><span>仿水貂绒</span><span>缎面束腰</span><span>荷叶边 衬衫</span>
+            </div>
+
+            <p class="block-label">발주 체크리스트</p>
+            <ul class="check">
+              <li><b>실측 사이즈표</b> — 白马도 사이즈가 작게 나오는 경우 있음. S~XL 실측(cm)을 채팅으로 문서화.</li>
+              <li><b>혼용률(成分)</b> — 폴리·레이스·퍼 비율을 명시 요청. “밍크/퍼” 문구는 실제 소재(인조 여부)가 사진과 다를 수 있음.</li>
+              <li><b>재주문 색차</b> — 十三行·沙河는 다음 배치에서 원단·색상이 바뀌기 쉬움. 매번 실물 확인.</li>
+              <li><b>관세 13%</b> — 의류·신발 기본세율. $150 초과 시 전체 과세이므로 착지가 계산기에 반영.</li>
+              <li><b>브랜드 로고·캐릭터 모사 금지</b> — 명품 로고·아트워크 복제는 통관·저작권 리스크. 자체 라벨·부자재로.</li>
+            </ul>
+
+            <div class="tip">
+              <b>Couture Note</b>
+              꾸뛰르 감도(코르셋 본·레이스·비즈 장식)는 <b>“공정 이름”</b>이 곧 검색어입니다. “빈티지 원피스” 대신 <code>鱼骨胸衣 蕾丝 拼接</code>처럼 구조와 공정을 넣으면 공장 페이지가 정면으로 걸립니다. 광저우 시장은 오전 8~10시가 물량·가격이 가장 좋고, 沙河는 오전 5~10시에 가장 활발합니다.
+            </div>
+            <p class="refs">출처 10 · 15 · 6</p>
+          </div>
+
+          <div>
+            <p class="block-label">산업단지 매칭</p>
+            <p class="zone"><b>광저우 十三行·沙河·白马·红棉</b><span class="cn">广州服装批发</span> — 빠른 신상은 十三行, 중고급 안정 품질은 白马, 최저가는 沙河. 성수·홍대 감도의 <b>코르셋·레이스·트위드</b>는 광저우 시장 + 소량 봉제 공방 조합이 현실적입니다.<br><br>
+            <b>항저우 四季青</b><span class="cn">杭州四季青</span> — “중국판 동대문”. 정교한 여성복·디자이너 감도가 강하고 MOQ가 비교적 유연. 사입 상인이 아닌 온라인 발주는 1688·타오바오에서.</p>
+            <p class="block-label">소량 커스텀 현실</p>
+            <p class="zone">시장은 “보고 사는” 곳이고, “내가 만든” 곳이 아닙니다. 코르셋 디테일·퍼 트위드 같은 커스텀은 <b>원단·부자재를 먼저 지정</b>하고, 공장 3곳에 같은 스펙으로 샘플 1벌씩 발주해 봉제·마감·납기를 비교하세요. 오프라인 시장은 견본·신상 벤치마크용이고, 본제작은 공장 직영이 정답입니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 JEWELRY -->
+      <article class="card" data-cat="jewelry" id="jewelry">
+        <span class="ghost-no" aria-hidden="true">03</span>
+        <div class="card-top">
+          <span class="card-kicker">Joaillerie &amp; Verre — 보석·원석·유리</span>
+          <span class="mono" style="font-size:10.5px;color:var(--dim-2);letter-spacing:.14em">선전 수베이 <span style="color:var(--jade-2)">水贝</span> · 광저우 판위 <span style="color:var(--jade-2)">番禺</span> · 이우 <span style="color:var(--jade-2)">义乌</span></span>
+        </div>
+        <h3>보석 · 원석 · 유리 <span>Joaillerie &amp; Verre</span></h3>
+        <div class="tagline">
+          <span class="tag">비정형 실버</span>
+          <span class="tag">오닉스 시그넷</span>
+          <span class="tag">바로크 진주 링</span>
+          <span class="tag j">2027 팬톤 아쿠아 스플래시 터콰이즈</span>
+        </div>
+
+        <div class="card-grid">
+          <div>
+            <p class="block-label">2026 실측 단가 갭</p>
+            <div class="gap">
+              <div class="gap-row">
+                <div class="name">수베이 925 실버 펜던트 <small>기본·노스톤 · 심플 스터드 ¥8–25/쌍</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥15–40</span><span class="to">/ 개</span><span class="ratio"></span></div>
+                  <span class="kr">약 2,900–7,800원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">수베이 925 은 도금 FOB <small>AI 모델링 설계厂 · MOQ 50개 · 5~7일 샘플 (2026 1분기 1688)</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥12–18</span><span class="to">/ 개</span><span class="ratio"></span></div>
+                  <span class="kr">약 2,300–3,500원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">수베이 금 공임 (克重·工费 분리) <small>光面素金 ¥5–18/g · 古法·5G ¥30–60/g · 3D硬金 ¥50–90/g</small></div>
+                <div>
+                  <div class="nums"><span class="factory">金价 + 공임</span><span class="to"></span><span class="ratio"></span></div>
+                  <span class="kr">브랜드점 대비 g당 150–300위안 낮게</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">주얼리 OEM <small>打样 3–7일 · MOQ 50–100개 · 납기 10–15일 · 打样费 ¥50–200(대량 시 상계 협의)</small></div>
+                <div>
+                  <div class="nums"><span class="factory">소단·가변</span><span class="to"></span><span class="ratio"></span></div>
+                  <span class="kr">1688 2026.3 공급사 312곳 표본</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="block-label" style="margin-top:26px">공정·재질 검색 키워드</p>
+            <div class="kw">
+              <span>925银 镀白金</span><span>异形银 开口戒</span><span>玛瑙 印章戒</span><span>巴洛克珍珠 戒指</span><span>琉璃 烧制</span><span>微镶</span><span>钛钢 镀18K</span><span>绿松石 银</span>
+            </div>
+
+            <p class="block-label">발주 체크리스트</p>
+            <ul class="check">
+              <li><b>925 각인(S925)만 믿지 않기</b> — XRF·산 테스트로 합금 확인. 수베이에서도 재질검으로 925 여부를 확인합니다.</li>
+              <li><b>천연 vs 합성 vs 모조</b> — 오닉스·터콰이즈·진주는 반드시 “天然 / 合成 / 玻璃” 표기를 받고, NGTC 등급서 확인.</li>
+              <li><b>니켈 알레르기</b> — 로듐(白金) 도금 여부, 도금 두께를 사양서에 명시.</li>
+              <li><b>克重(그램)과 공임 분리</b> — 금·은은 시세 변동분이 따로 붙으므로 견적서에 “금값 시세 별도” 문구 확인.</li>
+              <li><b>보험·분실 대비</b> — 고가 주얼리는 보험·추적 가능 운송. 수입 통관은 품목분류·세율을 관세사·관세청에서 확인.</li>
+            </ul>
+
+            <div class="tip">
+              <b>Joaillerie Note</b>
+              비정형 실버·바로크 진주·오닉스 시그넷은 2026 겨울 한국 매거진이 “볼드링”으로 먼저 소개한 감도입니다. 2027 팬톤 <b>아쿠아 스플래시(터콰이즈)</b>는 네일·링·글라스 파츠가 동시에 움직이는 색이라, 터콰이즈 오닉스·글라스 카보숑을 한 라인으로 묶으면 단품보다 스토리가 생깁니다.
+            </div>
+            <p class="refs">출처 5 · 11 · 12 · 15</p>
+          </div>
+
+          <div>
+            <p class="block-label">산업단지 매칭</p>
+            <p class="zone"><b>선전 수베이(水贝)</b><span class="cn">水贝珠宝市场</span> — 세계 최대 925 실버·18K 도매 클러스터. 실버 주얼리 도매는 스타일당 50–200개, OEM 커스텀은 200–500개부터가 일반적. 신규 바이어는 100–300개부터 실제 도매가를 받는 경우가 많음.<br><br>
+            <b>광저우 판위(番禺)</b><span class="cn">番禺珠宝</span> — OEM·주얼리 세공·옥·진주, 디자이너·소형 브랜드 지향.<br><br>
+            <b>이우(义乌)</b><span class="cn">义乌饰品</span> — 패션 액세서리·합금·스테인리스. 1~2개부터 받는 1688 공장 페이지가 많아 <b>샘플 테스트</b>에 적합.</p>
+            <p class="block-label">성분·검사</p>
+            <p class="zone">수베이에서도 925 스탬프만으로는 부족하다고 봅니다. 산 테스트·XRF·SGS/Intertek 검사를 쓰고, 도금 제품은 로듐(백금) 마감이 있는지 확인해야 변색이 덜합니다. <b>천연 원석·진주는 분류표를 받아두세요.</b></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 NAIL -->
+      <article class="card" data-cat="nail" id="nail">
+        <span class="ghost-no" aria-hidden="true">04</span>
+        <div class="card-top">
+          <span class="card-kicker">Ongles d'Art — 하이엔드 네일·파츠</span>
+          <span class="mono" style="font-size:10.5px;color:var(--dim-2);letter-spacing:.14em">장쑤 롄윈강 둥하이현 <span style="color:var(--jade-2)">东海县</span> · 이우 <span style="color:var(--jade-2)">义乌</span></span>
+        </div>
+        <h3>하이엔드 네일 · 파츠 <span>Ongles d'Art</span></h3>
+        <div class="tagline">
+          <span class="tag">꾸꾸 프레스온 팁</span>
+          <span class="tag">비다즐링 크리스털 체인</span>
+          <span class="tag">서리유리(Frosted Glass) 수제 네일</span>
+          <span class="tag j">롄윈강 수제 OEM</span>
+        </div>
+
+        <div class="card-grid">
+          <div>
+            <p class="block-label">2026 실측 단가 갭</p>
+            <div class="gap">
+              <div class="gap-row">
+                <div class="name">기계식 기본 프레스온 <small>이우·진화 공장 · 단색·캣아이 등 / 1688 예: ¥4.5·48h 발송</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥1.5–5</span><span class="to">/ 세트</span><span class="ratio"></span></div>
+                  <span class="kr">약 290–1,000원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">롄윈강 수제 OEM <small>동하이현 · 복잡 공정·来样 가공·OEM</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥15–20</span><span class="to">/ 세트</span><span class="ratio">×3–13</span></div>
+                  <span class="kr">약 2,900–3,900원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">동하이 1688 공장 페이지 실견 <small>1件起订 ¥1~9.9 · 수제 라인 ¥11.9~17.9 · MOQ 100~500세트</small></div>
+                <div>
+                  <div class="nums"><span class="factory">¥1–17.9</span><span class="to"></span><span class="ratio"></span></div>
+                  <span class="kr">약 200–3,500원</span>
+                </div>
+              </div>
+              <div class="gap-row">
+                <div class="name">공장 원가 구조 <small>미甲师 계수 공임: ‘超长满钻’ 1副 手工费 ¥4.5 · 2025년 동하이 수제 생산 2억 부+</small></div>
+                <div>
+                  <div class="nums"><span class="factory">手工费 ¥4.5</span><span class="to">/ 副</span><span class="ratio"></span></div>
+                  <span class="kr">수제 네일의 70%가 동하이</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="block-label" style="margin-top:26px">공정·재질 검색 키워드</p>
+            <div class="kw">
+              <span>手工穿戴甲</span><span>浮雕 / 捏花</span><span>猫眼</span><span>冰透 / 磨砂</span><span>水钻 满钻</span><span>穿戴甲 配件</span><span>施华洛 水晶</span><span>珍珠 链条</span>
+            </div>
+
+            <p class="block-label">발주 체크리스트</p>
+            <ul class="check">
+              <li><b>手작 vs 机器 구분</b> — 상세페이지에 “手工”이 있어도 가격이 ¥1~5면 기계 라인일 가능성이 큼. 공정 사진·영상과 공임 구조를 물어 확인.</li>
+              <li><b>甲型·사이즈 실측표</b> — XS~L 실측(mm)을 받고, 24~48시간 발송·先采后付 여부 확인.</li>
+              <li><b>분리 소싱</b> — 접착제·젤류는 화장품·화학 규제 이슈가 있어 제외. <b>팁·파츠·크리스털 체인만</b> 액세서리로 소싱.</li>
+              <li><b>포장</b> — 아크릴 케이스+에어캡. 파손 시 배대지 실사 사진으로 책임 구분.</li>
+              <li><b>디자인 저작권</b> — 연예인·브랜드·타 아티스트 디자인 모사는 피하고, 오리지널 무드보드로 샘플 요청.</li>
+            </ul>
+
+            <div class="tip">
+              <b>Ongles Note</b>
+              한국에서 2026년 12월가는 <b>꾸꾸 프레스온(핑크·크리스털·스틸레토)</b>, <b>비다즐링(체인·진주·비즈를 널리 붙이는 DIY 감도)</b>, <b>서리유리(프로스티드 글라스) 네일</b>입니다. 이 셋은 수제 라인에서만 질감이 살기 때문에 ¥1~5 기계 라인으로는 안 나옵니다. <b>롄윈강 수제 공장에 공정 키워드로 직행</b>하세요.
+            </div>
+            <p class="refs">출처 2 · 13 · 16 · 18</p>
+          </div>
+
+          <div>
+            <p class="block-label">산업단지 매칭</p>
+            <p class="zone"><b>장쑤 롄윈강 둥하이현(东海县)</b><span class="cn">中国手工穿戴甲之都</span> — 전국 수제 네일의 약 70%. 2024년 매출 약 80억 위안(+166.7%), 2025년 150억 위안(+87.5%), 한 해 1.5억 부 수출(35개국, 글로벌 수제 네일 40%+). 미甲师 약 4~5만 명.<br><br>
+            <b>저장 이우·진화(义乌·金华)</b> — 기계식·평가 라인, 촘촘한 생산 대응.<br><br>
+            <b>광저우</b> — 외화(外贸)·유럽풍 스타일.</p>
+            <p class="block-label">단가·MOQ 요약</p>
+            <p class="zone">수제 OEM은 <b>MOQ 100~500세트</b>(공장별), 샘플 1~5세트, 납기 7~15일 전후. 무리하게 크게 잡지 말고 <b>대표 2~3 디자인만 소량 샘플</b> → 반응 좋은 것만 본발주. “3일 신상, 7일 양산”이 동하이 속도입니다.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="note" style="margin-top:22px"><b>단가 표기 안내</b> — ¥ 단가는 2026년 하반기 1688 공개 위키·공장 페이지·시장 자료 기준, 원화 환산은 환율 195원/¥ 예시입니다. 실제 단가는 수량·공정·환율·시점에 따라 달라지며, 견적 시점에 다시 확인합니다.</p>
+  </div>
+</section>
+
+<section id="factory">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 <span class="dot">—</span> Genuine Factory Checklist · 2026 H2</p>
+        <h2><i>Source</i> 원천 공장 감별 체크리스트</h2>
+        <p>1688이 “무역상 vs 원천 공장”을 오판하면 조달 원가가 15~30% 높아진다고 봅니다. 2026년 하반기 중국 셀러들이 쓰는 실전 검증법을 그대로 정리했습니다.</p>
+      </div>
+      <div class="sec-no" aria-hidden="true">02</div>
+    </div>
+
+    <div class="fc-grid">
+      <div class="fc">
+        <span class="no">01</span>
+        <h4>스타일 키워드 대신 <code>공정·재질 키워드</code>로 검색</h4>
+        <p>“인스타풍·빈티지” 대신 <code>亚克力热弯成型</code>, <code>琉璃烧制</code>, <code>手工穿戴甲</code>처럼 공정·재질을 넣습니다. 1688 내부 데이터상 공정어 검색 구매자는 원천 공장 매칭 확률이 <b>40% 더 높습니다</b>.</p>
+        <small>SOURCE: 1688 wiki · 2026.09</small>
+      </div>
+      <div class="fc">
+        <span class="no">02</span>
+        <h4>팩토리 카드 <code>★4 이상</code> · 정보 완성도 ≥80%</h4>
+        <p>“找工厂” 채널 입점은 공장 정보 완성도 80% 이상이 기본, <b>공장 명함 4성+</b>가 신뢰 기준입니다. 车间动态·产线 영상·VR·小黄标(实力商家/超级工厂)를 확인하세요.</p>
+        <small>SOURCE: 1688 wiki · 2026.11</small>
+      </div>
+      <div class="fc">
+        <span class="no">03</span>
+        <h4>旺旺 응답 <code>5분 이내</code> · 完美询盘率</h4>
+        <p>매출형 무역상은 旺旺 응답이 3~5분을 넘는 경우가 많고, 실제 공장은 “厂长在线”·5분 내 응답과 높은 完美询盘率을 보입니다. <b>응답이 느리면 후보에서 뺍니다.</b></p>
+        <small>SOURCE: 1688 wiki · 2026.11</small>
+      </div>
+      <div class="fc">
+        <span class="no">04</span>
+        <h4><code>哇噢定制</code> — 소량 커스텀·무가격 조건</h4>
+        <p>属性定制(색·패키지·로고) 옵션이 1개 이상, 소량 분(min) 조건, <b>7일 내 출고</b>와 지연·품질·인쇄오류 배상 규정이 붙습니다. “工厂인데 커스텀 옵션이 0개”라면 무역상일 가능성.</p>
+        <small>SOURCE: 1688 哇噢定制协议 · 入驻规则</small>
+      </div>
+      <div class="fc">
+        <span class="no">05</span>
+        <h4><code>万采万链</code> 온라인 공정표</h4>
+        <p>旺旺 상담 내용이 표준 생산공정서로 자동 변환되어 <b>“대기·생산·출고” 상태</b>가 실시간으로 보입니다. <code>黑湖小工单</code> 연동까지 가능. 없으면 내부 디지털화가 낮거나 실제 생산자가 아닐 수 있습니다.</p>
+        <small>SOURCE: 1688 wiki · 2026.11</small>
+      </div>
+      <div class="fc">
+        <span class="no">06</span>
+        <h4><code>30% 선금 / 70% 선적 전</code> · 三无包赔</h4>
+        <p>신규 고객은 선불이 기본. 첫 주문이 <b>¥2,000 이상</b>이면 30/70 조건 협상 여지가 있습니다. 三无包赔(무자격·무인증·무이사) 협약과 공식 검수 가능 여부를 함께 확인.</p>
+        <small>SOURCE: 1688 wiki · 卖场 실무</small>
+      </div>
+      <div class="fc">
+        <span class="no">07</span>
+        <h4>같은 품목 <code>3곳 동시 샘플</code> 발주</h4>
+        <p>한 곳만 보면 감이 안 옵니다. 같은 품목을 3곳에 샘플 발주해 <b>품질·색차·포장·불량 응답 속도</b>를 동시에 비교. 샘플비는 보통 ¥50–200, 대량 주문 시 상계 협의.</p>
+        <small>SOURCE: X 실전 · 1688 wiki</small>
+      </div>
+      <div class="fc">
+        <span class="no">08</span>
+        <h4>단점·리스크를 먼저 까는 <code>투명 원칙</code></h4>
+        <p>“이런 고객에게는 권하지 않습니다”를 먼저 밝히는 <b>역방향 권하지 않기(反向劝退)</b>가 2026년 신뢰의 문법입니다. 같은 원칙으로, 이 데스크도 샘플에서 본 단점·색차·마감 리스크를 먼저 보고합니다.</p>
+        <small>PRINCIPLE: Atelier Sourcing</small>
+      </div>
+    </div>
+
+    <div class="do-dont">
+      <div class="dd good">
+        <h5>이 데스크가 하는 것</h5>
+        <ul>
+          <li>공정·재질 키워드로 원천 공장 후보 3곳 비교</li>
+          <li>같은 스펙으로 소량 샘플 발주 · 입고 실사</li>
+          <li>상품가·운임·관세·수수료를 포함한 <b>착지가 명세</b></li>
+          <li>샘플에서 본 단점·리스크를 먼저 보고</li>
+        </ul>
+      </div>
+      <div class="dd bad">
+        <h5>이 데스크가 하지 않는 것</h5>
+        <ul>
+          <li>스타일 키워드만으로 무역상·재판매상에게 바로 발주</li>
+          <li>계좌번호·실명을 사이트나 폼에 노출</li>
+          <li>허위 고객 후기·가짜 납품 실적·과장된 수치</li>
+          <li>검증 없는 “최저가 보장” 약속</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">03 <span class="dot">—</span> Landed Cost Calculator</p>
+        <h2><i>Landed</i> 착지가 계산기</h2>
+        <p>위안화 현지 단가에 중국 내 배송·대행 수수료·국제 운임·관세·부가세를 얹어 <b>개당 원가</b>와 <b>$150 면세 판정</b>을 바로 계산합니다. 개인통관(자가사용) 기준.</p>
+      </div>
+      <div class="sec-no" aria-hidden="true">03</div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-form">
+        <p class="block-label" style="margin-top:0">입력</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="cny">1688 현지 단가 (¥/개)</label>
+            <input id="cny" type="number" min="0" step="0.01" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="qty">수량 (개)</label>
+            <input id="qty" type="number" min="0" step="1" value="100" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="rateCny">환율 (원/¥) <small>예시값 · 수정</small></label>
+            <input id="rateCny" type="number" min="0" step="0.01" value="192" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="usdRate">원/달러 환율 <small>면세 판정용</small></label>
+            <input id="usdRate" type="number" min="0" step="1" value="1340" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cnyShip">중국 내 배송비 (¥, 총액)</label>
+            <input id="cnyShip" type="number" min="0" step="0.01" value="30" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="feePct">대행 수수료 (%)</label>
+            <input id="feePct" type="number" min="0" step="0.1" value="5" inputmode="decimal">
+          </div>
+          <div class="field full">
+            <label for="intlShip">국제 운임 (원, 총액) <small>배대지 작업비 포함 가능</small></label>
+            <input id="intlShip" type="number" min="0" step="1" value="85000" inputmode="numeric">
+            <span class="hint">항공 청구무게(kg) = max(실중량, 가로×세로×높이(cm) ÷ 6,000). 해운 LCL은 CBM×RT 요금, 최소 1RT가 붙는 경우가 많아 소량은 항공이 더 쌀 수 있습니다.</span>
+          </div>
+          <div class="field">
+            <label for="inspect">검품·포장·작업비 (원)</label>
+            <input id="inspect" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="clearance">통관 수수료 (원)</label>
+            <input id="clearance" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="field full">
+            <label>관세율 (%) <small>기본세율 예시 — 실제는 HS·통관 판단</small></label>
+            <div class="seg" id="dutySeg" role="group" aria-label="관세율 프리셋">
+              <button type="button" data-duty="8" aria-pressed="true">8% 일반</button>
+              <button type="button" data-duty="13" aria-pressed="false">13% 의류·신발</button>
+              <button type="button" data-duty="0" aria-pressed="false">0% 한·중 FTA</button>
+            </div>
+            <input id="duty" type="number" min="0" step="0.1" value="8" aria-label="관세율 직접 입력 (%)" style="margin-top:10px" inputmode="decimal">
+          </div>
+          <div class="field full">
+            <label>통관 구분</label>
+            <div class="seg" id="modeSeg" role="group" aria-label="통관 구분">
+              <button type="button" data-mode="personal" aria-pressed="true">개인통관 · 자가사용 ($150 면세)</button>
+              <button type="button" data-mode="business" aria-pressed="false">사업자통관 (면세 없음)</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label class="checkline"><input id="feeVat" type="checkbox" checked> 수수료 VAT 10% 별도 반영</label>
+          </div>
+          <div class="field full">
+            <label for="sell">국내 희망 판매가 (원, 선택) <small>마진 미리보기</small></label>
+            <input id="sell" type="number" min="0" step="100" value="0" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-res" aria-live="polite">
+        <span class="res-k">Estimated Landed Cost / Unit</span>
+        <div class="res-big" id="resUnit">0<small>원 / 개</small></div>
+        <div class="badge exempt" id="resBadge">면세</div>
+
+        <div class="break" id="resBreak">
+          <div class="row"><span>상품가 (¥ × 수량 × 환율)</span><span id="bGoods">0원</span></div>
+          <div class="row"><span>중국 내 배송비</span><span id="bCnyShip">0원</span></div>
+          <div class="row"><span>대행 수수료 (+VAT)</span><span id="bFee">0원</span></div>
+          <div class="row"><span>국제 운임</span><span id="bIntl">0원</span></div>
+          <div class="row"><span>검품·포장·작업비</span><span id="bInspect">0원</span></div>
+          <div class="row"><span>통관 수수료</span><span id="bClear">0원</span></div>
+          <div class="row"><span>관세</span><span id="bDuty">0원</span></div>
+          <div class="row"><span>수입 부가세</span><span id="bVat">0원</span></div>
+          <div class="row total"><span>총 투입액</span><span id="bTotal">0원</span></div>
+          <div class="row unit"><span>개당 착지 원가</span><span id="bUnit">0원</span></div>
+        </div>
+
+        <div class="margin" id="resMargin">국내 희망 판매가를 넣으면 마진율을 함께 계산합니다. (예: 착지 원가 3,800원 → 판매가 29,000원이면 마진율 <b>86.9%</b>)</div>
+
+        <p class="note" style="margin-top:18px">면세 판정은 <b>물품가격(상품가 + 중국 내 배송비)</b> 기준이며, $150(미국발 특송은 $200)을 넘으면 초과분이 아니라 <b>총 과세가격(물품가 + 국제 운임)</b> 전체에 관세·부가세가 붙습니다. 세액이 1만 원 미만이면 징수하지 않습니다. 관세청 「해외직구물품 예상세액 조회」·법령 기준(2026)이며 실제 세액은 통관 시점 환율·HS 분류에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">04 <span class="dot">—</span> Sourcing Request</p>
+        <h2><i>Demande</i> 소싱 의뢰 · 견적 요청</h2>
+        <p>사진 한 장, 링크 한 줄이면 됩니다. 1688·타오바오 대량 품목은 물론, <b>샤오홍슈·시엔위·인스타의 소규모 독립 아틀리에 게시물</b>도 같은 창구로 의뢰할 수 있습니다.</p>
+      </div>
+      <div class="sec-no" aria-hidden="true">04</div>
+    </div>
+
+    <div class="req">
+      <div class="req-main">
+        <p class="eyebrow" style="margin-bottom:14px">Anonymous Request Form</p>
+        <h3>품목·사진·수량만 남기세요.<br>계좌도, 실명도 필요 없습니다.</h3>
+        <p>구글 폼은 <b>이메일·구글 계정을 수집하지 않습니다.</b> 회신 받을 연락처 한 가지(이메일 또는 오픈채팅 닉네임)만 남겨주세요. 결제 방법은 견적 확정 후 1:1로 안내합니다.</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdwL98bnTO4Tnix_krZpbu3GE9ScV1SarPryprKhiffmkSoow/viewform" target="_blank" rel="noopener">소싱 의뢰서 작성하기 <span class="arrow">↗</span></a>
+        <ol class="req-steps">
+          <li><b>01 의뢰</b> — 품목·참고 링크(또는 사진)·희망 수량·사이즈·색상·연락처</li>
+          <li><b>02 3곳 비교 견적</b> — 상품가·MOQ·샘플비·납기·운임·관세까지 포함한 착지가 명세</li>
+          <li><b>03 샘플 확인</b> — 실물·실사로 색차·마감·포장 검수, 단점 먼저 보고</li>
+          <li><b>04 본발주</b> — 30% 선금 / 70% 선적 전, 배대지 입고 실사 후 발송</li>
+        </ol>
+      </div>
+
+      <div class="req-side">
+        <div class="panel green">
+          <h4><span class="cn">小红书 · 闲鱼 · Instagram</span>샤오홍슈 · 시엔위 · 인스타 링크 직소싱 의뢰</h4>
+          <p>1688에 없는 <b>소규모 독립 작가·아틀리에 공방</b> 제품도 의뢰받습니다. 샤오홍슈·시엔위·인스타 게시물의 <b>URL 주소</b>나 <b>캡처 사진</b>만 붙여넣어 주세요. 하나씩 작가·공방에 직접 연락해 아래를 확인한 뒤 견적을 드립니다.</p>
+          <ul>
+            <li><b>1점·소량 제작 가능 여부</b> — 최소 수량, 주문제작 가능 여부, 옵션(색·사이즈·문구)</li>
+            <li><b>작가 납기</b> — 제작 기간(수제는 수 주가 걸리는 경우가 많음) + 국제 운송 기간</li>
+            <li><b>파손 보강 포장</b> — 유리·세라믹·레진·프레스온 등 깨지는 품목의 보강 포장 조건</li>
+            <li><b>수수료·배송비 포함 착지 견적</b> — 상품가에 작가 배송비·대행 수수료·국제 운임을 모두 더한 최종 금액</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h4>의뢰서에 남기는 것</h4>
+          <ul>
+            <li>취향 카테고리 (가구·오브제 / 의류·부자재 / 보석·유리 / 네일·파츠)</li>
+            <li>찾아온 경로 (1688·타오바오 링크 / 샤오홍슈·시엔위·인스타 아틀리에 / 사진만)</li>
+            <li>원하는 품목·느낌 (재질·색·실루엣)</li>
+            <li>참고 링크·게시물 주소 (여러 개 가능)</li>
+            <li>희망 수량·사이즈·색상</li>
+            <li>회신 받을 곳 (이메일 또는 오픈채팅 닉네임)</li>
+          </ul>
+        </div>
+
+        <div class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5.5V11c0 5 3.4 8.7 8 10.5 4.6-1.8 8-5.5 8-10.5V5.5L12 2Z" stroke="#9FBBAE" stroke-width="1.3"/><path d="m8.5 12 2.3 2.3 4.7-4.8" stroke="#C98D93" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><b>통장·실명 비공개 원칙</b> — 이 사이트와 의뢰 폼 어디에도 계좌번호·실명이 들어가지 않습니다. 요청자도 계좌·실명을 적지 않으셔도 됩니다. 견적·결제 안내는 회신 채널에서 1:1로만 진행합니다. <b>허위 후기·납품 실적은 쓰지 않습니다</b> — 실제 의뢰 사례가 나오면 가감 없이 공개합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>샘플은 얼마나 들고 얼마나 걸리나요?</summary>
+        <p>품목마다 다릅니다. 1688 주얼리 공장은 <b>샘플비 ¥50–200</b>에 대량 주문 시 상계 협의가 일반적이고, 打样은 3~7일 전후입니다. 본발주는 10~15일, 여기에 국제 운임(항공 3~7일 / 해운 7~14일)이 붙습니다. 정확한 금액은 견적서에 먼저 적어드립니다.</p>
+      </details>
+      <details>
+        <summary>최소 주문 수량(MOQ)은 얼마인가요?</summary>
+        <p>카테고리마다 다릅니다. 주얼리 OEM은 50~100개(수베이 도매 50~200개), 수제 네일 OEM은 100~500세트, 의류 十三行·沙河는 스타일당 2~10벌, 白马는 조금 더 높습니다. 1688 <code>哇噢定制</code>·소량 샘플로 1~5개부터 테스트하는 경로도 있습니다.</p>
+      </details>
+      <details>
+        <summary>세금은 얼마나 붙나요?</summary>
+        <p>개인통관 자가사용 기준 <b>물품가격 $150 이하</b>는 면세입니다. 넘으면 초과분이 아니라 <b>전체 과세가격(물품가+국제 운임)</b>에 관세와 부가세 10%가 붙습니다. 기본세율은 의류·신발 13%, 일반 8% 수준입니다(실제는 HS 코드에 따름). 위 <a href="#calc" style="color:var(--rose-2)">착지가 계산기</a>에서 미리 계산해 보세요.</p>
+      </details>
+      <details>
+        <summary>샤오홍슈·인스타에서 본 수제 작가 제품도 맡길 수 있나요?</summary>
+        <p>네. 게시물 주소나 캡처 사진만으로 의뢰할 수 있습니다. 작가에게 <b>1점·소량 제작 가능 여부, 작가 납기, 보강 포장, 배송비</b>를 직접 확인하고 수수료·운임을 포함한 착지 견적을 드립니다. 다만 작가의 재고·제작 사정에 따라 거절되거나 납기가 길어질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>내 실명·계좌가 상대에게 노출되나요?</summary>
+        <p>아니요. 이 데스크는 사이트·폼에 계좌번호와 실명을 두지 않습니다. 의뢰 시 남기는 연락처는 회신 용도로만 쓰고, 견적·결제는 1:1 채널에서 안내합니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="sources" style="padding-bottom:64px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:26px">
+      <div>
+        <p class="eyebrow">Reference <span class="dot">—</span> 팩트 기준일 2026.12.18</p>
+        <h2 style="font-size:clamp(22px,2.8vw,30px)">출처 및 단가 기준</h2>
+      </div>
+    </div>
+    <ol class="sources">
+      <li><span class="n">01</span>1688 wiki — 「小红书博主同款家居，1688找厂货省一半」 (2026.09.22) · <a href="https://wiki.1688.com/zh/WKfyz3v31c23uo" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">02</span>1688 wiki — 「无滤镜穿戴甲：快消新宠源头拿货指南」 (2026.10.02) · <a href="https://wiki.1688.com/zh/WKfzyrnpizfe2o" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">03</span>1688 wiki — 「新手采购避坑：源头工厂小单试错指南」 (2026.11.28) · <a href="https://wiki.1688.com/zh/WKg5owttlccn40" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">04</span>1688 wiki — 「1688找真源头工厂避坑指南」 (2026.11.28) · <a href="https://wiki.1688.com/zh/WKg5oq9jamxq0w" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">05</span>1688 wiki — 「2026珠宝饰品爆款逻辑：小单快反打样，1688源头厂已就位」 (2026.04.22) · <a href="https://wiki.1688.com/zh/WKfjt3rqlborgg" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">06</span>관세청 해외직구물품 예상세액 조회 · <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" target="_blank" rel="noopener">링크</a> / 면세·세율 해설: moamoang 관부가세 계산기 (2026) · <a href="https://moamoang.co.kr/customs-duty-calculator/" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">07</span>두리무역 — 「중국 1688 구매대행 비용 항목별 정리 (2026)」 · <a href="https://www.duly.co.kr/guide/knowledge/fee-structure" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">08</span>INVLO — 「1688 배송비 계산, 항공과 해운 중 어느 쪽이 쌀까요?」 (2026.11) · <a href="https://invlo.ai.kr/blog/1688-freight-calculation" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">09</span>바이메이 — 「1688 사입 수입 원가와 통관 가이드」 (2026.10) · <a href="https://www.bymay.co.kr/guide/import-1688/" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">10</span>Canton Market — 「十三行 vs 白马 vs 沙河：广州服装进货去哪家？(2026)」 · <a href="https://www.cantonmarket.org/zh/markets/compare-shisanhang-baima-shahe/" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">11</span>Asian Sourcing Group — 「List of Jewelry Wholesale Markets in China (2026)」 · <a href="https://asiansourcinggroup.com/list-of-jewelry-wholesale-markets-in-china/" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">12</span>今日水贝优选 — 「深圳水贝黄金批发完整指南」 (2026.06) · <a href="https://jinrishuibei.com/index.php?a=index&amp;aid=33&amp;c=View&amp;m=home" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">13</span>澎湃新闻 — 「穿戴甲背后的百亿生计」 (2026.07.21) · <a href="https://www.thepaper.cn/newsDetail_forward_33615930" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">14</span>매일경제 — 「무케렌시아, 성수서 리빙 팝업」 (2026.12.04) · <a href="https://www.mk.co.kr/news/business/12225986" target="_blank" rel="noopener">링크</a></li>
+      <li><span class="n">15</span>트렌드: W Korea (2026.12.09, 꾸꾸네일) · Harper's Bazaar (2026.12.04, 비다즐링) · Allure Korea (2026.12.16, 볼드링) · Marie Claire Korea (2026.12.07, 2027 팬톤 아쿠아 스플래시)</li>
+      <li><span class="n">16</span>1688 공장 페이지 실견 (2026.12): 中山市古镇 灯饰工厂 · 东海县 穿戴甲工厂 · 义乌 饰品工厂</li>
+      <li><span class="n">17</span>1688 哇噢定制 入驻规则·기술서비스협약 (소량 커스텀·7일 출고·보상 조건)</li>
+      <li><span class="n">18</span>1688 감별 기준: 「无滤镜穿戴甲」(산업단지: 金华机工·平价 / 连云港 수제·하이엔드 / 广州外贸·유럽풍)</li>
+    </ol>
+    <p class="note" style="margin-top:22px">이 페이지의 수치는 2026.12.18 기준 공개 자료와 1688 공개 페이지에서 확인한 참고값입니다. 환율·단가·관세율은 변동하며, 실제 견적·통관 결과와 다를 수 있습니다. 이 페이지는 특정 상품의 구매를 권유하거나 수익을 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fbrand">ATELIER SOURCING<small>CURATED SOURCING DESK · VOL. 01 · 2026.12</small></div>
+    </div>
+    <div style="text-align:right">
+      통장·실명 비공개 · 허위 후기 없음 · 0원 정적 페이지<br>
+      <a href="#top" style="color:var(--rose-2);text-decoration:none;border-bottom:1px solid rgba(201,141,147,.4)">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 1. Category filter ── */
+  var filterBtns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.card[data-cat]');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function(c){
+        var show = (f === 'all') || (c.getAttribute('data-cat') === f);
+        if (show) { c.removeAttribute('hidden'); } else { c.setAttribute('hidden', ''); }
+      });
+    });
+  });
+
+  /* ── 2. Landed cost calculator ── */
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  var state = { mode: 'personal' };
+
+  function computeLanded(p){
+    var goods = p.cny * p.qty * p.rateCny;
+    var cnyShip = p.cnyShip * p.rateCny;
+    var fee = goods * p.feePct / 100;
+    var feeVat = p.feeVat ? fee * 0.10 : 0;
+    var intl = p.intlShip;
+    var inspect = p.inspect;
+    var clearance = p.clearance;
+    var itemValueKrw = goods + cnyShip;               // 물품가격 (국제운임 제외, 중국 내 배송 포함)
+    var itemValueUsd = p.usdRate > 0 ? itemValueKrw / p.usdRate : 0;
+    var taxableBase = itemValueKrw + intl;            // 과세가격 (CIF)
+    var exempt = (p.mode === 'personal') && (itemValueUsd <= 150);
+    var duty = 0, vat = 0;
+    if (!exempt) {
+      duty = taxableBase * p.duty / 100;
+      vat = (taxableBase + duty) * 0.10;
+      if (p.mode === 'personal' && (duty + vat) < 10000) { duty = 0; vat = 0; } // 1만원 미만 징수 안 함
+    }
+    var total = goods + cnyShip + fee + feeVat + intl + inspect + clearance + duty + vat;
+    var perUnit = p.qty > 0 ? total / p.qty : 0;
+    return {
+      goods: goods, cnyShip: cnyShip, fee: fee, feeVat: feeVat, intl: intl,
+      inspect: inspect, clearance: clearance, itemValueUsd: itemValueUsd,
+      taxableBase: taxableBase, exempt: exempt, duty: duty, vat: vat,
+      total: total, perUnit: perUnit
+    };
+  }
+
+  function render(){
+    var p = {
+      cny: num('cny'), qty: num('qty'), rateCny: num('rateCny'), usdRate: num('usdRate'),
+      cnyShip: num('cnyShip'), intlShip: num('intlShip'), feePct: num('feePct'),
+      inspect: num('inspect'), clearance: num('clearance'), duty: num('duty'),
+      feeVat: document.getElementById('feeVat').checked, mode: state.mode
+    };
+    var r = computeLanded(p);
+    document.getElementById('resUnit').innerHTML = Math.round(r.perUnit).toLocaleString('ko-KR') + '<small>원 / 개</small>';
+    var badge = document.getElementById('resBadge');
+    if (r.exempt) {
+      badge.className = 'badge exempt';
+      badge.textContent = '면세 · 물품가 US$' + r.itemValueUsd.toFixed(1) + ' ≤ $150 (개인통관)';
+    } else if (state.mode === 'personal') {
+      badge.className = 'badge taxed';
+      badge.textContent = '과세 · 물품가 US$' + r.itemValueUsd.toFixed(1) + ' > $150 — 전체 과세';
+    } else {
+      badge.className = 'badge taxed';
+      badge.textContent = '사업자통관 · 면세 없음 — 전액 과세';
+    }
+    document.getElementById('bGoods').textContent = won(r.goods);
+    document.getElementById('bCnyShip').textContent = won(r.cnyShip);
+    document.getElementById('bFee').textContent = won(r.fee + r.feeVat);
+    document.getElementById('bIntl').textContent = won(r.intl);
+    document.getElementById('bInspect').textContent = won(r.inspect);
+    document.getElementById('bClear').textContent = won(r.clearance);
+    document.getElementById('bDuty').textContent = won(r.duty);
+    document.getElementById('bVat').textContent = won(r.vat);
+    document.getElementById('bTotal').textContent = won(r.total);
+    document.getElementById('bUnit').textContent = won(r.perUnit);
+    var sell = num('sell');
+    var m = document.getElementById('resMargin');
+    if (sell > 0 && r.perUnit > 0) {
+      var margin = sell - r.perUnit;
+      var pct = margin / sell * 100;
+      m.innerHTML = '희망 판매가 ' + won(sell) + ' 기준 — 개당 마진 <b>' + won(margin) + '</b> · 마진율 <b>' + pct.toFixed(1) + '%</b> (수수료·부대비용 제외)';
+    } else {
+      m.innerHTML = '국내 희망 판매가를 넣으면 마진율을 함께 계산합니다. (예: 원가 3,800원 → 판매가 29,000원이면 <b>마진율 86.9%</b>)';
+    }
+  }
+
+  ['cny','qty','rateCny','usdRate','cnyShip','intlShip','feePct','inspect','clearance','duty','sell'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
+  });
+  document.getElementById('feeVat').addEventListener('change', render);
+
+  document.querySelectorAll('#dutySeg button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#dutySeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.getElementById('duty').value = btn.getAttribute('data-duty');
+      render();
+    });
+  });
+  document.getElementById('duty').addEventListener('input', function(){
+    document.querySelectorAll('#dutySeg button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+  });
+  document.querySelectorAll('#modeSeg button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#modeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      state.mode = btn.getAttribute('data-mode');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
