@@ -169,10 +169,12 @@ section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
 
 /* price gap */
 .gap{display:grid;gap:0;border-top:1px solid var(--line)}
-.gap-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.gap-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.gap-row > div:last-child{min-width:0;text-align:right}
 .gap-row .name{font-size:13.5px;color:var(--cream-2);line-height:1.5}
 .gap-row .name small{display:block;color:var(--dim-2);font-size:11.5px;font-family:var(--mono);letter-spacing:.01em;margin-top:2px;line-height:1.55}
-.gap-row .nums{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.gap-row .nums{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px;font-family:var(--mono);font-size:12.5px}
+.gap-row .nums > span{white-space:nowrap}
 .gap-row .retail{color:var(--dim-2);text-decoration:line-through;text-decoration-color:rgba(169,157,139,.55)}
 .gap-row .to{color:var(--dim-2)}
 .gap-row .factory{color:var(--rose-2);font-weight:500}
@@ -350,7 +352,8 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
   .freight>div:last-child{border-bottom:0}
   .req-main{padding:30px 22px}
   .gap-row{grid-template-columns:1fr}
-  .gap-row .nums{flex-wrap:wrap}
+  .gap-row > div:last-child{text-align:left}
+  .gap-row .nums{justify-content:flex-start}
   .gap-row .ratio{text-align:left}
   .gap-row .usd{text-align:left}
 }
@@ -1181,13 +1184,13 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
     var badge = document.getElementById('resBadge');
     if (r.exempt) {
       badge.className = 'badge exempt';
-      badge.textContent = 'Duty-free · goods value ' + usd(r.itemValue) + ' ≤ $800 (US Section 321 de minimis)';
+      badge.textContent = 'Duty-free · goods ' + usd(r.itemValue) + ' ≤ $800 · US Sec. 321 de minimis';
     } else if (state.mode === 'personal') {
       badge.className = 'badge taxed';
-      badge.textContent = 'Dutiable · goods value ' + usd(r.itemValue) + ' > $800 — duty on full CIF value';
+      badge.textContent = 'Dutiable · goods ' + usd(r.itemValue) + ' > $800 · duty on full CIF value';
     } else {
       badge.className = 'badge taxed';
-      badge.textContent = 'Standard entry · no de minimis — duty & VAT/GST on full CIF value';
+      badge.textContent = 'Standard entry · no de minimis · duty & VAT/GST on full CIF';
     }
     document.getElementById('bGoods').textContent = usd(r.goods);
     document.getElementById('bCnyShip').textContent = usd(r.cnyShip);
