@@ -185,7 +185,8 @@ section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
 .check li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1px solid var(--rose);transform:rotate(45deg);background:rgba(201,141,147,.14)}
 .check li b{color:var(--cream);font-weight:500}
 .tip{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--jade);background:rgba(95,140,124,.08);font-size:13px;line-height:1.75;color:var(--cream-2)}
-.tip b{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--jade-2);display:block;margin-bottom:4px;font-weight:500}
+.tip > b:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--jade-2);display:block;margin-bottom:4px;font-weight:500}
+.tip b{color:var(--cream);font-weight:500}
 .refs{font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.06em;margin-top:16px}
 .refs a{color:var(--dim-2);text-decoration:none;border-bottom:1px dotted rgba(169,157,139,.5)}
 .refs a:hover{color:var(--rose-2)}
@@ -258,9 +259,10 @@ section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
 .req-main p{font-size:14.5px;line-height:1.9;color:var(--cream-2);margin:0 0 26px;max-width:46ch}
 .req-main p b{color:var(--cream);font-weight:500}
 .req-steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-.req-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:13px;line-height:1.7;color:var(--cream-2)}
+.req-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:6px 10px;font-size:13px;line-height:1.7;color:var(--cream-2)}
+.req-steps li span{grid-column:2}
 .req-steps li::before{content:"0" counter(s);font-family:var(--display);font-style:italic;font-size:20px;color:var(--rose-2);line-height:1.2}
-.req-steps li b{color:var(--cream);font-weight:500}
+.req-steps li b{color:var(--cream);font-weight:500;margin-right:2px}
 .req-side{display:grid;gap:22px}
 .panel{border:1px solid var(--line);padding:30px 30px 28px;border-radius:var(--radius);background:rgba(239,231,218,.025)}
 .panel h4{margin:0 0 12px;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
@@ -359,7 +361,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
           <span class="rule"></span>
           <span class="mono" style="font-size:10.5px;letter-spacing:.18em;color:var(--dim-2)">SEOUL — GUANGZHOU — ZHONGSHAN — LIANYUNGANG</span>
         </div>
-        <h1>취향이 까다로우면,<br>소싱도 <em>까다로워야</em> 한다.</h1>
+        <h1>취향이 까다로우면,<br>소싱도 <em>까다로워야</em><br>한다.</h1>
         <p class="lead">
           성수의 <b>모듈 선반·버섯 조명</b>, 광저우의 <b>꾸뛰르 코르셋</b>, 선전의 <b>오닉스 시그넷</b>,
           롄윈강의 <b>수제 프레스온 네일</b>. 1688 대량 발주부터 샤오홍슈·시엔위·인스타의
@@ -689,7 +691,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
                 </div>
               </div>
               <div class="gap-row">
-                <div class="name">공장 원가 구조 <small>미甲师 계수 공임: ‘超长满钻’ 1副 手工费 ¥4.5 · 2025년 동하이 수제 생산 2억 부+</small></div>
+                <div class="name">공장 원가 구조 <small>美甲师 계수 공임: ‘超长满钻’ 1副 手工费 ¥4.5 · 2025년 동하이 수제 생산 2억 부+</small></div>
                 <div>
                   <div class="nums"><span class="factory">手工费 ¥4.5</span><span class="to">/ 副</span><span class="ratio"></span></div>
                   <span class="kr">수제 네일의 70%가 동하이</span>
@@ -704,7 +706,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
 
             <p class="block-label">발주 체크리스트</p>
             <ul class="check">
-              <li><b>手작 vs 机器 구분</b> — 상세페이지에 “手工”이 있어도 가격이 ¥1~5면 기계 라인일 가능성이 큼. 공정 사진·영상과 공임 구조를 물어 확인.</li>
+              <li><b>手工 vs 机器 구분</b> — 상세페이지에 “手工”이 있어도 가격이 ¥1~5면 기계 라인일 가능성이 큼. 공정 사진·영상과 공임 구조를 물어 확인.</li>
               <li><b>甲型·사이즈 실측표</b> — XS~L 실측(mm)을 받고, 24~48시간 발송·先采后付 여부 확인.</li>
               <li><b>분리 소싱</b> — 접착제·젤류는 화장품·화학 규제 이슈가 있어 제외. <b>팁·파츠·크리스털 체인만</b> 액세서리로 소싱.</li>
               <li><b>포장</b> — 아크릴 케이스+에어캡. 파손 시 배대지 실사 사진으로 책임 구분.</li>
@@ -720,7 +722,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
 
           <div>
             <p class="block-label">산업단지 매칭</p>
-            <p class="zone"><b>장쑤 롄윈강 둥하이현(东海县)</b><span class="cn">中国手工穿戴甲之都</span> — 전국 수제 네일의 약 70%. 2024년 매출 약 80억 위안(+166.7%), 2025년 150억 위안(+87.5%), 한 해 1.5억 부 수출(35개국, 글로벌 수제 네일 40%+). 미甲师 약 4~5만 명.<br><br>
+            <p class="zone"><b>장쑤 롄윈강 둥하이현(东海县)</b><span class="cn">中国手工穿戴甲之都</span> — 전국 수제 네일의 약 70%. 2024년 매출 약 80억 위안(+166.7%), 2025년 150억 위안(+87.5%), 한 해 1.5억 부 수출(35개국, 글로벌 수제 네일 40%+). 美甲师 약 4~5만 명.<br><br>
             <b>저장 이우·진화(义乌·金华)</b> — 기계식·평가 라인, 촘촘한 생산 대응.<br><br>
             <b>광저우</b> — 외화(外贸)·유럽풍 스타일.</p>
             <p class="block-label">단가·MOQ 요약</p>
@@ -942,10 +944,10 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
         <p>구글 폼은 <b>이메일·구글 계정을 수집하지 않습니다.</b> 회신 받을 연락처 한 가지(이메일 또는 오픈채팅 닉네임)만 남겨주세요. 결제 방법은 견적 확정 후 1:1로 안내합니다.</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdwL98bnTO4Tnix_krZpbu3GE9ScV1SarPryprKhiffmkSoow/viewform" target="_blank" rel="noopener">소싱 의뢰서 작성하기 <span class="arrow">↗</span></a>
         <ol class="req-steps">
-          <li><b>01 의뢰</b> — 품목·참고 링크(또는 사진)·희망 수량·사이즈·색상·연락처</li>
-          <li><b>02 3곳 비교 견적</b> — 상품가·MOQ·샘플비·납기·운임·관세까지 포함한 착지가 명세</li>
-          <li><b>03 샘플 확인</b> — 실물·실사로 색차·마감·포장 검수, 단점 먼저 보고</li>
-          <li><b>04 본발주</b> — 30% 선금 / 70% 선적 전, 배대지 입고 실사 후 발송</li>
+          <li><span><b>의뢰</b> — 품목·참고 링크(또는 사진)·희망 수량·사이즈·색상·연락처</span></li>
+          <li><span><b>3곳 비교 견적</b> — 상품가·MOQ·샘플비·납기·운임·관세까지 포함한 착지가 명세</span></li>
+          <li><span><b>샘플 확인</b> — 실물·실사로 색차·마감·포장 검수, 단점 먼저 보고</span></li>
+          <li><span><b>본발주</b> — 30% 선금 / 70% 선적 전, 배대지 입고 실사 후 발송</span></li>
         </ol>
       </div>
 
