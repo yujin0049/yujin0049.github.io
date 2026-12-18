@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688 원천공장 공정어 변환기 &amp; 통관 리스크 체커 — 무료 오픈소스 툴</title>
+<meta name="description" content="한국어 품목·느낌을 1688 원천공장 중국어 공정·재질 키워드로 바꿔 주는 무료 오픈소스 툴. 공장 필터 키워드 조합·원클릭 복사, $150 면세·화장품·KC·천연석·저작권 10초 통관 체커. 설치 없음, 외부 전송 0.">
+<meta property="og:title" content="1688 원천공장 공정어 변환기 &amp; 통관 리스크 체커">
+<meta property="og:description" content="한국어 유행어로 검색하면 잡탕, 공정·재질어로 검색하면 같은 톤의 공장이 모입니다. 무료·오픈소스(MIT) 단일 HTML 툴.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yujin0049.github.io/1688-keyword-tool/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0908'/%3E%3Cpath d='M32 8 54 52H43.5L32 27 20.5 52H10z' fill='%23C98D93'/%3E%3Ccircle cx='32' cy='48' r='4' fill='%239FBBAE'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0B0908; --ink-2:#120E0C; --ink-3:#1A1411; --ink-4:#221A16;
+  --cream:#EFE7DA; --cream-2:#D8CCBA; --dim:#A99D8B; --dim-2:#7D7263;
+  --rose:#C98D93; --rose-2:#E4B7B9; --rose-deep:#7E4B52;
+  --jade:#5F8C7C; --jade-2:#9FBBAE; --jade-deep:#2F4D44;
+  --gold:#C6A972; --gold-2:#E2C994;
+  --danger:#DE817A; --warn:#D9B26A; --ok:#8DBBA8;
+  --line:rgba(239,231,218,.14); --line-2:rgba(239,231,218,.28);
+  --serif:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Batang,Georgia,serif;
+  --sans:"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --radius:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(201,141,147,.16), transparent 60%),
+    radial-gradient(900px 600px at 96% 4%, rgba(95,140,124,.15), transparent 58%),
+    radial-gradient(800px 800px at 50% 120%, rgba(198,169,114,.08), transparent 60%),
+    var(--ink);
+  color:var(--cream);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:15px;
+  line-height:1.75;
+  letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:var(--rose-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+
+/* ---------- header ---------- */
+header{padding:38px 0 26px}
+.topline{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--rose);text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.topline i{display:inline-block;width:26px;height:1px;background:var(--rose);opacity:.6}
+h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(27px,5.4vw,56px);line-height:1.2;letter-spacing:-.02em;
+  margin:18px 0 14px;word-break:keep-all;
+}
+.sec-title,.d-title,.funnel h2{word-break:keep-all}
+h1 em{font-style:normal;color:var(--rose-2)}
+h1 .amp{font-family:var(--serif);color:var(--gold);font-weight:400;padding:0 .1em}
+.lede{max-width:760px;color:var(--cream-2);font-size:15.5px;margin:0 0 18px}
+.lede b{color:var(--cream);font-weight:500}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px 10px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.meta-strip span{border:1px solid var(--line);padding:4px 10px;border-radius:99px;background:rgba(239,231,218,.03)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{font-family:var(--mono);font-size:11.5px;color:var(--cream-2);border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:rgba(239,231,218,.02)}
+.toc a:hover{border-color:var(--rose);text-decoration:none;color:var(--cream)}
+
+/* ---------- sections ---------- */
+section{padding:40px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--rose);letter-spacing:.12em}
+.sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.02em;margin:0}
+.sec-desc{color:var(--dim);font-size:13.5px;margin:0 0 18px;max-width:820px}
+.panel{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(26,20,17,.86), rgba(18,14,12,.86));
+  padding:20px;
+}
+
+/* ---------- converter controls ---------- */
+.search-row{display:flex;flex-direction:column;gap:8px}
+.fld-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.fld-lbl b{color:var(--rose-2);font-weight:500}
+input[type=text],input[type=number],select{
+  width:100%;background:var(--ink);border:1px solid var(--line-2);color:var(--cream);
+  border-radius:var(--radius);padding:11px 13px;font-size:15px;font-family:inherit;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+input:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,141,147,.14)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+#q{font-size:16px;padding:13px 15px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{
+  border:1px solid var(--line);background:rgba(239,231,218,.03);color:var(--cream-2);
+  border-radius:99px;padding:5px 11px;font-size:12px;line-height:1.5;
+}
+.chip:hover{border-color:var(--rose);color:var(--cream)}
+.chip.on{background:var(--rose);border-color:var(--rose);color:var(--ink);font-weight:500}
+.chip.gold.on{background:var(--gold);border-color:var(--gold)}
+.ctrl-block{margin-top:16px}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ctrl-note{font-size:11.5px;color:var(--dim-2);margin-top:6px}
+.gl-match{margin-top:16px;padding:12px 14px;border:1px dashed rgba(159,187,174,.45);background:rgba(95,140,124,.08);border-radius:var(--radius);display:none}
+.gl-match.show{display:block}
+.gl-match .gm-h{font-family:var(--mono);font-size:11px;color:var(--jade-2);letter-spacing:.08em;margin-bottom:7px}
+.gl-match .gm-list{display:flex;flex-wrap:wrap;gap:6px}
+.gm-item{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 4px 3px 11px;background:var(--ink);font-size:12.5px}
+.gm-item code{font-family:var(--mono);font-size:12.5px;color:var(--gold-2);background:none;padding:0}
+.gm-item .gm-ko{color:var(--dim)}
+.mini-copy{border:1px solid var(--line-2);background:rgba(239,231,218,.05);border-radius:99px;padding:2px 9px;font-size:11px;line-height:1.5}
+.mini-copy:hover{border-color:var(--jade-2);color:var(--jade-2)}
+.mini-copy.ok{border-color:var(--jade-2);color:var(--jade-2);background:rgba(95,140,124,.15)}
+
+/* ---------- item grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:18px}
+.item-btn{
+  text-align:left;background:rgba(239,231,218,.025);border:1px solid var(--line);border-radius:var(--radius);
+  padding:11px 12px;transition:border-color .15s, background .15s;display:flex;flex-direction:column;gap:2px;min-height:84px;
+}
+.item-btn:hover{border-color:var(--line-2);background:rgba(239,231,218,.05)}
+.item-btn.on{border-color:var(--rose);background:rgba(201,141,147,.12);box-shadow:inset 0 0 0 1px rgba(201,141,147,.35)}
+.item-btn .ib-id{font-family:var(--mono);font-size:10px;color:var(--rose);letter-spacing:.08em}
+.item-btn .ib-name{font-family:var(--serif);font-size:15.5px;font-weight:500;line-height:1.4;color:var(--cream)}
+.item-btn .ib-cn{font-size:11.5px;color:var(--dim);line-height:1.5}
+.item-btn .ib-price{font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-top:auto;padding-top:4px}
+.empty{border:1px dashed var(--line-2);border-radius:var(--radius);padding:18px;color:var(--dim);font-size:13.5px;margin-top:16px}
+
+/* ---------- detail ---------- */
+.detail{margin-top:20px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--ink-2);overflow:hidden}
+.detail.hide{display:none}
+.d-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
+.d-id{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--rose);border-radius:2px;padding:2px 8px;margin-top:5px;font-weight:600}
+.d-title{font-family:var(--serif);font-size:22px;font-weight:500;margin:0;line-height:1.35}
+.d-cn{font-family:var(--mono);font-size:13px;color:var(--gold-2);margin-top:3px}
+.d-cluster{margin-left:auto;text-align:right;font-size:12px;color:var(--cream-2);max-width:340px}
+.d-cluster span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.1em;margin-bottom:2px}
+.compose{margin:16px 20px;border:1px solid rgba(201,141,147,.42);background:rgba(201,141,147,.07);border-radius:var(--radius);padding:12px 14px}
+.compose-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--rose-2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.compose-label small{color:var(--dim-2);font-size:10.5px;letter-spacing:0}
+.compose-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.compose-row code{flex:1;min-width:0;font-family:var(--mono);font-size:14.5px;color:var(--cream);word-break:break-all;line-height:1.7}
+.btn-copy{
+  flex-shrink:0;background:var(--rose);color:var(--ink);border:none;border-radius:var(--radius);
+  font-size:12.5px;font-weight:600;padding:8px 14px;white-space:nowrap;
+}
+.btn-copy:hover{background:var(--rose-2)}
+.btn-copy.ok{background:var(--jade-2)}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.d-col{padding:18px 20px 20px}
+.d-col+.d-col{border-left:1px solid var(--line)}
+.col-h{font-size:13.5px;font-weight:600;color:var(--cream);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:10px}
+.col-h>span{font-family:var(--mono);color:var(--rose);font-size:11px}
+.col-h small{font-weight:400;color:var(--dim-2);font-size:11px}
+.trend-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.trend-chips span{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 10px;text-decoration:line-through;text-decoration-color:rgba(201,141,147,.55)}
+.meta-box{border:1px solid var(--line);border-radius:var(--radius);padding:11px 13px;font-size:12.5px;display:flex;flex-direction:column;gap:7px;margin-bottom:14px;background:rgba(239,231,218,.02)}
+.meta-box>div{display:flex;gap:8px;flex-wrap:wrap}
+.meta-box span{font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.08em;flex-shrink:0;min-width:70px;padding-top:2px}
+.meta-box b{font-weight:500;color:var(--cream)}
+.meta-box .mb-note{color:var(--dim);font-size:11.5px;line-height:1.6;width:100%;margin-top:-2px}
+.list-h{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim-2);margin:12px 0 5px}
+.risk-list,.check-list,.ev-list{margin:0;padding-left:16px;font-size:12.5px;color:var(--cream-2);line-height:1.7}
+.risk-list li::marker{color:var(--danger)}
+.check-list li::marker{color:var(--jade-2)}
+.ev-list li::marker{color:var(--dim-2)}
+.ev-list{color:var(--dim)}
+.kw-list{display:flex;flex-direction:column;gap:6px}
+.kw-row{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--radius);
+  padding:8px 10px;background:rgba(239,231,218,.02);cursor:pointer;
+}
+.kw-row:hover{border-color:var(--line-2)}
+.kw-row.on{border-color:var(--gold);background:rgba(198,169,114,.1)}
+.kw-main{flex:1;min-width:0}
+.kw-code{font-family:var(--mono);font-size:13.5px;color:var(--cream);word-break:break-all;line-height:1.55}
+.kw-row.on .kw-code{color:var(--gold-2)}
+.kw-use{font-size:11.5px;color:var(--dim);margin-top:1px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;background:rgba(239,231,218,.02)}
+details summary{cursor:pointer;font-size:12px;color:var(--cream-2);list-style:none;display:flex;justify-content:space-between;gap:8px}
+details summary::after{content:"+";font-family:var(--mono);color:var(--rose)}
+details[open] summary::after{content:"–"}
+details .det-body{padding-top:8px}
+
+/* ---------- checker ---------- */
+.chk-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld>span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim)}
+.toggle-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.toggle{
+  border:1px solid var(--line-2);background:rgba(239,231,218,.03);color:var(--cream-2);
+  border-radius:99px;padding:7px 14px;font-size:13px;display:inline-flex;align-items:center;gap:7px;
+}
+.toggle::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--dim);display:inline-block}
+.toggle.on{background:rgba(222,129,122,.14);border-color:var(--danger);color:var(--cream)}
+.toggle.on::before{background:var(--danger);border-color:var(--danger)}
+.toggle[data-flag="battery"].on,.toggle[data-flag="stone"].on{background:rgba(217,178,106,.13);border-color:var(--warn)}
+.toggle[data-flag="battery"].on::before,.toggle[data-flag="stone"].on::before{background:var(--warn);border-color:var(--warn)}
+.chk-summary{margin-top:18px;border:1px solid var(--line-2);border-radius:var(--radius);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:var(--ink)}
+.sum-nums{display:flex;flex-wrap:wrap;gap:10px 22px}
+.sum-nums>div{display:flex;flex-direction:column}
+.sum-nums span{font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.08em}
+.sum-nums b{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--cream)}
+.sum-nums b.usd{color:var(--gold-2)}
+.verdict{margin-left:auto;border-radius:99px;padding:6px 16px;font-size:13px;font-weight:600;white-space:nowrap}
+.v-good{background:rgba(95,140,124,.22);color:var(--jade-2);border:1px solid rgba(143,187,168,.5)}
+.v-warn{background:rgba(198,169,114,.18);color:var(--warn);border:1px solid rgba(217,178,106,.55)}
+.v-danger{background:rgba(222,129,122,.18);color:var(--danger);border:1px solid rgba(222,129,122,.6)}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:14px}
+.risk-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;background:rgba(239,231,218,.02);display:flex;flex-direction:column;gap:7px}
+.risk-card.good{border-color:rgba(143,187,168,.32)}
+.risk-card.warn{border-color:rgba(217,178,106,.5);background:rgba(198,169,114,.06)}
+.risk-card.danger{border-color:rgba(222,129,122,.55);background:rgba(222,129,122,.07)}
+.rc-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rc-title{font-size:14px;font-weight:600;color:var(--cream);font-family:var(--serif);letter-spacing:-.01em}
+.rc-pill{font-family:var(--mono);font-size:10px;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line-2);color:var(--dim)}
+.risk-card.good .rc-pill{color:var(--jade-2);border-color:rgba(143,187,168,.5)}
+.risk-card.warn .rc-pill{color:var(--warn);border-color:rgba(217,178,106,.6)}
+.risk-card.danger .rc-pill{color:var(--danger);border-color:rgba(222,129,122,.65)}
+.rc-body{font-size:12.5px;color:var(--cream-2);line-height:1.7}
+.rc-body b{color:var(--cream);font-weight:600}
+.rc-body code{font-family:var(--mono);font-size:12px;color:var(--gold-2);background:rgba(198,169,114,.1);padding:1px 5px;border-radius:2px}
+.rc-act{font-size:12px;color:var(--dim);border-top:1px dashed var(--line);padding-top:7px;line-height:1.65}
+.rc-act b{color:var(--jade-2);font-weight:500}
+.extra-box{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:rgba(239,231,218,.02)}
+.extra-box h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);font-weight:400}
+.extra-box ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--cream-2);line-height:1.8}
+.disclaimer{font-size:11.5px;color:var(--dim-2);margin-top:10px;line-height:1.65}
+
+/* ---------- glossary ---------- */
+.g-tools{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.g-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;margin-top:14px}
+.g-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius);padding:7px 10px;background:rgba(239,231,218,.02);font-size:12.5px}
+.g-ko{color:var(--cream);flex-shrink:0}
+.g-arrow{color:var(--dim-2);font-family:var(--mono)}
+.g-row code{font-family:var(--mono);font-size:12.5px;color:var(--gold-2);flex:1;min-width:0;word-break:break-all}
+.g-kind{font-family:var(--mono);font-size:9.5px;color:var(--dim-2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;flex-shrink:0}
+.g-note{grid-column:1/-1;font-size:11px;color:var(--dim-2);margin-top:-3px;padding-left:2px}
+
+/* ---------- sentences ---------- */
+.sent-list{display:flex;flex-direction:column;gap:7px}
+.sent-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--radius);padding:9px 12px;background:rgba(239,231,218,.02)}
+.sent-ko{flex-shrink:0;width:110px;font-size:12px;color:var(--dim)}
+.sent-zh{flex:1;min-width:0;font-size:13px;color:var(--cream);line-height:1.6;word-break:break-all}
+.sent-row .mini-copy{flex-shrink:0}
+
+/* ---------- funnel ---------- */
+.funnel{
+  margin:48px 0 8px;border:1px solid rgba(201,141,147,.4);border-radius:var(--radius);
+  padding:30px 26px;background:
+    radial-gradient(600px 220px at 85% 20%, rgba(201,141,147,.18), transparent 70%),
+    linear-gradient(180deg, rgba(34,26,22,.92), rgba(18,14,12,.92));
+  text-align:center;
+}
+.fn-k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--rose);margin-bottom:8px}
+.funnel h2{font-family:var(--serif);font-weight:500;font-size:clamp(21px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 8px}
+.funnel p{color:var(--dim);font-size:13.5px;margin:0 auto 20px;max-width:560px}
+.fn-btn{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:var(--ink);font-weight:600;font-size:14.5px;padding:13px 24px;border-radius:var(--radius)}
+.fn-btn:hover{background:var(--rose-2);text-decoration:none}
+.fn-btn span{font-family:var(--mono)}
+.fn-sub{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--dim-2);letter-spacing:.04em}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 46px;font-size:12px;color:var(--dim)}
+.foot-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.foot-row b{font-weight:500;color:var(--cream-2)}
+.foot-sub{margin-top:7px;font-size:11px;color:var(--dim-2);line-height:1.7}
+.foot-links{margin-left:auto;display:flex;gap:12px;font-family:var(--mono);font-size:11px}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:99;
+  background:var(--cream);color:var(--ink);font-size:12.5px;font-weight:500;
+  padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:820px){
+  .chk-form{grid-template-columns:1fr 1fr 1fr}
+  .chk-form .fld:first-child{grid-column:1/-1}
+  .d-grid{grid-template-columns:1fr}
+  .d-col+.d-col{border-left:none;border-top:1px solid var(--line)}
+  .d-cluster{margin-left:0;text-align:left;max-width:none}
+}
+@media (max-width:560px){
+  body{font-size:14.5px}
+  .wrap{padding:0 15px}
+  header{padding:26px 0 14px}
+  .panel{padding:14px}
+  .grid{grid-template-columns:1fr 1fr;gap:6px}
+  .item-btn{padding:9px 10px;min-height:78px}
+  .item-btn .ib-name{font-size:14px}
+  .item-btn .ib-cn{font-size:10.5px}
+  .d-head{padding:14px 14px 12px}
+  .d-title{font-size:19px}
+  .compose{margin:12px 14px}
+  .compose-row{flex-direction:column;align-items:stretch}
+  .btn-copy{width:100%;padding:10px}
+  .d-col{padding:14px}
+  .chk-form{grid-template-columns:1fr 1fr}
+  .chk-form .fld:nth-child(2),.chk-form .fld:nth-child(3){grid-column:span 1}
+  .chk-summary{flex-direction:column;align-items:flex-start;gap:10px}
+  .verdict{margin-left:0}
+  .risk-grid{grid-template-columns:1fr}
+  .g-tools{grid-template-columns:1fr}
+  .g-list{grid-template-columns:1fr}
+  .sent-row{flex-wrap:wrap;gap:6px}
+  .sent-ko{width:100%}
+  .sent-row .mini-copy{margin-left:auto}
+  .funnel{padding:24px 16px}
+  .fn-btn{width:100%;justify-content:center;font-size:13.5px;padding:13px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="topline"><span>Atelier Sourcing</span><i></i><span>Free &amp; Open Source Tool · 001</span></div>
+  <h1>1688 원천공장 <em>공정어 변환기</em><br><span class="amp">&amp;</span> 통관 리스크 체커</h1>
+  <p class="lede">한국어 유행어로 검색하면 잡탕이 뜹니다. <b>공장은 공정·재질어로 찾습니다.</b> 품목·느낌을 넣으면 1688 원천공장이 뜨는 중국어 키워드를 만들고, $150 면세·화장품·KC·천연석·저작권 함정을 10초에 점검합니다. 설치 없음 · 외부 전송 0 · MIT.</p>
+  <div class="meta-strip">
+    <span>실측 20품목</span><span>2026-12-18 1688·义乌购·chinagoods 표기 단가</span><span>단일 HTML · 의존성 0</span>
+  </div>
+  <nav class="toc" aria-label="목차">
+    <a href="#converter">01 공정어 변환기</a>
+    <a href="#checker">02 통관 리스크 체커</a>
+    <a href="#glossary">03 공정·재질 단어장</a>
+    <a href="#sentences">04 공장 중국어 문장</a>
+    <a href="#funnel">소싱 의뢰</a>
+  </nav>
+</header>
+
+<!-- ================= 01 CONVERTER ================= -->
+<section id="converter">
+  <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">공정어 변환기</h2></div>
+  <p class="sec-desc">한국어로 품목·느낌을 입력하거나 아래 20품목 중 하나를 고르세요. 공정·재질 검색어와 공장 필터를 조합해 한 번에 복사합니다.</p>
+
+  <div class="panel">
+    <div class="search-row">
+      <label class="fld-lbl" for="q"><b>한국어</b> 품목 · 느낌 — 예: 버섯조명, 실버 볼드링, 아크릴 트레이, 레이스 코르셋</label>
+      <input type="text" id="q" autocomplete="off" placeholder="한국어로 치면 잡탕 — 공정·재질어로 바꿔 드립니다">
+      <div class="quick" id="quickChips"></div>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="fld-lbl">카테고리</div>
+      <div class="ctrl-row" id="catPills"></div>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="fld-lbl"><b>공장 필터 키워드</b> — 켜면 조합 검색어에 자동 결합</div>
+      <div class="ctrl-row" id="filterPills"></div>
+      <div class="ctrl-note"><code>哇噢定制</code> = 1688 커스텀 주문 키워드 · <code>源头工厂</code> = 공장 직영 · <code>支持来图定制</code> = 도면·사진 기준 제작 접수 공장</div>
+    </div>
+
+    <div class="gl-match" id="glMatch">
+      <div class="gm-h">단어장 변환 결과 — 복사해서 붙이세요</div>
+      <div class="gm-list" id="glMatchList"></div>
+    </div>
+
+    <div class="grid" id="itemGrid"></div>
+    <div class="empty" id="emptyMsg" style="display:none"></div>
+
+    <div class="detail hide" id="detail">
+      <div class="d-head">
+        <span class="d-id" id="dId"></span>
+        <div>
+          <h3 class="d-title" id="dName"></h3>
+          <div class="d-cn" id="dCn"></div>
+        </div>
+        <div class="d-cluster"><span>산업단지</span><div id="dCluster"></div></div>
+      </div>
+      <div class="compose">
+        <div class="compose-label"><span>조합 검색어</span><small>오른쪽 검색어 행을 클릭하면 조합이 바뀝니다 · 필터는 위에서 토글</small></div>
+        <div class="compose-row">
+          <code id="composeText"></code>
+          <button type="button" class="btn-copy" id="copyCompose">조합 복사</button>
+        </div>
+      </div>
+      <div class="d-grid">
+        <div class="d-col">
+          <div class="col-h"><span>①</span> 한국 유행어 <small>콘텐츠·SEO용 — 1688에 넣으면 잡탕</small></div>
+          <div class="trend-chips" id="dTrend"></div>
+          <div class="meta-box">
+            <div><span>실측 단가</span><b id="dPrice"></b></div>
+            <div><span>실측 MOQ</span><b id="dMoq"></b></div>
+            <div><span>산업단지</span><div class="mb-note" id="dClusterNote"></div></div>
+          </div>
+          <div class="list-h">리스크</div>
+          <ul class="risk-list" id="dRisk"></ul>
+          <div class="list-h">포장·검수 체크리스트</div>
+          <ul class="check-list" id="dChecks"></ul>
+        </div>
+        <div class="d-col">
+          <div class="col-h"><span>②</span> 1688 공정·재질 검색어 <small>그대로 복붙 · 클릭 = 조합에 담기</small></div>
+          <div class="kw-list" id="dKw"></div>
+          <details class="evidence">
+            <summary>단가 근거 — 2026-12-18 실측 표기값</summary>
+            <div class="det-body"><ul class="ev-list" id="dEvidence"></ul></div>
+          </details>
+          <div class="ctrl-note">※ 표기 단가는 최저 SKU·최소 수량 기준가가 많습니다. 수량·색상·포장·커스텀에서 올라가며, 30일마다 재견적하세요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CHECKER ================= -->
+<section id="checker">
+  <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">통관·짝퉁·KC 함정 10초 자가 체커</h2></div>
+  <p class="sec-desc">품목·수량·단가와 해당 항목을 체크하면 <b>① $150 면세 ② 화장품(미비안 젤) ③ KC(충전식 조명) ④ 천연 vs 염색석 ⑤ 저작권</b> 경고가 바로 갱신됩니다. 모든 계산은 브라우저 안에서만 이뤄집니다.</p>
+
+  <div class="panel">
+    <div class="chk-form">
+      <label class="fld"><span>품목 프리셋</span>
+        <select id="chkItem"></select>
+      </label>
+      <label class="fld"><span>수량 (개)</span>
+        <input type="number" id="chkQty" inputmode="numeric" min="1" step="1" value="100">
+      </label>
+      <label class="fld"><span>단가 (¥ / 개)</span>
+        <input type="number" id="chkPrice" inputmode="decimal" min="0" step="0.01" value="32">
+      </label>
+      <label class="fld"><span>환율 (₩ / ¥)</span>
+        <input type="number" id="chkRmb" inputmode="decimal" step="0.01" value="201.57">
+      </label>
+      <label class="fld"><span>환율 (₩ / $)</span>
+        <input type="number" id="chkUsd" inputmode="numeric" step="1" value="1353">
+      </label>
+    </div>
+    <div class="toggle-row" id="chkToggles">
+      <button type="button" class="toggle" data-flag="battery" aria-pressed="false">배터리·충전식</button>
+      <button type="button" class="toggle" data-flag="cosmetic" aria-pressed="false">화장품 (젤·폴리시)</button>
+      <button type="button" class="toggle" data-flag="stone" aria-pressed="false">천연석·S925</button>
+      <button type="button" class="toggle" data-flag="copyright" aria-pressed="false">캐릭터·브랜드 도안</button>
+    </div>
+
+    <div class="chk-summary" id="chkSummary"></div>
+    <div class="risk-grid" id="chkCards"></div>
+
+    <div class="extra-box">
+      <h4>추가로 챙길 것</h4>
+      <ul>
+        <li><b>판매 목적은 목록통관 불가</b> — 사업자번호·HS 신고(사업자 통관)로 진행.</li>
+        <li><b>의류·섬유</b>: 한글 표시사항(혼용률·원산지·제조자·취급주의), 동물성 소재는 天然/인조 표기 구분.</li>
+        <li><b>목재 포장</b>: 식물검역, ISPM15 열처리 마크.</li>
+        <li><b>주얼리</b>: 귀금속 함량 각인, 니켈·납 등 유해물질 기준, 천연/모조 표기.</li>
+        <li>법령 해석이 갈리는 지점은 관세사·식약처·KTL 상담으로 확정하세요.</li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 체커는 2026-12-18 기준 실무 메모이며 법령·세율·인증 대상의 최종 판단이 아닙니다. 관세율 예시: 의류 13% / 잡화·유리 8% / 플라스틱 6.5% (HS코드별로 다름).</p>
+  </div>
+</section>
+
+<!-- ================= 03 GLOSSARY ================= -->
+<section id="glossary">
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">한국어 → 중국어 공정·재질 단어장</h2></div>
+  <p class="sec-desc">품목이 목록에 없어도, 소재·공정·형태 단어를 조합해 1688 검색어를 만들 수 있습니다. 검색 후 1688 왼쪽 필터에서 <code>起订量</code>·<code>48H发货</code>·<code>实力商家</code>를 거세요.</p>
+  <div class="panel">
+    <div class="g-tools">
+      <input type="text" id="gq" autocomplete="off" placeholder="단어 검색 — 예: 도금, 레이스, 아크릴, 터콰이즈, 프레스온">
+      <div class="ctrl-row" id="gKinds" style="margin-top:0"></div>
+    </div>
+    <div class="g-list" id="gList"></div>
+    <div class="empty" id="gEmpty" style="display:none">일치하는 단어가 없습니다. 다른 표현으로 검색해 보세요.</div>
+  </div>
+</section>
+
+<!-- ================= 04 SENTENCES ================= -->
+<section id="sentences">
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">공장에 바로 보내는 중국어 문장</h2></div>
+  <p class="sec-desc">1688 담보거래(担保交易)로 결제하고, 계좌이체(线下) 요구는 거절하세요. 협상 순서: 견적·MOQ 확인 → 샘플 2~3종 → 샘플 검수 후 단가 재협상 → 포장·검수 조건 문서화 → 담보거래 결제.</p>
+  <div class="panel">
+    <div class="sent-list" id="sentList"></div>
+  </div>
+</section>
+
+<!-- ================= FUNNEL ================= -->
+<section id="funnel">
+  <div class="funnel">
+    <div class="fn-k">직접 공장 컨택 · 통관 검수가 번거로우면</div>
+    <h2>사진·링크만 보내면 공장 컨택부터 샘플 검수까지</h2>
+    <p>1688 대량 발주부터 샤오홍슈·인스타 소규모 공방 게시물까지 — 같은 취향만 골라오는 직소싱 큐레이션.</p>
+    <a class="fn-btn" href="https://yujin0049.github.io/atelier-sourcing/" target="_blank" rel="noopener">ATELIER SOURCING — 익명 소싱 의뢰 <span>→</span></a>
+    <div class="fn-sub">입력값은 저장·전송되지 않습니다</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>© 2026 <b>ATELIER SOURCING</b> · MIT License · 무료 오픈소스</div>
+    <div class="foot-links"><a href="./LICENSE">LICENSE</a></div>
+  </div>
+  <div class="foot-sub">단일 HTML · 외부 요청 0 · 입력값은 브라우저 밖으로 전송되지 않습니다. 단가는 2026-12-18 1688·义乌购·chinagoods 표기값이며 실견적은 수량·색상·포장에 따라 달라집니다. 재견적 주기 30일 권장.</div>
+</footer>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   DATA — 2026-12-18 실측 마스터 DB (1688 · 义乌购 · chinagoods 표기값)
+   ============================================================ */
+const CATS = [
+  {k:'all', l:'전체'},
+  {k:'A', l:'가구·조명·오브제'},
+  {k:'B', l:'의류·부자재'},
+  {k:'C', l:'보석·유리'},
+  {k:'D', l:'네일·파츠'}
+];
+const FILTERS = ['哇噢定制','源头工厂','支持来图定制','来图定制','小单定制','48H发货'];
+const QUICK = ['버섯조명','실버 볼드링','아크릴 트레이','레이스 코르셋','터콰이즈','프레스온 네일','레진 오브제','램프워크 유리','트위드 재킷','크리스털 파츠'];
+
+const ITEMS = [
+{id:'A1', cat:'A', name:'모듈 선반 (월 시스템)', cn:'模块置物架 / 立柱层架',
+ trend:['모듈 수납','월 시스템','편집형 수납','오픈 셀프','데스크 월'],
+ kw:[
+  ['铁艺 模块置物架 立柱 层板','기둥+선반 모듈 기본형'],
+  ['镀锌管 组合书架 来图定制','관재 조합·도면 가공'],
+  ['冷轧钢 卡扣 立柱 层架','卡扣(걸쇠) 방식, 조립 편함'],
+  ['金属 洞洞板 组合 置物架','펙보드 결합형'],
+  ['免打孔 层板托 支架','부속(브래킷) 단가용']
+ ],
+ cluster:'河北 霸州 · 佛山 顺德 · 菏泽 曹县 · 泉州',
+ clusterNote:'霸州=철제 가구 대량 규격품, 佛山=금속·철예 소량·도면 가공, 曹县=목제 선반 저가, 泉州=중고(中古)·빈티지 톤.',
+ price:'기성 ¥9.6~82.8 / 벽면 시스템 ¥80~160 / 부속 层板托 ¥3.0',
+ moq:'10~200개 (부속 1,000개)',
+ ex:{p:45,q:50},
+ risk:['부피가 커 해상 LCL 필수 (항공은 운임이 물품대보다 커진다)','규격품과 도면가공품의 단가 차 3~10배','조립 설명서 없으면 반품 1순위'],
+ checks:['喷塑·도금 두께와 모서리 도장 누락','1단 하중 표기(kg)와 기둥 벽두께(mm) 실측','卡扣 유격 — 조립 후 흔들림 테스트','분리 포장 시 도장면 스크래치·찍힘','색 로트 편차(화이트·크림 톤 특히)'],
+ ev:['义乌购 「储藏室800库上墙 金属组合储物架」 ¥9.60~82.80 / 10개 기공, 佛山 (2026-09-25)','1688 「中古包豪斯 金属实木墙上置物架 墙面系统」 ¥160 / 1건 (泉州臻轩)','1688 「金属四层墙壁角落书架」 ¥80 / 200개 (曹县砚选优品)']},
+
+{id:'A2', cat:'A', name:'컬러풀 버섯 조명', cn:'蘑菇台灯 / 蘑菇氛围灯',
+ trend:['버섯조명','무드등','간접조명','젤리 무드','침실 소품'],
+ kw:[
+  ['玻璃钢 蘑菇 台灯 树脂 灯罩','FRP(유리钢) 성형 갓 — 두껍고 컬러 진함'],
+  ['亚克力 蘑菇 小夜灯 充电','PMMA 갓 + 충전식'],
+  ['吹制玻璃 蘑菇灯 灯罩','블로잉 유리(고급 톤)'],
+  ['LED 蘑菇 触摸 三色 调光','터치·3색·디밍 사양'],
+  ['灯罩 注塑 半透明 亚克力','갓 단품 사입 후 국내 조립']
+ ],
+ cluster:'中山 古镇 · 常熟 · 义乌',
+ clusterNote:'古镇=조명 부품·조립 일원화(갓·LED·충전모듈 한 동네), 常熟=완제 조립·KC 인증 대응, 义乌=유통·소량.',
+ price:'기본 ¥18~46 / 유리·아크릴 상위 ¥50~95',
+ moq:'1~100개',
+ ex:{p:32,q:100},
+ risk:['리튬배터리 내장 → 항공 운송 서류(UN38.3·MSDS)와 특송사 스크리닝','KC 미인증 중국 완제품 통관·판매 리스크','갓 색이 사진보다 탁한 경우 많음 — 샘플 필수'],
+ checks:['KC 인증(전기용품) 대상 여부·인증번호 실물 확인','배터리 용량(mAh)·충전 단자(USB-C) 표기','갓 두께 균일도·광확산(점광 보임)','터치 감도·3색 색온도 편차','도금 링 박리, 바닥 패드 수평'],
+ ev:['1688 「跨境蘑菇台灯 网红氛围小夜灯」 ¥19.9 / 1개 (常熟苡禾坊)','1688 「玻璃蘑菇台灯 奶油风」 ¥36 / 10개 (中山威达灯饰)','义乌购 「蘑菇水晶台灯 充电款 拍拍三色」 ¥26.00~27.00 / 32개 (中山古镇 공장)','义乌购 「충전 마이타케 유리 장식램프」 ¥82.11~94.01 / 100개 (中山)'],
+ flags:{battery:true}},
+
+{id:'A3', cat:'A', name:'아크릴 열벤딩 디스플레이·트레이', cn:'亚克力 热弯 展示架 / 托盘',
+ trend:['아크릴 진열','컬러 아크릴','투명 트레이','쇼케이스 소품','데스크 오거나이저'],
+ kw:[
+  ['亚克力 热弯 托盘 无缝','무이음 열벤딩 트레이'],
+  ['PMMA 折弯 展示架 来图定制','도면 기반 커스텀'],
+  ['3mm 亚克力 激光切割 抛光 热弯','두께·가공 3종 세트'],
+  ['亚克力 台卡 L型 热弯','소형·대량 단가 확인용'],
+  ['亚克力 热弯 罩 防尘','커버·돔 형태']
+ ],
+ cluster:'深圳 沙井 · 东莞 长安 · 温州 苍南 · 义乌',
+ clusterNote:'深圳·东莞=정밀 가공(레이저·CNC·UV인쇄·열벤딩 한 공장), 苍南=표찰·대량 소품, 义乌=소량·샘플.',
+ price:'소형·대량 ¥1.5~3.8 / 전시대·트레이 ¥11.9~35 / 대형 도면가공 ¥75~85',
+ moq:'1~20개(가공) ~ 500~2,000개(소형 대량)',
+ ex:{p:18,q:60},
+ risk:['파손률 높음 — 개별 비닐+골판지, 특송은 보험','도면 없으면 재작업비 발생','소량은 최소가공비로 개당 단가 급등'],
+ checks:['折弯 각도·R값, 白化(백화) 균열','두께 공차(3/5mm) 실측','컷면 抛光 상태(광택)','보호필름 잔사·접착제','색 아크릴은 로트色差'],
+ ev:['义乌购 「亚克力L型热弯台卡」 ¥1.80(500개)/¥1.60(2,000)/¥1.50(5,000+) (2026-08-28)','1688 「3件套 亚克力饰品展示架」 ¥11.9 / 1건 (义乌洪邹)','供应商网 「有机玻璃热弯展示架 无缝弯折」 ¥85(1-99)/¥80(100-999)/¥75(1,000+) (深圳诚美, 2026-11-10)']},
+
+{id:'A4', cat:'A', name:'레진·유리 조형 오브제', cn:'树脂摆件 / 琉璃摆件',
+ trend:['레진 오브제','아트 오브제','글로시 수지','유리 조형','선반 스타일링'],
+ kw:[
+  ['环氧树脂 摆件 浇筑 定制','에폭시 캐스팅(투명·색 주입)'],
+  ['脱蜡铸造 琉璃 摆件','로스트왁스 유리 — 고급 톤'],
+  ['水琉璃 树脂 工艺品 摆件','중국식 水琉璃=투명 수지'],
+  ['透明树脂 仿琥珀 浇注','호박·젤리 질감'],
+  ['灯工 玻璃 摆件 手工','램프워킹 소품']
+ ],
+ cluster:'义乌 · 东阳 · 泉州 · 淄博 博山 · 浦江',
+ clusterNote:'义乌·东阳=수지 공예 대량·저가, 泉州=석고·수지 조형, 淄博博山=유리(琉璃) 고급, 浦江=크리스털.',
+ price:'소·중형 ¥3.5~40 / 대형·도금 ¥45~118 / 커스텀 투명수지 ¥18(5개~)',
+ moq:'1~10개(재고) / 커스텀 5~500개',
+ ex:{p:26,q:40},
+ risk:['큐레이션 톤이 관광 기념품으로 흐르기 쉬움 — 佛具·财神 계열 제외','커스텀은 몰드비 별도','유리·수지는 반품 시 회수 불가'],
+ checks:['기포·수축 자국, 바닥 수평','도금·박리(贴金箔) 접착','색 투과·UV 변색','수지 냄새(경화 미완)','파손(특송 시 30% 이상 위험)'],
+ ev:['1688 「跨境 树脂 摆件」 ¥3.5~40 / 1~3건 (义乌·东阳·泉州 다수)','1688 「定制 透明树脂 工艺品 仿琥珀玉石」 ¥18 / 5건 (东莞石排飞鸿)','1688 「3D打印 摆件」 ¥4.3 / 2개 (义乌宗盘)']},
+
+{id:'A5', cat:'A', name:'포터블 랜턴', cn:'复古 马灯 / 露营灯',
+ trend:['캠핑 랜턴','레트로 마등','무드 랜턴','테라스 조명','충전식 램프'],
+ kw:[
+  ['马灯 COB 充电 手提灯 金属','레트로 마등 + COB 광원'],
+  ['铝合金 露营灯 充电 氛围','알루미늄 바디(고급 톤)'],
+  ['Type-C 充电 氛围灯 金属灯体','C타입·금속 바디'],
+  ['帐篷灯 磁吸 折叠 工作灯','자석·폴딩 실용형'],
+  ['手提 探照灯 USB 充电','대형·고광량']
+ ],
+ cluster:'宁波 宁海 · 中山 · 义乌',
+ clusterNote:'宁海=손전등·아웃도어 조명 집산지(부품·조립·KC 대응), 中山=장식 조명, 义乌=유통·소량.',
+ price:'마등·분위기 ¥6.7~19 / 알루미늄·서치 ¥24~36',
+ moq:'1~600개',
+ ex:{p:14,q:100},
+ risk:['배터리 운송 규정(항공)','KC 미인증 완제품','저가형은 3개월 내 스위치 고장'],
+ checks:['KC 인증·배터리 표기','IPX 방수 등급 실제 개스킷','충전 포트·스위치 내구','도금/도장 마감, 나사 조임','광량(lm) 표기 과장 여부'],
+ ev:['chinagoods 「TYPE-C 充电 手提复古露营氛围灯」 ¥9.40(3-119)/¥7.00(120-599)/¥6.70(600+) (义乌森达)','chinagoods 「复古马灯 HB-9588」 LED ¥18 / 텅스텐 ¥19 / 배터리형 ¥14 (1개~)','1688 「铝合金 强光 露营灯」 ¥7.9~25 / 1~10盒 (宁波双童·魔电)'],
+ flags:{battery:true}},
+
+{id:'B1', cat:'B', name:'밤비코어 퍼·자켓', cn:'仿兔毛 外套 / 皮毛一体 短款',
+ trend:['밤비코어','퍼자켓','무스탕','플러피 아우터','겨울 페티'],
+ kw:[
+  ['仿兔毛 短款 外套 毛绒','인조 토끼털(가격·윤리 모두 안전)'],
+  ['提花 毛绒 夹克 女','자카드 파일 — 문양 있는 톤'],
+  ['羊羔绒 拼接 外套','양가죽 대체 셰르파'],
+  ['整皮 兔毛 皮毛一体 短款','진짜 토끼털(고가 라인)'],
+  ['仿狐狸毛 面料 复合','원단 단위 사입 후 국내 봉제']
+ ],
+ cluster:'浙江 海宁 · 桐乡 崇福 · 河北 枣强·南宫 · 山东 胶州',
+ clusterNote:'海宁=가죽·모피 성지(원단·완제·OEM), 崇福=모피 소량, 枣强·南宫=토끼털 대량 저가, 胶州=인조 모피.',
+ price:'인조 ¥78~199 / 진짜 토끼털 ¥199~450 / 여우·밍크 ¥625~2,630',
+ moq:'1~10개',
+ ex:{p:168,q:20},
+ risk:['동물성 소재 표기·원산지 — 天然/인조 혼동 표기 금지','부피 커서 해상 필수·시즌 지연','인조 모피는 정전기·뭉침'],
+ checks:['탈모 테스트(테이프 10회), 안감 봉제','털 방향·이음새, 지퍼·단추','사이즈 실측(어깨·품·소매)','냄새(모피 가공약품)','염색 견뢰도(흰 옷 문지름)'],
+ ev:['1688 「仿狐狸毛 整皮 短款 外套」 ¥78 / 1건 (胶州美尔顺), ¥155~180 (新沂子墨·潮依舍)','1688 「整皮 兔毛 皮毛一体 短外套」 ¥160 / 10건 (枣强大营暮色天骄), ¥199~350 (桐乡崇福·枣强)','1688 「羊毛领 兔毛 皮草 短款 定制」 ¥380 / 1건 (桐乡崇福乐凡)']},
+
+{id:'B2', cat:'B', name:'이어햇 (귀마개 모자)', cn:'毛绒 耳罩帽 / 帽子围脖一体',
+ trend:['이어햇','귀마개 모자','발라클라바','니트 버킷햇','겨울 스키장룩'],
+ kw:[
+  ['毛绒 耳罩帽 一体 护耳','플러시 일체형'],
+  ['针织 帽子 围脖 一体 加绒','니트+기모(加绒)'],
+  ['巴拉克拉法帽 针织 提花','발라클라바(페이스 커버)'],
+  ['仿兔毛 护耳 雷锋帽','어그·레트로 톤'],
+  ['摇粒绒 耳套 帽子','플리스 — 저가·가벼움']
+ ],
+ cluster:'洛阳 偃师 · 义乌 · 河北 清河 · 桐乡 濮院',
+ clusterNote:'偃师=니트 모자 대량(단가 최저), 义乌=毛绒·소량, 清河=양모·캐시미어, 濮院=니트 원단.',
+ price:'니트 ¥1.5~8 / 플러시·毛绒 ¥9.8~28.5',
+ moq:'1~100개',
+ ex:{p:14.5,q:100},
+ risk:['혼용률 허위 표기(아크릴→울)','저가 니트는 1회 세탁 후 늘어남'],
+ checks:['솔기·오버록 처리, 털 방향','신축 회복(늘어남)','이염(검정·레드)','라벨·사이즈','냄새(염색)'],
+ ev:['1688 「帽子围脖一体 加绒护耳」 ¥1.5~2.7 / 1~2顶 (洛阳偃师)','1688 「毛绒 小熊/狐狸耳 帽子围巾一体」 ¥9.8(100顶)~28.5 (义乌轶文·禧诚)','义乌购 「小熊耳机造型 帽子+耳罩+围脖一体」 ¥13.50~28.50 / 1顶, 主面料 兔毛 71~80% (2026-09-29)']},
+
+{id:'B3', cat:'B', name:'레이스·코르셋 부자재', cn:'弹力 蕾丝花边 / 胶骨 鱼骨',
+ trend:['코르셋 디테일','레이스 레이어링','시스루','본디지 무드','리본·셔링'],
+ kw:[
+  ['弹力 蕾丝 花边 网布 氨纶','스트레치 레이스(폭·신축)'],
+  ['水溶 蕾丝 刺绣 满幅','수용성 자수(고급 톤)'],
+  ['PP 胶骨 鱼骨 定型条','코르셋 본(定型)'],
+  ['钢圈 定型 束身 辅料','스틸 본·링'],
+  ['网纱 刺绣 亮片 蕾丝 面料','만폭 원단(码 단위)']
+ ],
+ cluster:'福建 长乐 · 汕头 潮南 · 广州 中大 · 绍兴 柯桥 · 义乌',
+ clusterNote:'长乐=경편·탄력 레이스 대량, 潮南=수용성 레이스, 中大=부자재 종합(码 단위 소량), 柯桥=원단, 义乌=PP본·소품.',
+ price:'레이스 테이프 ¥0.27~1.2/码 · 만폭 ¥15~37/码 · 수제 珠绣 ¥122(5码) · PP 鱼骨 ¥0.20/개 · 定型条 ¥6~12(50개)',
+ moq:'15~100码 / 鱼骨 1,000개',
+ ex:{p:0.9,q:500},
+ risk:['码(야드) 단위 최소수량 — 재고 부담','로트 색차(아이보리 톤 특히)','수축률 미고지'],
+ checks:['신축 회복률(20% 늘림 후 복원)','색 견뢰도(마찰·세탁)','폭 편차·올 풀림','본(鱼骨) 두께·탄성·절단면','수용성 레이스 물세탁 변형'],
+ ev:['1688 「6公分 有弹 蕾丝花边」 ¥0.27/码 (45만码 판매)','1688 「水溶蕾丝 4CM」 ¥0.60/码, 「唐隆 水溶刺绣」 ¥0.95/57码','义乌购 「PP 透明胶骨 20cm×13mm」 ¥0.20/条 / 1,000条 (2026-11-16)','义乌购 「PP 鱼骨裙撑 定型条」 ¥6~12 / 100개']},
+
+{id:'B4', cat:'B', name:'트위드·벨벳 소량 OEM', cn:'粗花呢 小批量 定制 / 丝绒',
+ trend:['트위드 재킷','벨벳 드레스','올드머니','레트로 수트','시즌리스 셋업'],
+ kw:[
+  ['粗花呢 面料 羊毛 混纺 小批量','원단부터(码·kg 단위)'],
+  ['丝绒 面料 弹力 天鹅绒','벨벳 원단'],
+  ['小单 定制 连衣裙 包工包料','10건~ 임가공'],
+  ['来图 打版 女装 10件起','도면·샘플 기반'],
+  ['提花 面料 连衣裙 加工','자카드·완제품 단가']
+ ],
+ cluster:'绍兴 柯桥 · 广州 · 东莞 · 杭州 · 湖北 天门',
+ clusterNote:'柯桥=원단(최소 1~30m), 广州·东莞=10件 소량 봉제·3일 샘플, 天门=저가 대량 봉제.',
+ price:'임가공 ¥22~137/벌 (10건~) · 트위드 원피스 완성 ¥128~388 (30건~)',
+ moq:'10~30벌 (원단 1~30m)',
+ ex:{p:128,q:20},
+ risk:['샘플비·2~3차 수정 비용','색상별 MOQ 따로','납기 15~25일(시즌 놓치면 재고)'],
+ checks:['원단 성분표·중량(g/m²)','시접·안감·심지 처리','지퍼·단추·후크','다림질 변형(울 혼방)','치수표 실측(샘플 대비)'],
+ ev:['1688 「复古风格服装加工」 임가공 ¥22.62~137.25 / 10건~ (东莞众雅·广州唯溪)','1688 「羊毛粗花呢连衣裙」 ¥128.21~137.25, 「泡泡袖提花连衣裙」 ¥22.62','1688 「重工刺绣 白色粗花呢连衣裙」 ¥388 / 30건 (深圳澜夕)']},
+
+{id:'B5', cat:'B', name:'인형핏·특수 실루엣 의류', cn:'收腰 鱼骨 连衣裙 / 裙撑',
+ trend:['인형핏','코르셋 원피스','퐁퐁 실루엣','발레코어','웨딩 게스트'],
+ kw:[
+  ['收腰 鱼骨 连衣裙 加工','허리 본·실루엣 재현'],
+  ['束腰 胸衣 外穿 定制','코르셋 아우터'],
+  ['蓬蓬 裙撑 硬网','페티코트·망'],
+  ['泡泡袖 提花 连衣裙','퍼프 슬리브 패턴'],
+  ['包工包料 小单 打版','샘플·소량 봉제']
+ ],
+ cluster:'广州 番禺·白云 · 虎门 · 杭州 · 天门',
+ clusterNote:'广州=소량·샘플 빠름(3일), 虎门=여성복 대량, 杭州=디자인·소량, 天门=저가.',
+ price:'완성 ¥42.5~67.9 (1건~) · 定制 MOQ 100~300벌',
+ moq:'1~30벌(재고) / 100~300벌(커스텀)',
+ ex:{p:58,q:30},
+ risk:['핏 재현 실패가 최대 리스크 — 사진과 실물 격차','커스텀 MOQ 100벌부터','반품률 높음(사이즈)'],
+ checks:['실루엣(어깨·허리·힙) 샘플 2회 이상','본(鱼骨) 위치·개수','지퍼·안감·가슴컵','봉제 강도(겨드랑이·허리)','치수표와 실물 오차'],
+ ev:['1688 「法式气质复古连衣裙」 ¥42.5~67.9 / 1건 (湖北莱依窕, 定制 300벌·贴牌 200벌)','1688 「包臀鱼尾连衣裙」 ¥61 / 1건','广州昌秀 「小批量定制女装」 10건~, 打样 3일']},
+
+{id:'C1', cat:'C', name:'비정형 실버 볼드 링', cn:'S925 不规则 宽面 戒指',
+ trend:['볼드링','비정형 링','실버 스태킹','시그니처 링','젠더리스 주얼리'],
+ kw:[
+  ['S925 纯银 不规则 宽面 戒指','실버 볼드 기본형'],
+  ['银饰 电镀 白金 车花 戒指','도금·车花(면 가공)'],
+  ['925银 开口 戒 定制 镶嵌','오픈 링·석 세팅'],
+  ['倒模 铸造 银饰 加工','로스트왁스 주조 공정'],
+  ['钛钢 镀金 宽戒','대체 소재(저가 라인)']
+ ],
+ cluster:'深圳 水贝 · 广州 番禺 · 汕尾 海丰 梅陇',
+ clusterNote:'水贝=금·은 주얼리 본산(주조·도금·각인), 番禺=수출 주얼리, 梅陇=은·합금 액세서리 대량(저가).',
+ price:'S925 ¥54~141.5 / 도금·합금 ¥4~15 ※실버와 도금은 다른 물건',
+ moq:'1~2개(재고) / 定制 100개',
+ ex:{p:82,q:30},
+ risk:['도금 제품을 실버로 속이는 경우 다수 — 중량·각인·시험성적서 확인','은 시세 변동(견적 유효기간 명시)','소량 주문제작은 각인비 별도'],
+ checks:['각인(S925)·중량(g) 실측 — 은 시세×중량이 원가 하한','도금 두께(μm)·색(로즈/화이트)','석 고정(흔들림), 사이즈(호수)','니켈 알레르기 여부','주조 기포·사상(연마) 상태'],
+ ev:['1688 「S925 麻花编绳戒指」 ¥80.1 / 1건 (广州鹏源)','1688 「s925 几何长方形锆石叠戴戒指」 ¥78 / 2건 (番禺敦丽)','1688 「S925 复古泰银 蛇盘圈 开口戒指」 ¥141.5 / 1건 (广州鸣银)','1688 「铜镀金 开口戒指」 ¥5.8 / 6개 — 도금≠S925'],
+ flags:{stone:true}},
+
+{id:'C2', cat:'C', name:'오닉스 시그넷 링', cn:'黑玛瑙 戒面 / 泰银 男戒',
+ trend:['시그넷링','오닉스','젠더리스 링','남성 주얼리','빈티지 실버'],
+ kw:[
+  ['黑玛瑙 戒面 平底 素面','마노 캐보숑(사이즈별)'],
+  ['玛瑙 男戒 镶嵌 S925','S925 세팅 링'],
+  ['泰银 做旧 宽版 戒','泰은 산화·做旧(빈티지) 가공'],
+  ['戒面 半宝石 平底 裸石','석 단품 사입'],
+  ['电镀 做旧 银 戒托','링 세팅만 사입']
+ ],
+ cluster:'汕尾 海丰 梅陇 · 深圳 水贝 · 广州 · 梧州(戒面 연마)',
+ clusterNote:'梅陇=은 세팅·대량, 水贝=고급, 梧州=인조·합성 보석 연마 집산지(戒面 단가 최저).',
+ price:'戒面 ¥2.24~16.81(10개~) · S925 밴드 ¥35~150',
+ moq:'戒面 10개 / 완제품 1~2개(재고)·100개(커스텀)',
+ ex:{p:55,q:30},
+ risk:['염색·처리 마노를 天然으로 표기','戒面 사이즈 오차로 세팅 불가','산화 마감은 닦으면 벗겨짐'],
+ checks:['戒面 실측(가로·세로·높이)와 홈 정합','균열·백화·광택','은 중량·각인','산화(做旧) 마감 균일도','석 접착(에폭시) 넘침'],
+ ev:['en.yiwugo 「天然黑玛瑙 平底素面 戒面」 ¥2.24(3mm)~16.81(7×9mm) / 10개 (2026-09)','1688 「玛瑙 男戒 镶嵌」 대역 ¥35~150 (S925 링 밴드 시세 기준)','1688 「泰银 十字架 复古戒指」 ¥30 / 1개 (广州)'],
+ flags:{stone:true}},
+
+{id:'C3', cat:'C', name:'바로크 진주 링', cn:'巴洛克 珍珠 戒指',
+ trend:['바로크 진주','펄 코어','내추럴 펄','레이어드 링','빈티지 펄'],
+ kw:[
+  ['巴洛克 异形 珍珠 戒指','바로크 완제품'],
+  ['淡水 珍珠 手作 戒指','수작업 세팅'],
+  ['珍珠 戒面 半成品 镶嵌','진주 단품+세팅'],
+  ['14K包金 珍珠 戒指','금도금(包金) 라인'],
+  ['天然 巴洛克 珍珠 散珠','진주 알 단위 사입']
+ ],
+ cluster:'诸暨 山下湖 · 义乌 · 北海',
+ clusterNote:'山下湖=담수진주 70% 이상 집산, 义乌=세팅·유통, 北海=해수진주(고가).',
+ price:'완성 ¥20~30 (2~13개) · 수작업 천연 ¥22~23',
+ moq:'2~13개',
+ ex:{p:24,q:40},
+ risk:['아크릴·유리 모조를 천연으로 표기','진주 편차로 인한 클레임','도금 변색(땀)'],
+ checks:['광택·표면 요철(바로크 특징)','천연 vs 모조(이를 문질러 거친 느낌)','진주 크기 편차 표기','세팅 핀 강도','도금 색·변색'],
+ ev:['chinagoods 「巴洛克珍珠戒指 粉色」 ¥30.00(2-6)/¥24.00(7-12)/¥20.00(13+) (义乌)','chinagoods 「天然珍珠手作 巴洛克戒指」 ¥23.00(3-6)/¥22.50(7-12)/¥22.00(13+)','1688 「恶魔之眼 镶嵌珍珠戒指」 ¥1.4 / 1包 — 모조·합금 라인'],
+ flags:{stone:true}},
+
+{id:'C4', cat:'C', name:'아쿠아·터콰이즈 스톤 주얼리', cn:'绿松石 镶嵌 / 天河石',
+ trend:['터콰이즈','아쿠아 스톤','원석 세팅','웨스턴 무드','내추럴 스톤'],
+ kw:[
+  ['天然 绿松石 戒面 高瓷','천연·고자기질(高瓷)'],
+  ['绿松石 镶嵌 S925','S925 세팅 완제품'],
+  ['菱镁矿 染色 松石','대체석(염색 마그네사이트) — 감별용'],
+  ['天河石 戒面 素面','아마조나이트 대안'],
+  ['绿松石 铁线 原矿','철선(iron line) 있는 원광']
+ ],
+ cluster:'湖北 十堰(绿松石) · 义乌 · 广州',
+ clusterNote:'十堰=천연 터콰이즈 광산·연마, 义乌=세팅·유통, 广州=주얼리 OEM.',
+ price:'천연 S925 ¥58~188 (10개~) / 科技松·菱镁矿 ¥1.99~5.5 ← 같은 이름, 10~30배 차',
+ moq:'1~10개',
+ ex:{p:68,q:20},
+ risk:['최대 함정: 科技松·菱镁矿 염색이 绿松石으로 유통','안정화(注胶) 미고지','색 로트차 극심'],
+ checks:['천연 감별(비중·흡수·색 띠), 注胶·안정화 여부 고지','高瓷(광택·경도) 여부','철선 자연스러움(인공 염색선)','S925 각인·중량','석 크기·세팅'],
+ ev:['chinagoods 「天然绿松石 S925纯银镶」 ¥58.00~188.00 / 10개 (御明轩)','1688 「梓华 绿松石戒指 高瓷 科技松 菱镁矿」 ¥1.99 / 1건','1688 「棋勋 绿松石 科技松 菱镁矿 铁线」 ¥5.5 / 1건'],
+ flags:{stone:true}},
+
+{id:'C5', cat:'C', name:'수공 유리·비즈 펜던트', cn:'灯工 琉璃 吊坠',
+ trend:['아트글라스','램프워크','비즈 펜던트','컬러 글라스','원오브어카인드'],
+ kw:[
+  ['灯工 琉璃 吊坠 手工','램프워킹(손 성형)'],
+  ['琉璃 珠 手作 项链 配件','구슬 단품'],
+  ['灯工 玻璃 花 吊坠','꽃·식물 모티브'],
+  ['古法 琉璃 吊坠','중국 전통 유리 기법'],
+  ['琉璃 散珠 OPP 包装','포장 단위 확인']
+ ],
+ cluster:'淄博 博山 · 盐城 · 浦江 · 义乌',
+ clusterNote:'博山=유리(琉璃) 본산, 盐城=등공 수작업, 浦江=크리스털, 义乌=유통·포장.',
+ price:'등공 구슬 ¥1.6~2.0/개 (10개~, OPP) · 완성 펜던트 ¥2~15',
+ moq:'10~1,000개',
+ ex:{p:4.5,q:200},
+ risk:['파손률(특송 20~30%)','수작업 편차로 클레임','납기 7~15일'],
+ checks:['기포·균열·날카로운 끝','색 안정(투명도), 은박·오라 효과','금속 부자재 도금','줄(코드) 강도·마감','개체 편차(수작업 허용범위 합의)'],
+ ev:['chinagoods 「灯工琉璃 进口珠 极光炫彩 纯手工」 ¥1.60~2.00 / 10개, OPP 개별, 1,000개/箱 10kg (盐城银海)','1688 「琉璃散珠」 ¥0.01~1.99/개 (义乌品秀·寻意, 浦江翩然)','1688 「电镀玻璃隔珠 吊坠 古风发簪」 ¥0.1/개'],
+ flags:{stone:true}},
+
+{id:'D1', cat:'D', name:'꾸꾸 스틸레토 프레스온 팁', cn:'穿戴甲 尖头 成品甲片',
+ trend:['프레스온','꾸꾸 네일','스틸레토','풀장식 네일','웨딩 네일'],
+ kw:[
+  ['穿戴甲 尖头 长款 成品','스틸레토 완제품'],
+  ['美甲 甲片 ABS 24片','ABS 24편 세트'],
+  ['手工 穿戴甲 定制 贴牌','수작업·OEM'],
+  ['背胶 假指甲 极光','접착·오로라 마감'],
+  ['穿戴甲 悬浮盒 包装','포장 형태 확인']
+ ],
+ cluster:'义乌 · 青岛 · 广州',
+ clusterNote:'义乌=대량·소량·포장 일원화(3구·5구 상가), 青岛=수출용 프레스온, 广州=디자인·수작업.',
+ price:'핸드메이드 낱개 ¥1.8~2.0 / 24편 세트 ¥3~10',
+ moq:'100~480세트',
+ ex:{p:3.2,q:480},
+ risk:['사이즈 불만 반품 1순위 — 실측 치수표 필수','젤 사용 제품은 화장품 규제 확인','수작업 세트는 편차 큼'],
+ checks:['사이즈 세트(0~9호) 구성·누락','두께·휨(곡률) — 들뜸 원인','컬러 인쇄 정합·광택','젤리팁 접착력','24편/세트 수량 검수(개수 부족 빈번)'],
+ ev:['义乌购 「悬浮盒 手工穿戴甲成品」 ¥1.80~2.00 / 개, 360개 기공 (12개/盒 판매) (2026-12-08)','义乌购 「法式芭蕾 尖头 长款 成品」 ¥10(1盒)/¥9(50-99)/¥8(100盒+)','义乌购 「24片 背胶 极光 假指甲」 ¥3.00 / 480세트 — 12盒/中包, 432盒/箱 13.9kg']},
+
+{id:'D2', cat:'D', name:'비다즐링 크리스털 체인 파츠', cn:'美甲 爪钻 链条 / 水钻 链条',
+ trend:['비다즐링','크리스털 네일','체인 파츠','주얼리 네일','드라마틱 네일'],
+ kw:[
+  ['美甲 爪钻 链条 合金','爪钻 체인(세팅형)'],
+  ['水钻 链条 25ml 瓶装','병 포장(단가 확인)'],
+  ['平底 钻 混装 美甲','평저석 혼합'],
+  ['K9 尖底钻 美甲','K9 크리스털(광택 상급)'],
+  ['珍珠 链条 美甲 配件','펄 체인']
+ ],
+ cluster:'义乌 · 浦江 · 广州',
+ clusterNote:'义乌=美甲 부자재 집산(瓶 단위), 浦江=크리스털 연마, 广州=도금·체인.',
+ price:'체인 파츠 ¥0.96~2.65/개 · 25ml 병 ¥1.48~2.49(50개~) · 산주 ¥0.04/颗',
+ moq:'1~50개(병)',
+ ex:{p:2.0,q:300},
+ risk:['도금 품질이 가격 그대로 — 2~3주 변색','파츠 혼입·색 오배송'],
+ checks:['도금 변색(24시간 염수 테스트)','钻 빠짐·흔들림','체인 절단면 날카로움','병 밀봉·라벨','중량(개수) 부족'],
+ ev:['1688 「爆款美甲链条 爪钻」 ¥0.96 / 1条 (义乌甲美)','1688 「日系金银水钻 美甲爪钻链条」 ¥2.65 / 1套 (义乌美卡)','义乌购 「美甲链条钻饰品 25ml」 ¥2.49(1)/¥1.73(10-49)/¥1.48(50+) (2026-12-18)','1688 「鸽子蛋 椭圆玻璃钻」 ¥0.04 / 100颗 (浦江鹏举)']},
+
+{id:'D3', cat:'D', name:'서리유리·벨벳 텍스처 네일 (젤)', cn:'磨砂 封层 / 猫眼 甲油胶',
+ trend:['프로스트 네일','벨벳 네일','매트 네일','캣아이','글로시 파우더'],
+ kw:[
+  ['磨砂 封层 甲油胶','매트 톱젤'],
+  ['猫眼 甲油胶 玻璃珠','캣아이(자석 입자)'],
+  ['丝绒 粉 美甲','벨벳 파우더'],
+  ['哑光 顶胶 不沾粉','무광 톱'],
+  ['甲油胶 公斤装 大桶','대량(kg) 단가']
+ ],
+ cluster:'广州 白云 · 义乌',
+ clusterNote:'白云=화장품·젤 OEM 집산, 义乌=소량·병 단위. 젤은 화장품 — 중국산 미등록 제품 주의.',
+ price:'기능젤 ¥3.37~3.51/병 (3병~) · 색조 세트 ¥8.74~18.8 · kg ¥47~190',
+ moq:'3병~',
+ ex:{p:3.5,q:300},
+ risk:['젤·폴리시는 화장품 — 미등록 수입·판매는 위법 소지','중국 내수용 未备案 제품 통관 불가 사례','→ 국내 유통사 제품 사용, 프레스온·파츠·패키지 중심 권장'],
+ checks:['수입 요건: 화장품법(책임판매업·품목보고) 확인','중국 备案(등록) 번호 유무','유통기한·성분표','병 밀봉·라벨 인쇄','점도·색 재현'],
+ ev:['义乌购 「磨砂封层·猫眼·加固胶」 ¥3.37~3.51 / 3병 — 「未填写化妆品备案号，仅供外贸出口」(2026-08-18)','1688 广州亮壳儿美甲 「甲油胶公斤装」 ¥47.5~190, 색조 세트 ¥8.74~18.8'],
+ flags:{cosmetic:true}},
+
+{id:'D4', cat:'D', name:'픽셀아트 도트 네일', cn:'美甲 贴纸 / 点钻笔 波点',
+ trend:['픽셀 네일','도트 네일','체커 네일','레트로 아트','템플릿 네일'],
+ kw:[
+  ['美甲 贴纸 波点 格子','도트·체커 스티커'],
+  ['点钻笔 双头 点花','도트 펜(점 찍기)'],
+  ['像素 格子 美甲 模板','픽셀 템플릿'],
+  ['镂空 印花 模板 美甲','할로우 스텐실'],
+  ['美甲 点珠笔 5支装','도구 세트']
+ ],
+ cluster:'义乌 · 江西 进贤 文港 · 广州',
+ clusterNote:'义乌=스티커·부자재 대량, 文港=붓·펜 제조(저가), 广州=디자인.',
+ price:'스티커 ¥0.54~3.6/장 · 点钻笔 세트 ¥2.5 · 点钻针 ¥1.2~3.5',
+ moq:'1~10세트',
+ ex:{p:1.2,q:500},
+ risk:['캐릭터·브랜드 도안 = 저작권 침해','저가 스티커 접착력 3일'],
+ checks:['접착력(손등 부착 24시간)','인쇄 정합·색','두께(도톰하면 들뜸)','습기·곰팡이(보관)','도안 저작권(캐릭터·브랜드 금지)'],
+ ev:['1688 义乌灵风工艺(15년) 「指甲贴纸」 ¥0.54~3.60/장 (巴洛克 5D ¥2.23, 镭射镂空 24종 ¥0.54)','1688 「5支装 双头 点钻笔 波点专用」 ¥2.5 / 1세트','1688 「15支 美甲笔 套装」 ¥1.6 / 1세트'],
+ flags:{copyright:true}},
+
+{id:'D5', cat:'D', name:'네일 패키지·보석함', cn:'穿戴甲 包装盒 / 首饰 收纳盒',
+ trend:['패키지 감성','보관함','오픈박스','기프트 세트','투명 케이스'],
+ kw:[
+  ['穿戴甲 包装盒 透明 悬浮盒','프레스온 전용 박스'],
+  ['甲片 收纳盒 展示盒','진열 겸용'],
+  ['首饰 盒 绒布 天地盖','벨벳 인서트'],
+  ['抽拉 首饰盒 定制 LOGO','슬라이드 박스'],
+  ['植绒 内衬 盒 定制','플로킹 내장재']
+ ],
+ cluster:'义乌 · 温州 苍南 · 佛山 · 汕头 澄海',
+ clusterNote:'义乌=포장 종합·소량, 苍南=플로킹·종이함, 澄海=아크릴·플라스틱 함.',
+ price:'투명 甲片盒 ¥0.38~0.45 (1~10만개) · 穿戴甲 박스 ¥0.9 · 주얼리 박스 ¥0.78~6.8 · 목재함 ¥12~65',
+ moq:'1~10,000개 (LOGO 인쇄 1만개~)',
+ ex:{p:0.5,q:2000},
+ risk:['LOGO 인쇄 MOQ 1만개 — 재고 부담','색 로트차','부피로 운송비 상승(빈 박스)'],
+ checks:['인쇄 정합·색(로고), 경첩·자석 강도','내부 스크래치·먼지','압축 강도(택배)','내수성(종이함)','수량·포장 단위'],
+ ev:['义乌购 「透明美甲盒 甲片收纳」 ¥0.45(1개)/¥0.41(1만)/¥0.38(10만+) — 750개/箱 62×39×40cm 14.9kg (2025-07)','1688 「海外穿戴甲 包装盒 press on nails」 ¥0.9 (佛山鑫卓霖)','1688 「天地盖 纸盒」 ¥0.78, 「绒布 首饰盒」 ¥2, 「抽拉盒」 ¥4.9/500']}
+];
+
+/* 한국어 → 중국어 공정·재질 단어장 [ko, zh, kind] */
+const GLOSSARY = [
+ ['열벤딩','热弯','공정'],['레이저 커팅','激光切割','공정'],['연마·광택','抛光','공정'],['사출 성형','注塑','공정'],
+ ['도금','电镀','공정'],['백금 도금','电镀白金','공정'],['금 도금(골드필드)','包金','공정'],['빈티지 산화(에이징)','做旧','공정'],
+ ['면 가공(패싯)','车花','공정'],['로스트왁스 주조','倒模 铸造','공정'],['탈랍 주조 유리','脱蜡铸造','공정'],['블로잉 유리','吹制玻璃','공정'],
+ ['램프워킹(등공)','灯工','공정'],['에폭시 캐스팅','环氧树脂 浇筑','공정'],['수용성 레이스','水溶蕾丝','공정'],['자카드(提花)','提花','공정'],
+ ['원단+봉제 일괄','包工包料','공정'],['도면·사진 제작','来图定制','공정'],['패턴·샘플 제작','打版','공정'],['OEM·로고 부착','贴牌','공정'],
+ ['세팅·상감','镶嵌','공정'],['플로킹','植绒','공정'],
+ ['아크릴','亚克力','재질'],['아크릴 수지','PMMA','재질'],['유리섬유 강화 플라스틱','玻璃钢','재질'],['레진','树脂','재질'],
+ ['유리(리우리)','琉璃','재질'],['투명 수지(수류리)','水琉璃','재질'],['S925 실버','S925 纯银','재질'],['태은(산화 실버)','泰银','재질'],
+ ['티타늄 스틸','钛钢','재질'],['바로크 진주','巴洛克 珍珠','재질'],['담수 진주','淡水 珍珠','재질'],['터콰이즈','绿松石','재질'],
+ ['아마조나이트','天河石','재질'],['마그네사이트 염색석','菱镁矿','재질'],['블랙 오닉스','黑玛瑙','재질'],['플러시·파일','毛绒','재질'],
+ ['기모(가공)','加绒','재질'],['플리스','摇粒绒','재질'],['레이스 테이프','蕾丝花边','재질'],['코르셋 본(胶骨)','胶骨 鱼骨','재질'],
+ ['보닝(定型条)','定型条','재질'],['트위드','粗花呢','재질'],['벨벳','丝绒','재질'],['니트','针织','재질'],
+ ['스테인리스(냉간압연강)','冷轧钢','재질'],['용융아연 도금관','镀锌管','재질'],['젤 폴리시','甲油胶','재질'],['라인스톤','水钻','재질'],
+ ['벨벳지','绒布','재질'],
+ ['모듈 선반','模块置物架','형태'],['기둥(포스트)','立柱','형태'],['선반판','层板','형태'],['펙보드','洞洞板','형태'],
+ ['무타공','免打孔','형태'],['걸쇠(클립)','卡扣','형태'],['진열대','展示架','형태'],['트레이','托盘','형태'],
+ ['갓(라이트 쉐이드)','灯罩','형태'],['무드등','小夜灯','형태'],['테이블 램프','台灯','형태'],['랜턴(마등)','马灯','형태'],
+ ['캠핑 랜턴','露营灯','형태'],['프레스온 네일','穿戴甲','형태'],['네일 팁','甲片','형태'],['톱젤(封层)','封层','형태'],
+ ['캣아이','猫眼','형태'],['크로우 세팅 스톤','爪钻','형태'],['포인트백 스톤','尖底钻','형태'],['패키지 박스','包装盒','형태'],
+ ['플로팅 박스','悬浮盒','형태'],['하늘땅 뚜껑 박스','天地盖','형태'],['수납함','收纳盒','형태'],['주얼리 박스','首饰盒','형태'],
+ ['평저 카보숑','平底素面','형태'],['철선(터콰이즈 결)','铁线','형태'],['원광','原矿','형태'],['반지 석면(戒面)','戒面','형태'],
+ ['개별 OPP 포장','OPP 包装','형태'],
+ ['고자기질(터콰이즈 등급)','高瓷','분위기'],['매트·프로스트','磨砂','분위기']
+];
+
+const SENTENCES = [
+ ['최초 견적 요청','你好，这款我准备长期做，请发一下最新报价、起订量和交期。含税价还是不含税？'],
+ ['샘플 요청','可以先拿样品吗？样品费和运费多少？样品费大货返吗？'],
+ ['커스텀·LOGO','需要定制颜色/LOGO，起订量多少？打样费多少、几天出样？'],
+ ['소재·공정 확인','请确认材质、克重/厚度、镀层厚度（μm），并写进合同，出货按这个验收。'],
+ ['포장·선적자료','请发装箱资料：箱规、每箱数量、毛重/净重、单品包装尺寸和CBM。'],
+ ['검수 요청','出货前请按 AQL 2.5 抽检，拍视频确认，次品率超过3%请返工。'],
+ ['포장 요구','每个产品独立OPP袋+防潮纸，外箱五层瓦楞，箱外贴唛头（款号/数量/毛重）。'],
+ ['운송','走海运拼箱到釜山/仁川，请报FOB和CIF，并给装柜建议。'],
+ ['결제·인보이스','开增值税专票吗？开票点数多少？能走1688担保交易吗？'],
+ ['납기 지연','交期延后请提前3天通知，否则按合同扣款。']
+];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/\s+/g,'');
+let toastT;
+function showToast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 1700);
+}
+async function copyText(text, btn){
+  let ok = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok = true; }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    }catch(e){ ok = false; }
+  }
+  if(ok){
+    if(btn){
+      if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = '복사됨 ✓'; btn.classList.add('ok');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(()=>{ btn.textContent = btn.dataset.label; btn.classList.remove('ok'); }, 1300);
+    }
+    showToast('복사됨: ' + (text.length > 44 ? text.slice(0,44) + '…' : text));
+  }else{
+    showToast('복사 실패 — 길게 눌러 선택 복사하세요');
+  }
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = { q:'', cat:'all', item:'A2', kw:0, filters:new Set() };
+const G = { q:'', kind:'전체' };
+
+/* ============================================================
+   CONVERTER
+   ============================================================ */
+function renderQuick(){
+  $('#quickChips').innerHTML = QUICK.map(t => `<button type="button" class="chip" data-quick="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function renderCats(){
+  $('#catPills').innerHTML = CATS.map(c => `<button type="button" class="chip ${state.cat===c.k?'on':''}" data-cat="${c.k}" aria-pressed="${state.cat===c.k}">${esc(c.l)}</button>`).join('');
+}
+function renderFilters(){
+  $('#filterPills').innerHTML = FILTERS.map(f => `<button type="button" class="chip gold ${state.filters.has(f)?'on':''}" data-filter="${esc(f)}" aria-pressed="${state.filters.has(f)}">${esc(f)}</button>`).join('');
+}
+function itemMatches(it, q){
+  if(!q) return true;
+  const hay = norm([it.id, it.name, it.cn, it.trend.join(' '), it.kw.map(k=>k[0]+' '+k[1]).join(' '), it.cluster, it.price].join(' '));
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
+  return tokens.every(t => hay.includes(t));
+}
+function glossaryMatches(q){
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
+  if(!tokens.length) return [];
+  return GLOSSARY.filter(g => tokens.some(t => norm(g[0]).includes(t) || norm(g[1]).includes(t)));
+}
+function currentMatched(){
+  return ITEMS.filter(it => (state.cat==='all' || it.cat===state.cat) && itemMatches(it, state.q));
+}
+function renderGrid(){
+  const matched = currentMatched();
+  if(matched.length && !matched.some(it=>it.id===state.item)){
+    state.item = matched[0].id; state.kw = 0;
+  }
+  $('#itemGrid').innerHTML = matched.map(it =>
+    `<button type="button" class="item-btn ${it.id===state.item?'on':''}" data-item="${it.id}">
+      <span class="ib-id">${it.id} · ${esc((CATS.find(c=>c.k===it.cat)||{}).l||'')}</span>
+      <span class="ib-name">${esc(it.name)}</span>
+      <span class="ib-cn">${esc(it.cn)}</span>
+      <span class="ib-price">${esc(it.price.split(' / ')[0])}</span>
+    </button>`).join('');
+  // glossary strip
+  const gm = glossaryMatches(state.q);
+  const box = $('#glMatch'), list = $('#glMatchList');
+  if(state.q && gm.length){
+    box.classList.add('show');
+    list.innerHTML = gm.slice(0,14).map(g =>
+      `<span class="gm-item"><span class="gm-ko">${esc(g[0])}</span><span class="g-arrow">→</span><code>${esc(g[1])}</code><button type="button" class="mini-copy" data-copy="${esc(g[1])}">복사</button></span>`).join('');
+  }else{ box.classList.remove('show'); list.innerHTML=''; }
+  // empty
+  const em = $('#emptyMsg');
+  if(!matched.length){
+    em.style.display = 'block';
+    em.innerHTML = state.q
+      ? `“${esc(state.q)}”에 맞는 품목 카드가 없습니다. ${gm.length ? '위 <b>단어장 변환 결과</b>에서 단어를 골라 조합해 보세요.' : '03 공정·재질 단어장에서 소재·공정 단어를 골라 조합해 보세요.'}`
+      : '이 카테고리에 품목이 없습니다.';
+  }else{ em.style.display = 'none'; }
+  renderDetail(matched.length ? ITEMS.find(it=>it.id===state.item) : null);
+}
+function composeQuery(it){
+  const kw = it.kw[state.kw] ? it.kw[state.kw][0] : it.kw[0][0];
+  const f = FILTERS.filter(x=>state.filters.has(x));
+  return [kw, ...f].join(' ');
+}
+function renderDetail(it){
+  const d = $('#detail');
+  if(!it){ d.classList.add('hide'); return; }
+  d.classList.remove('hide');
+  $('#dId').textContent = it.id;
+  $('#dName').textContent = it.name;
+  $('#dCn').textContent = it.cn;
+  $('#dCluster').textContent = it.cluster;
+  $('#dClusterNote').textContent = it.clusterNote;
+  $('#dTrend').innerHTML = it.trend.map(t=>`<span>${esc(t)}</span>`).join('');
+  $('#dPrice').textContent = it.price;
+  $('#dMoq').textContent = it.moq;
+  $('#dRisk').innerHTML = it.risk.map(r=>`<li>${esc(r)}</li>`).join('');
+  $('#dChecks').innerHTML = it.checks.map(c=>`<li>${esc(c)}</li>`).join('');
+  $('#dEvidence').innerHTML = it.ev.map(e=>`<li>${esc(e)}</li>`).join('');
+  $('#dKw').innerHTML = it.kw.map((k,i)=>
+    `<div class="kw-row ${i===state.kw?'on':''}" data-kw="${i}" role="button" tabindex="0">
+      <div class="kw-main"><div class="kw-code">${esc(k[0])}</div><div class="kw-use">${esc(k[1])}</div></div>
+      <button type="button" class="mini-copy" data-copy="${esc(k[0])}">복사</button>
+    </div>`).join('');
+  updateCompose();
+}
+function updateCompose(){
+  const it = ITEMS.find(x=>x.id===state.item);
+  if(!it) return;
+  $('#composeText').textContent = composeQuery(it);
+  const title = $('#dKw'); if(title && title.children.length){ /* noop */ }
+}
+
+/* ============================================================
+   CHECKER
+   ============================================================ */
+const flags = new Set();
+const chk = { item:'A2', qty:100, price:32, rmb:201.57, usd:1353 };
+
+function initChecker(){
+  const sel = $('#chkItem');
+  sel.innerHTML = `<option value="">직접 입력 (프리셋 없음)</option>` + ITEMS.map(it => `<option value="${it.id}">${it.id} · ${esc(it.name)} (예시 ¥${it.ex.p}×${it.ex.q})</option>`).join('');
+  sel.value = 'A2';
+  applyPreset('A2', false);
+  $('#chkQty').value = chk.qty; $('#chkPrice').value = chk.price;
+  $('#chkRmb').value = chk.rmb; $('#chkUsd').value = chk.usd;
+  renderChecker();
+}
+function applyPreset(id, render=true){
+  chk.item = id || '';
+  flags.clear();
+  if(id){
+    const it = ITEMS.find(x=>x.id===id);
+    if(it){
+      chk.price = it.ex.p; chk.qty = it.ex.q;
+      $('#chkPrice').value = chk.price; $('#chkQty').value = chk.qty;
+      if(it.flags){ Object.keys(it.flags).forEach(k => flags.add(k)); }
+      selSet(id);
+    }
+  }else{ selSet(''); }
+  syncToggles();
+  if(render) renderChecker();
+}
+function selSet(id){ const sel=$('#chkItem'); if(sel.value!==id) sel.value=id; }
+function syncToggles(){
+  $$('#chkToggles .toggle').forEach(b=>{
+    const on = flags.has(b.dataset.flag);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true':'false');
+  });
+}
+function renderChecker(){
+  const price = parseFloat($('#chkPrice').value); const qty = parseFloat($('#chkQty').value);
+  const rmb = parseFloat($('#chkRmb').value) || 201.57; const usdRate = parseFloat($('#chkUsd').value) || 1353;
+  const p = isFinite(price) && price >= 0 ? price : 0;
+  const q = isFinite(qty) && qty >= 0 ? qty : 0;
+  const rmbTotal = p*q;
+  const krw = rmbTotal*rmb;
+  const usd = krw/usdRate;
+  const over = usd > 150;
+
+  // summary
+  const score = (flags.has('cosmetic')?3:0) + (flags.has('copyright')?3:0) + (flags.has('battery')?2:0) + (flags.has('stone')?1:0) + (over?1:0);
+  let vCls='v-good', vTxt='통관 리스크 낮음 — 기본 요건만 확인';
+  if(score >= 3){ vCls='v-danger'; vTxt='고위험 — 통관·판매 전 재검토'; }
+  else if(score >= 1){ vCls='v-warn'; vTxt='주의 — 확인 필요 ' + score + '건'; }
+  const fmt = n => (Math.round(n*100)/100).toLocaleString('ko-KR', {maximumFractionDigits:2});
+  $('#chkSummary').innerHTML =
+    `<div class="sum-nums">
+      <div><span>물품 합계 (¥)</span><b>¥${fmt(rmbTotal)}</b></div>
+      <div><span>원화 환산</span><b>₩${fmt(Math.round(krw))}</b></div>
+      <div><span>달러 환산</span><b class="usd">$${fmt(usd)}</b></div>
+      <div><span>$150 한도 대비</span><b>${usd>0 ? Math.round(usd/150*100) + '%' : '—'}</b></div>
+    </div>
+    <div class="verdict ${vCls}">${vTxt}</div>`;
+
+  // card ①
+  const c1State = over ? 'warn' : 'good';
+  const c1Pill = over ? '과세 대상' : '면세 범위';
+  const c1Body = over
+    ? `물품가격 <b>$${fmt(usd)}</b> (¥${fmt(rmbTotal)}) — <b>$150 초과</b>. 일반 수입신고 대상이며 목록통관(면세) 불가.`
+    : `물품가격 <b>$${fmt(usd)}</b> (¥${fmt(rmbTotal)}) — <b>$150 이하</b>. 물품가격 기준 면세 한도 안입니다.`;
+  const c1Act = `<b>대응</b> · 관세율은 HS코드별로 다릅니다(예시: 의류 13% / 잡화·유리 8% / 플라스틱 6.5%). 운송비 제외 물품가격 기준 · 판매 목적이면 목록통관 불가, 사업자 통관으로 관세+부가세 10%. 관세사·포워더에게 HS코드로 견적 요청.`;
+
+  const cards = [];
+  cards.push(card('①', '$150 면세 한도', c1State, c1Pill, c1Body, c1Act));
+
+  // ② cosmetic
+  const cos = flags.has('cosmetic');
+  cards.push(card('②', '화장품 — 未备案 젤', cos?'danger':'good', cos?'화장품 리스크':'해당 없음',
+    cos ? `젤·폴리시·크림 등은 <b>화장품</b>입니다. 화장품법상 책임판매업·품목보고 대상이며, 중국 내수용 <code>未备案</code> 제품은 통관 불가 사례가 있고 미등록 수입·판매는 위법 소지가 있습니다.`
+        : `화장품 항목을 체크하지 않았습니다. 젤·폴리시·크림·일부 접착제가 포함되면 체크하세요.`,
+    cos ? `<b>대응</b> · 국내 유통사 제품 사용, 또는 프레스온·파츠·패키지 중심으로 전환.` : `<b>대응</b> · 해당 없음.`));
+
+  // ③ KC
+  const bat = flags.has('battery');
+  cards.push(card('③', 'KC 인증 — 충전식·배터리', bat?'warn':'good', bat?'KC·배터리 확인':'해당 없음',
+    bat ? `충전식 조명·랜턴 등 배터리 내장 전기용품은 <b>KC 안전확인 대상 여부</b>와 인증번호 실물 확인이 필요합니다. 리튬배터리는 항공 운송 서류(<code>UN38.3</code>·<code>MSDS</code>)와 특송사 스크리닝이 필요합니다.`
+        : `배터리·충전식 항목을 체크하지 않았습니다. 전동·전열·충전식 제품이면 체크하세요.`,
+    bat ? `<b>대응</b> · 공장에 KC 인증번호·배터리 용량(mAh)·UN38.3 서류 요청, 샘플 실물 라벨 확인.` : `<b>대응</b> · 해당 없음.`));
+
+  // ④ stone
+  const st = flags.has('stone');
+  cards.push(card('④', '천연 vs 염색석 · S925', st?'warn':'good', st?'천연·소재 확인':'해당 없음',
+    st ? `터콰이즈: <code>科技松</code>·<code>菱镁矿</code> 염색석이 <code>绿松石</code>으로 유통되는 경우가 있고 가격차가 10~30배입니다. S925: 도금·합금을 실버로 속이는 경우가 많아 각인·중량(g) 실측이 필요합니다(은 시세×중량 = 원가 하한). 진주·마노도 모조·염색 표기 주의.`
+       : `천연석·귀금속 항목을 체크하지 않았습니다. 원석·S925·진주가 포함되면 체크하세요.`,
+    st ? `<b>대응</b> · 천연은 감정서·공급자 서면 확인, S925는 중량 실측 + 시험성적서.` : `<b>대응</b> · 해당 없음.`));
+
+  // ⑤ copyright
+  const cr = flags.has('copyright');
+  cards.push(card('⑤', '저작권 — 캐릭터·브랜드 도안', cr?'danger':'good', cr?'저작권 리스크':'해당 없음',
+    cr ? `캐릭터·브랜드 로고·도안 OEM은 <b>저작권·상표 침해</b>입니다. 스티커·프레스온·패키지 인쇄까지 전 품목 해당.`
+       : `캐릭터·브랜드 도안 항목을 체크하지 않았습니다. 로고·캐릭터·스포츠팀 마크가 들어가면 체크하세요.`,
+    cr ? `<b>대응</b> · 도안은 자체 제작, 브랜드명·캐릭터 모티프 제거 후 발주.` : `<b>대응</b> · 해당 없음.`));
+
+  $('#chkCards').innerHTML = cards.join('');
+}
+function card(no, title, st, pill, body, act){
+  return `<div class="risk-card ${st}">
+    <div class="rc-top"><span class="rc-title">${no} ${title}</span><span class="rc-pill">${pill}</span></div>
+    <div class="rc-body">${body}</div>
+    <div class="rc-act">${act}</div>
+  </div>`;
+}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+const KINDS = ['전체','공정','재질','형태','분위기'];
+function renderKinds(){
+  $('#gKinds').innerHTML = KINDS.map(k=>`<button type="button" class="chip ${G.kind===k?'on':''}" data-kind="${k}" aria-pressed="${G.kind===k}">${k}</button>`).join('');
+}
+function renderGlossary(){
+  const q = norm(G.q);
+  const rows = GLOSSARY.filter(g => (G.kind==='전체' || g[2]===G.kind) && (!q || norm(g[0]).includes(q) || norm(g[1]).includes(q) || norm(g[2]).includes(q)));
+  $('#gList').innerHTML = rows.map(g =>
+    `<div class="g-row">
+      <span class="g-ko">${esc(g[0])}</span><span class="g-arrow">→</span><code>${esc(g[1])}</code>
+      <span class="g-kind">${esc(g[2])}</span>
+      <button type="button" class="mini-copy" data-copy="${esc(g[1])}">복사</button>
+    </div>`).join('');
+  $('#gEmpty').style.display = rows.length ? 'none' : 'block';
+}
+
+/* ============================================================
+   SENTENCES
+   ============================================================ */
+function renderSentences(){
+  $('#sentList').innerHTML = SENTENCES.map((s,i)=>
+    `<div class="sent-row">
+      <span class="sent-ko">${esc(s[0])}</span>
+      <span class="sent-zh">${esc(s[1])}</span>
+      <button type="button" class="mini-copy" data-copy="${esc(s[1])}">복사</button>
+    </div>`).join('');
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener('click', e => {
+  // copy first
+  const cp = e.target.closest('[data-copy]');
+  if(cp){ e.stopPropagation(); copyText(cp.dataset.copy, cp); return; }
+
+  const quick = e.target.closest('[data-quick]');
+  if(quick){ state.q = quick.dataset.quick; $('#q').value = state.q; state.kw = 0; renderGrid(); return; }
+
+  const cat = e.target.closest('[data-cat]');
+  if(cat){ state.cat = cat.dataset.cat; state.kw = 0; renderCats(); renderGrid(); return; }
+
+  const flt = e.target.closest('[data-filter]');
+  if(flt){
+    const f = flt.dataset.filter;
+    if(state.filters.has(f)) state.filters.delete(f); else state.filters.add(f);
+    renderFilters(); updateCompose(); return;
+  }
+
+  const itb = e.target.closest('[data-item]');
+  if(itb){ state.item = itb.dataset.item; state.kw = 0; renderGrid(); const d=$('#detail'); if(d) d.scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
+
+  const kw = e.target.closest('[data-kw]');
+  if(kw){ state.kw = parseInt(kw.dataset.kw,10) || 0; renderDetail(ITEMS.find(x=>x.id===state.item)); return; }
+
+  const kind = e.target.closest('[data-kind]');
+  if(kind){ G.kind = kind.dataset.kind; renderKinds(); renderGlossary(); return; }
+
+  const tg = e.target.closest('#chkToggles .toggle');
+  if(tg){
+    const f = tg.dataset.flag;
+    if(flags.has(f)) flags.delete(f); else flags.add(f);
+    syncToggles(); renderChecker(); return;
+  }
+});
+document.addEventListener('keydown', e => {
+  if((e.key==='Enter' || e.key===' ') && e.target.matches && e.target.matches('[data-kw]')){
+    e.preventDefault(); e.target.click();
+  }
+});
+$('#q').addEventListener('input', e => { state.q = e.target.value; state.kw = 0; renderGrid(); });
+$('#gq').addEventListener('input', e => { G.q = e.target.value; renderGlossary(); });
+$('#chkItem').addEventListener('change', e => { applyPreset(e.target.value); });
+['chkQty','chkPrice','chkRmb','chkUsd'].forEach(id => {
+  $('#'+id).addEventListener('input', () => { renderChecker(); });
+});
+$('#copyCompose').addEventListener('click', e => {
+  const text = $('#composeText').textContent;
+  if(text) copyText(text, e.currentTarget);
+});
+
+/* INIT */
+renderQuick(); renderCats(); renderFilters(); renderGrid();
+initChecker();
+renderKinds(); renderGlossary();
+renderSentences();
+</script>
+</body>
+</html>
