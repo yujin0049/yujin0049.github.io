@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATELIER SOURCING — Exacting Sourcing Desk for Global Buyers · Global Edition</title>
-<meta name="description" content="Modular shelving &amp; mushroom lamps in Zhongshan, couture corsets in Guangzhou, onyx signets in Shenzhen, handmade press-ons in Lianyungang. From 1688 bulk orders to small atelier posts on Xiaohongshu, Xianyu and Instagram — an 8-point genuine-factory check, a USD landed-cost calculator with US $800 de minimis, and an anonymous sourcing request form.">
-<meta property="og:title" content="ATELIER SOURCING — Exacting Sourcing Desk · Global Edition">
-<meta property="og:description" content="If your taste is exacting, your sourcing should be too. Four-taste sourcing map · 8-point factory check · USD landed-cost calculator · anonymous sourcing request.">
+<title>ATELIER SOURCING — 1-Item Factory Verification &amp; Current Landed Cost Brief · Global Edition</title>
+<meta name="description" content="Modular shelving &amp; mushroom lamps in Zhongshan, couture corsets in Guangzhou, onyx signets in Shenzhen, handmade press-ons in Lianyungang. A flat-fee 1-Item Factory vs Middleman Verification &amp; Current Landed Cost Brief, an 8-point genuine-factory check, a USD landed-cost calculator under current customs rules (US de minimis suspended · EU €3 low-value duty · UK £135 relief) and an anonymous sourcing request form.">
+<meta property="og:title" content="ATELIER SOURCING — 1-Item Factory Verification &amp; Landed Cost Brief · Global Edition">
+<meta property="og:description" content="If your taste is exacting, your sourcing should be too. Flat-fee 1-item supplier verification &amp; current landed-cost brief · four-taste sourcing map · 8-point factory check · USD landed-cost calculator · anonymous sourcing request.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yujin0049.github.io/atelier-sourcing/en/">
 <link rel="canonical" href="https://yujin0049.github.io/atelier-sourcing/en/">
@@ -78,9 +78,9 @@ a{color:inherit}
 .brand b{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.16em}
 .brand span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim-2);text-transform:uppercase}
 .top-right{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex:1;min-width:0}
-nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none;min-width:0}
 nav::-webkit-scrollbar{display:none}
-nav a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent;text-transform:uppercase}
+nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent;text-transform:uppercase}
 nav a:hover,nav a:focus-visible{color:var(--cream);border-color:var(--rose)}
 .lang{flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--cream);text-decoration:none;border:1px solid var(--line-2);padding:5px 11px;border-radius:999px;white-space:nowrap;transition:border-color .16s ease,color .16s ease}
 .lang:hover,.lang:focus-visible{border-color:var(--rose);color:var(--rose-2)}
@@ -265,7 +265,28 @@ section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
 .freight p{margin:0;font-size:12px;line-height:1.7;color:var(--dim)}
 .freight p b{color:var(--cream-2);font-weight:500}
 
-/* ── REQUEST (section 04) ── */
+/* ── BRIEF / CHECKOUT (section 04) ── */
+.offer{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+.offer-list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.offer-list li{display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.75;color:var(--cream-2)}
+.offer-list li .n{font-family:var(--display);font-style:italic;font-size:26px;color:var(--rose-2);line-height:1.05}
+.offer-list li b{color:var(--cream);font-weight:500}
+.offer-list li small{display:block;color:var(--dim);font-size:12px;line-height:1.65;margin-top:3px}
+.checkout{border:1px solid var(--rose);background:linear-gradient(160deg,rgba(201,141,147,.16),rgba(11,9,8,.25) 55%,rgba(95,140,124,.12));padding:34px 32px;border-radius:var(--radius);display:flex;flex-direction:column;gap:13px}
+.checkout h3{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.3;letter-spacing:-.015em;margin:0}
+.checkout p{margin:0;font-size:13px;line-height:1.78;color:var(--cream-2)}
+.checkout p b{color:var(--cream);font-weight:500}
+.checkout .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim)}
+.checkout .price-line b{font-family:var(--display);font-size:27px;color:var(--cream);letter-spacing:0;font-weight:500}
+.buy-stack{display:grid;gap:9px}
+.buy-stack .btn{justify-content:space-between;width:100%;padding:14px 18px;font-size:11.5px;text-align:left}
+.checkout .or{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim-2);text-transform:uppercase}
+.checkout .or::before,.checkout .or::after{content:"";flex:1;height:1px;background:var(--line)}
+.checkout .note{font-size:12px;color:var(--dim);line-height:1.7}
+.brief-not{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:12px;color:var(--dim-2)}
+.brief-not span b{color:var(--dim);font-weight:500}
+
+/* ── REQUEST (section 05) ── */
 .req{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .req-main{border:1px solid var(--rose);background:linear-gradient(155deg,rgba(201,141,147,.16),rgba(11,9,8,.2) 55%,rgba(95,140,124,.12));padding:42px 40px;position:relative;overflow:hidden}
 .req-main::after{content:"SOURCE";position:absolute;right:-10px;bottom:-38px;font-family:var(--display);font-size:150px;letter-spacing:.02em;color:rgba(239,231,218,.045);pointer-events:none}
@@ -319,7 +340,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
-  .hero-aside{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:28px;grid-template-columns:repeat(3,1fr)}
+  .hero-aside{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:28px;grid-template-columns:repeat(2,1fr)}
   .card-grid{grid-template-columns:1fr;gap:28px}
   .calc{grid-template-columns:1fr}
   .calc-form{border-right:0;border-bottom:1px solid var(--line)}
@@ -327,6 +348,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
   .freight>div:nth-child(2){border-right:0}
   .freight>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .req{grid-template-columns:1fr}
+  .offer{grid-template-columns:1fr}
   .sources{columns:1}
 }
 @media (max-width:680px){
@@ -372,7 +394,8 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
         <a href="#map">01 Sourcing Map</a>
         <a href="#factory">02 Factory Check</a>
         <a href="#calc">03 Landed Cost</a>
-        <a href="#request">04 Request</a>
+        <a href="#brief">04 Verify</a>
+        <a href="#request">05 Request</a>
         <a href="#sources">Sources</a>
       </nav>
       <a class="lang" href="../" hreflang="ko" lang="ko" aria-label="Korean version">KR</a>
@@ -402,16 +425,26 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
           The gap is not the cost — it is whether you hold <b>the factory price list</b>.
           The middleman margin is what we cut out.
         </p>
+        <p class="lead" style="margin-bottom:22px">
+          <b>Before you pay a supplier, verify the one you are about to trust.</b> The core service is the
+          <b>1-Item Factory vs. Middleman Verification &amp; Current Landed Cost Brief</b> — one supplier checked on the
+          record, one item priced all-in under the customs rules in force today.
+        </p>
         <div class="cta-row">
-          <a class="btn" href="#request">Start a sourcing request <span class="arrow">→</span></a>
-          <a class="btn ghost" href="#calc">Run the landed cost first <span class="arrow">↓</span></a>
+          <a class="btn" href="#brief">Start a 1-item verification <span class="arrow">→</span></a>
+          <a class="btn ghost" href="../../1688-keyword-tool/en/">Free 1688 keyword &amp; duty checker <span class="arrow">↗</span></a>
         </div>
         <p class="mono" style="font-size:10.5px;letter-spacing:.05em;color:var(--dim-2);margin:16px 0 0;line-height:1.9">
-          No quote without the price list · Comment or chat the single word “source” — start with the cost comparison
+          No quote without the price list · Fixed-fee brief · <a href="#calc" style="color:var(--rose-2)">run the landed cost first ↓</a>
         </p>
       </div>
 
       <aside class="hero-aside" aria-label="Key numbers">
+        <div class="stat">
+          <span class="k">Core service</span>
+          <div class="v">1<small>item · 1 supplier · fixed fee</small></div>
+          <p>1-Item Factory vs. Middleman Verification &amp; Current Landed Cost Brief — a written verdict on whether your supplier is the factory, and what the item costs landed under today's customs rules.</p>
+        </div>
         <div class="stat">
           <span class="k">Style keyword → Process keyword</span>
           <div class="v">+40<small>%</small></div>
@@ -419,8 +452,8 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
         </div>
         <div class="stat">
           <span class="k">US de minimis · Section 321</span>
-          <div class="v">$800<small>≤ $800 duty-free</small></div>
-          <p>Per recipient, per day. Above it, the full CIF value is dutiable · EU import VAT from €0 · UK duty relief under £135.</p>
+          <div class="v">Suspended<small>all countries · since 29 Aug 2025</small></div>
+          <p>Commercial parcels no longer enter duty-free at $800 or less: an entry is required and duty applies (verified 19 Dec 2026; statutory repeal 1 Jul 2027) · EU: €3 flat duty per item line from 1 Jul 2026 · UK: £135 duty relief still in force.</p>
         </div>
         <div class="stat">
           <span class="k">Lianyungang handmade nail OEM</span>
@@ -586,7 +619,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
               <li><b>Measured size charts</b> — even Baima runs small. Get S–XL measurements in cm documented in chat.</li>
               <li><b>Fibre content (成分)</b> — ask explicitly for poly, lace and fur percentages. “Mink / fur” wording may not match the real material (or whether it is faux).</li>
               <li><b>Re-order colour shift</b> — Shisanhang and Shahe change fabric and dye lots between batches. Inspect every run.</li>
-              <li><b>Duty</b> — apparel and footwear carry high duty rates; above the de minimis the full value is taxed. Run it through the landed cost calculator.</li>
+              <li><b>Duty</b> — apparel and footwear carry high duty rates, and the US $800 de minimis is suspended: duty is assessed on the full CIF value from the first dollar. Run it through the landed cost calculator.</li>
               <li><b>No brand logos or character copies</b> — replicating luxury logos or artwork is a customs and copyright risk. Go with your own label and trims.</li>
             </ul>
 
@@ -771,7 +804,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
 
     </div>
 
-    <p class="note" style="margin-top:22px"><b>Price basis</b> — ¥ prices are from H2 2026 public 1688 wiki pages, factory listings and market data; USD conversions at ¥7.28 = US$1 (reference rate, 18 Dec 2026). Actual prices vary with quantity, process, FX and timing, and are re-confirmed at quote time.</p>
+    <p class="note" style="margin-top:22px"><b>Price basis</b> — ¥ prices are from H2 2026 public 1688 wiki pages, factory listings and market data; USD conversions at ¥7.28 = US$1 (reference rate, 18 Dec 2026). Actual prices vary with quantity, process, FX and timing, and are re-confirmed at quote time. Customs rules verified 19 Dec 2026 (see Sources 19–25).</p>
   </div>
 </section>
 
@@ -866,7 +899,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       <div>
         <p class="eyebrow">03 <span class="dot">—</span> Landed Cost Calculator · USD</p>
         <h2><i>Landed</i> cost calculator</h2>
-        <p>Turn a CNY factory price into a <b>per-unit landed cost in USD</b> — China domestic shipping, agent fee, international freight, duty and import VAT included — with a live <b>US Section 321 ($800 de minimis)</b> check. Default FX: ¥7.28 per US$1.</p>
+        <p>Turn a CNY factory price into a <b>per-unit landed cost in USD</b> — China domestic shipping, agent fee, international freight, duty and import VAT included — under the low-value rules in force on <b>19 Dec 2026</b>: the <b>US de minimis exemption is suspended</b> (every commercial parcel is dutiable), the <b>EU charges a €3 flat duty per item line up to €150</b>, and the <b>UK £135 duty relief</b> is still in force. Default FX: ¥7.28 per US$1.</p>
       </div>
       <div class="sec-no" aria-hidden="true">03</div>
     </div>
@@ -908,25 +941,28 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
             <label for="clearance">Customs brokerage / clearance (US$)</label>
             <input id="clearance" type="number" min="0" step="1" value="0" inputmode="numeric">
           </div>
+          <div class="field full">
+            <label>Destination market <small>low-value rules verified 19 Dec 2026</small></label>
+            <div class="seg" id="destSeg" role="group" aria-label="Destination market">
+              <button type="button" data-dest="us" aria-pressed="true">United States</button>
+              <button type="button" data-dest="eu" aria-pressed="false">European Union</button>
+              <button type="button" data-dest="uk" aria-pressed="false">United Kingdom</button>
+              <button type="button" data-dest="other" aria-pressed="false">Other market</button>
+            </div>
+          </div>
           <div class="field">
             <label for="vatRate">Import VAT / GST (%) <small>US 0% · EU/UK 19–20%</small></label>
             <input id="vatRate" type="number" min="0" step="0.1" value="0" inputmode="decimal">
           </div>
-          <div class="field full">
-            <label>Duty rate (%) <small>Example rates — actual depends on HS/HTS code &amp; origin</small></label>
-            <div class="seg" id="dutySeg" role="group" aria-label="Duty rate presets">
-              <button type="button" data-duty="0" aria-pressed="false">0% Duty-free</button>
-              <button type="button" data-duty="5" aria-pressed="true">5% General goods</button>
-              <button type="button" data-duty="12" aria-pressed="false">12% Apparel &amp; textile</button>
-            </div>
-            <input id="duty" type="number" min="0" step="0.1" value="5" aria-label="Custom duty rate (%)" style="margin-top:10px" inputmode="decimal">
+          <div class="field" id="euLinesField" style="display:none">
+            <label for="euLines">EU item lines <small>€3 flat duty per declared line</small></label>
+            <input id="euLines" type="number" min="1" step="1" value="1" inputmode="numeric">
           </div>
           <div class="field full">
-            <label>Import route</label>
-            <div class="seg" id="modeSeg" role="group" aria-label="Import route">
-              <button type="button" data-mode="personal" aria-pressed="true">US Section 321 · de minimis ≤ $800</button>
-              <button type="button" data-mode="business" aria-pressed="false">Standard entry · no de minimis</button>
-            </div>
+            <label for="duty">Duty rate (%) <small id="dutyHint">China-origin add-on, on top of the HTS MFN rate</small></label>
+            <div class="seg" id="dutySeg" role="group" aria-label="Duty rate presets"></div>
+            <input id="duty" type="number" min="0" step="0.1" value="12.5" aria-label="Custom duty rate (%)" style="margin-top:10px" inputmode="decimal">
+            <span class="hint" id="dutyNote"></span>
           </div>
           <div class="field full">
             <label class="checkline"><input id="feeVat" type="checkbox"> Add 10% tax/VAT on the agent fee</label>
@@ -941,7 +977,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       <div class="calc-res" aria-live="polite">
         <span class="res-k">Estimated Landed Cost / Unit</span>
         <div class="res-big" id="resUnit">$0<small>/ unit</small></div>
-        <div class="badge exempt" id="resBadge">Duty-free</div>
+        <div class="badge taxed" id="resBadge">US · de minimis suspended — duty on the full CIF</div>
 
         <div class="break" id="resBreak">
           <div class="row"><span>Goods (¥ × qty ÷ FX)</span><span id="bGoods">$0.00</span></div>
@@ -950,7 +986,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
           <div class="row"><span>International freight</span><span id="bIntl">$0.00</span></div>
           <div class="row"><span>Inspection · packing · handling</span><span id="bInspect">$0.00</span></div>
           <div class="row"><span>Customs brokerage</span><span id="bClear">$0.00</span></div>
-          <div class="row"><span>Duty</span><span id="bDuty">$0.00</span></div>
+          <div class="row"><span>Duty / flat customs duty</span><span id="bDuty">$0.00</span></div>
           <div class="row"><span>Import VAT / GST</span><span id="bVat">$0.00</span></div>
           <div class="row total"><span>Total landed cost</span><span id="bTotal">$0.00</span></div>
           <div class="row unit"><span>Landed cost per unit</span><span id="bUnit">$0.00</span></div>
@@ -958,7 +994,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
 
         <div class="margin" id="resMargin">Enter a target retail price to preview your margin. (e.g. landed cost $3.05 → $29 retail = <b>89.5% margin</b>)</div>
 
-        <p class="note" style="margin-top:18px">De minimis is assessed on the <b>goods value (item price + China domestic shipping)</b>. Under the US Section 321 de minimis, a shipment valued at <b>$800 or less</b> (per recipient, per day) is normally free of duty and import tax; above $800 the <b>full CIF value (goods + international freight)</b> is dutiable — not just the excess. De minimis policy is subject to change — confirm current CBP rules. <b>EU:</b> import VAT applies from the first euro (IOSS for consignments ≤ €150), duty from €150. <b>UK:</b> VAT from £0, duty relief below £135. Duty rates shown are simplified examples; actual rates depend on HTS/HS classification, origin and destination. Estimate only (2026) — actual tax is set at the time of clearance.</p>
+        <p class="note" style="margin-top:18px"><b>Customs status verified 19 Dec 2026.</b> <b>US:</b> the $800 Section 321 de minimis exemption is suspended for all countries (since 29 Aug 2025; indefinite suspension written into CBP regulations on 24 Jun 2026) and is repealed by statute on 1 Jul 2027. Commercial parcels now need an informal or formal entry and pay duty on the <b>full CIF value</b> — China-origin goods carry the HTS MFN rate plus Section 301 duties: +12.5% forced-labour action (HTS 9903.05.31, since 24 Jul 2026) and +7.5% (List 4A) or +25% (Lists 1–3) where the code is listed. <b>EU:</b> import VAT from €0 (IOSS ≤ €150); the €150 duty exemption was abolished on 1 Jul 2026 and a temporary €3 flat duty per declared item line applies to B2C consignments ≤ €150 until 1 Jul 2028; above €150 the normal tariff applies. <b>UK:</b> VAT from £0; duty relief under £135 is still in force, removal scheduled by Oct 2028. The €150 / £135 threshold checks use goods value = item price + China domestic shipping (international freight excluded), converted at €1 = US$1.0704 and £1 = US$1.2796 (18 Dec 2026). Duty rates here are examples — the actual rate depends on HTS/HS code, origin and any exclusion; the 2026 US–China truce and a proposed Section 301 excess-capacity tariff remain unsettled. Estimate only, not customs or legal advice: rules change and the final amount is set at clearance — confirm with a licensed customs broker and the official tariff (USITC HTS · EU TARIC / Access2Markets · UK Trade Tariff) before you commit.</p>
       </div>
     </div>
 
@@ -976,8 +1012,57 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
         <p><b>25–40+ days</b> port to port; billed per CBM (W/M) with a <b>minimum 1 CBM or 1 RT</b>; destination THC and clearance extra. For bulky objects and furniture above ~1–2 CBM.</p>
       </div>
       <div>
-        <h5>De minimis &amp; VAT</h5>
-        <p><b>US</b> $800 / recipient / day (Section 321) · <b>EU</b> VAT from €0, IOSS ≤ €150, duty from €150 · <b>UK</b> VAT from £0, duty relief &lt; £135 · elsewhere, check local rules.</p>
+        <h5>Low-value rules · 19 Dec 2026</h5>
+        <p><b>US</b> de minimis suspended — every commercial parcel dutiable · <b>EU</b> VAT from €0; €3 flat duty per item line ≤ €150 (1 Jul 2026 – 1 Jul 2028) · <b>UK</b> VAT from £0, duty relief &lt; £135 still in force (removal by Oct 2028) · elsewhere, check local rules.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brief">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">04 <span class="dot">—</span> The Core Service · Fixed Fee</p>
+        <h2><i>One</i> item. One supplier. Verified before you pay.</h2>
+        <p>The <b>1-Item Factory vs. Middleman Verification &amp; Current Landed Cost Brief</b> is the core of this desk. Send one item and the supplier you are about to order from. You get a written verdict on whether that supplier is the source factory or a middleman, and what the item really costs landed under the customs rules in force today.</p>
+      </div>
+      <div class="sec-no" aria-hidden="true">04</div>
+    </div>
+
+    <div class="offer">
+      <div>
+        <p class="block-label">What arrives in the brief</p>
+        <ol class="offer-list">
+          <li><span class="n">01</span><div><b>Supplier identity check</b> — business licence scope (营业执照), 经营模式, 实力商家 / 源头工厂 · 找工厂 profile completeness, 车间动态 / VR / production-line footage, 小黄标. <small>Factory, trader, or “not enough public evidence to say” — stated plainly.</small></div></li>
+          <li><span class="n">02</span><div><b>Factory-vs-middleman scorecard</b> — the 8-point check applied to your one supplier: process-keyword fit, ★4+ factory card, Wangwang reply time, 哇噢定制 terms, 万采万链 production sheet, 30/70 terms, sample policy, transparency.</div></li>
+          <li><span class="n">03</span><div><b>Price check</b> — the quoted unit price against the 2026 cluster benchmark (¥ / unit) for that process and material.</div></li>
+          <li><span class="n">04</span><div><b>Current landed cost, line by line (USD)</b> — China domestic shipping, agent fee, freight, duty and VAT under the rules verified on <b>19 Dec 2026</b>: US de minimis suspended (HTS MFN + Section 301), EU €3 flat duty per item line ≤ €150 + VAT from €0, UK £135 duty relief still in force. <small>Rates move — confirm the final figure with your customs broker.</small></div></li>
+          <li><span class="n">05</span><div><b>Verdict &amp; next three questions</b> — Factory ✔ / Middleman ✖ / Not enough evidence, plus the exact questions to send the supplier before you pay anything.</div></li>
+        </ol>
+        <div class="brief-not">
+          <span><b>Not</b> an order placement or a buying agent</span>
+          <span><b>Not</b> a quality or authenticity guarantee</span>
+          <span><b>No</b> bank details or legal names</span>
+        </div>
+      </div>
+
+      <div class="checkout" id="checkout">
+        <p class="eyebrow" style="margin:0">Checkout</p>
+        <h3>1-Item Verification &amp; Landed Cost Brief</h3>
+        <div class="price-line"><b>Fixed fee</b> · one item · one supplier · written brief in USD</div>
+        <p>Start with the anonymous form: send the item and the supplier link. We confirm the scope and the flat fee first, then send your payment link 1:1 — <b>no payment is taken on this site</b>.</p>
+        <div class="buy-stack">
+          <a class="btn" href="https://tally.so/r/6DkWyY" target="_blank" rel="noopener">Request the brief <span class="arrow">↗</span></a>
+        </div>
+        <div class="or">Digital kits · instant download</div>
+        <div class="buy-stack">
+          <!-- GUMROAD_URL_TBD: product URLs confirmed 2026-12-19 (store yujinspire67.gumroad.com). Both products are Unpublished until the PayPal payout method is connected and Publish is clicked; the links become live at that moment. Update href if the slug changes. -->
+          <a class="btn ghost" href="https://yujinspire67.gumroad.com/l/atelier-sourcing-master-db" target="_blank" rel="noopener" data-gumroad="unpublished">$12 · 4-Taste 1688 Factory Keyword &amp; Cost DB <span class="arrow">↗</span></a>
+          <a class="btn ghost" href="https://yujinspire67.gumroad.com/l/atelier-sourcing-master-db-bundle" target="_blank" rel="noopener" data-gumroad="unpublished">$19 · Master DB + AI Sourcing Prompt Pack <span class="arrow">↗</span></a>
+        </div>
+        <p class="note"><b>Gumroad checkout is in final setup.</b> These two links go live the moment the store is published (PayPal payout connection → Publish). Until then, order the same kits through the form and we send a payment link. For the verification brief, the <b>Tally form is the fastest route</b>.<br>
+        Free checker: <a href="../../1688-keyword-tool/en/" style="color:var(--rose-2)">1688 process-keyword converter &amp; current-duty checker</a> — no signup, runs in your browser.</p>
       </div>
     </div>
   </div>
@@ -987,11 +1072,11 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">04 <span class="dot">—</span> Sourcing Request</p>
+        <p class="eyebrow">05 <span class="dot">—</span> Sourcing Request</p>
         <h2><i>Demande</i> Sourcing request &amp; quote</h2>
         <p>A photo and a link are enough. From 1688 and Taobao bulk lines to <b>a single post by a small independent atelier on Xiaohongshu, Xianyu or Instagram</b> — all come through the same desk. We start from <b>the factory price before any middleman margin</b> and build the quote from there — no quote without the price sheet first.</p>
       </div>
-      <div class="sec-no" aria-hidden="true">04</div>
+      <div class="sec-no" aria-hidden="true">05</div>
     </div>
 
     <div class="req">
@@ -1004,6 +1089,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
           <a class="btn ghost" href="#request" onclick="if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();return false;}window.open('https://tally.so/r/6DkWyY','_blank');return false;">Open anonymous 1:1 chat <span class="arrow">→</span></a>
         </div>
         <p style="font-size:13px;color:var(--dim);margin-top:-8px">Google Forms works too — <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwL98bnTO4Tnix_krZpbu3GE9ScV1SarPryprKhiffmkSoow/viewform" target="_blank" rel="noopener" style="color:var(--rose-2)">Request form (link entry)</a></p>
+        <p style="font-size:13px;color:var(--dim);margin-top:8px">Want the <a href="#brief" style="color:var(--rose-2)">1-Item Verification &amp; Landed Cost Brief</a> or the digital kits? <a href="#checkout" style="color:var(--rose-2)">Checkout →</a></p>
         <ol class="req-steps">
           <li><span><b>Send</b> — item, reference link (or photos), target quantity, size, colour, reply channel</span></li>
           <li><span><b>Three-factory quote</b> — landed cost sheet incl. unit price, MOQ, sample fee, lead time, freight, duty</span></li>
@@ -1054,7 +1140,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       </details>
       <details>
         <summary>How much duty and tax will I pay?</summary>
-        <p>Under the US Section 321 de minimis, a shipment with a goods value of <b>$800 or less</b> (per recipient, per day) is normally duty- and tax-free. Above $800, duty and import tax apply to the <b>full CIF value (goods + international freight)</b> — not only the excess. Duty rates vary by HTS code (general merchandise often around 0–5%; apparel and footwear can be much higher). In the EU, import VAT applies from the first euro (IOSS ≤ €150); in the UK, VAT applies from £0 with duty relief below £135. Estimate it in the <a href="#calc" style="color:var(--rose-2)">landed cost calculator</a> above. Rules change — confirm with your broker or customs.</p>
+        <p>It depends on the destination and the HTS/HS code — and the old rule of thumb has changed. In the <b>US</b>, the $800 de minimis exemption is suspended for all countries: commercial parcels of any value need an entry and pay duty on the <b>full CIF value</b>; China-origin goods carry the HTS MFN rate plus a <b>12.5% Section 301 forced-labour duty</b> (HTS 9903.05.31, since 24 Jul 2026) and, where the code is listed, another 7.5% (List 4A) or 25% (Lists 1–3). In the <b>EU</b>, import VAT applies from €0, and since 1 Jul 2026 a temporary <b>€3 flat duty per declared item line</b> applies to consignments up to €150 (until 1 Jul 2028); above €150 the normal tariff applies. In the <b>UK</b>, VAT applies from £0 and the <b>£135 duty relief</b> is still in force (removal scheduled by Oct 2028). Estimate it in the <a href="#calc" style="color:var(--rose-2)">landed cost calculator</a> above. Rules and rates change and the final amount is set at clearance — confirm with a licensed customs broker or the official tariff (USITC HTS · EU TARIC / Access2Markets · UK Trade Tariff) before ordering.</p>
       </details>
       <details>
         <summary>Can you source handmade maker pieces I saw on Xiaohongshu or Instagram?</summary>
@@ -1076,7 +1162,7 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:26px">
       <div>
-        <p class="eyebrow">Reference <span class="dot">—</span> facts as of 18 Dec 2026</p>
+        <p class="eyebrow">Reference <span class="dot">—</span> prices 18 Dec 2026 · customs 19 Dec 2026</p>
         <h2 style="font-size:clamp(22px,2.8vw,30px)">Sources &amp; price basis</h2>
       </div>
     </div>
@@ -1099,8 +1185,15 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       <li><span class="n">16</span>Live 1688 factory listings (2026.12): 中山市古镇 lighting factories · 东海县 press-on nail factories · 义乌 jewelry factories</li>
       <li><span class="n">17</span>1688 哇噢定制 entry rules &amp; technical service agreement (small-batch custom · 7-day dispatch · compensation terms)</li>
       <li><span class="n">18</span>1688 classification: 「无滤镜穿戴甲」 (industrial clusters: Jinhua machine-made &amp; value / Lianyungang handmade &amp; high-end / Guangzhou export &amp; European style)</li>
+      <li><span class="n">19</span>U.S. CBP — E-Commerce FAQs: indefinite suspension of de minimis for all modes and all countries; entry types (updated 6 Nov 2026) · <a href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" target="_blank" rel="noopener">link</a></li>
+      <li><span class="n">20</span>Federal Register — Indefinite Suspension of the De Minimis Exemption for Merchandise Arriving Through All Modes Other Than the International Postal Network (24 Jun 2026, doc. 2026-12670) · <a href="https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other" target="_blank" rel="noopener">link</a> / mail shipments &amp; delayed compliance to 20 Jan 2027 (22 Oct 2026, doc. 2026-21600) · <a href="https://www.federalregister.gov/documents/2026/10/22/2026-21600/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" target="_blank" rel="noopener">link</a></li>
+      <li><span class="n">21</span>USTR — Section 301 forced-labour action: +12.5% on China-origin goods, HTS 9903.05.31 (in force 24 Jul 2026; CBP CSMS #69326983) · <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887" target="_blank" rel="noopener">link</a> / Section 301 China Lists 1–4A (HTS ch. 99 note 20) &amp; USTR excess-capacity proposal of 3 Dec 2026 (comments to 5 Jan 2027)</li>
+      <li><span class="n">22</span>European Commission — Access2Markets: “EU applies €3 customs duty per item on low-value e-commerce consignments” (30 Jun 2026) · <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments" target="_blank" rel="noopener">link</a> / Council Regulation (EU) 2026/382 (11 Feb 2026; €3 per item, 1 Jul 2026 – 1 Jul 2028) · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32026R0382" target="_blank" rel="noopener">link</a></li>
+      <li><span class="n">23</span>GOV.UK / HMRC — “Reforming customs rules for low value imports” (updated 28 Oct 2026: £135 duty relief removal by Oct 2028 at the latest) · <a href="https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports" target="_blank" rel="noopener">link</a></li>
+      <li><span class="n">24</span>Official tariff lookups: USITC HTS (2026 Rev. 24) · EU TARIC / Access2Markets · UK Trade Tariff — confirm the HS/HTS rate before ordering.</li>
+      <li><span class="n">25</span>Reference FX (18 Dec 2026): €1 = US$1.0704 (ECB reference rate, 17 Dec) · £1 = US$1.2796 — used only for the €150 / £135 threshold checks.</li>
     </ol>
-    <p class="note" style="margin-top:22px">Figures on this page are reference values checked on 18 Dec 2026 against public sources and public 1688 pages. FX rates, prices and duty rates change; actual quotes and customs outcomes may differ. This page is not a recommendation to buy any particular product or a guarantee of profit.</p>
+    <p class="note" style="margin-top:22px">Prices on this page are reference values checked on 18 Dec 2026 against public sources and public 1688 pages; customs rules cited are as verified on 19 Dec 2026. FX rates, prices and duty rates change; actual quotes and customs outcomes may differ. This page is not a recommendation to buy any particular product, not a legal or customs determination, and not a guarantee of profit.</p>
   </div>
 </section>
 
@@ -1142,8 +1235,32 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
     return (neg ? '−$' : '$') + s;
   }
 
-  var state = { mode: 'personal' };
-  var DE_MINIMIS = 800; // US Section 321, USD per recipient per day
+  var state = { dest: 'us' };
+  /* Reference rates & low-value thresholds — verified 19 Dec 2026 (Sources 19–25) */
+  var EUR_USD = 1.0704;   // €1 = US$1.0704 (ECB reference rate, 17 Dec 2026)
+  var GBP_USD = 1.2796;   // £1 = US$1.2796 (18 Dec 2026)
+  var EU_LOW_EUR = 150;   // EU: intrinsic value ≤ €150 → temporary €3 flat duty per declared item line (1 Jul 2026 – 1 Jul 2028)
+  var EU_FLAT_EUR = 3;
+  var UK_LOW_GBP = 135;   // UK: duty relief below £135 still in force (removal by Oct 2028)
+  var VAT_DEFAULT = { us: 0, eu: 20, uk: 20, other: 0 };
+  var DUTY_PRESETS = {
+    us: [ ['12.5','+12.5% China base'], ['20','+20% List 4A + 12.5%'], ['37.5','+37.5% Lists 1–3 + 12.5%'], ['0','0% none'] ],
+    eu: [ ['5','5% General goods'], ['12','12% Apparel & textile'], ['0','0% Duty-free'] ],
+    uk: [ ['5','5% General goods'], ['12','12% Apparel & textile'], ['0','0% Duty-free'] ],
+    other: [ ['5','5% General goods'], ['12','12% Apparel & textile'], ['0','0% Duty-free'] ]
+  };
+  var DUTY_HINT = {
+    us: 'China-origin add-on, on top of the HTS MFN rate',
+    eu: 'HS code rate — % applies above €150 only',
+    uk: 'HS code rate — % applies above £135 only',
+    other: 'HS code rate — example presets'
+  };
+  var DUTY_NOTE = {
+    us: 'US numbers are Section 301 add-ons for China-origin goods, on top of the HTS Column 1 (MFN) rate: +12.5% forced-labour action (HTS 9903.05.31, 24 Jul 2026), +25% on Lists 1–3, +7.5% on List 4A. Check your HTS code on the USITC HTS — Section 232 goods and exclusions differ. The IEEPA tariffs ended 23 Feb 2026; the US–China truce and USTR’s proposed Section 301 excess-capacity tariff (up to 20% / 40%, comments to 5 Jan 2027) are not settled.',
+    eu: 'EU: goods value ≤ €150 → €3 flat duty per declared item line instead of the % rate (1 Jul 2026 – 1 Jul 2028); above €150 the normal tariff applies on the full CIF value. Import VAT applies from €0.',
+    uk: 'UK: goods value ≤ £135 → duty relief still in effect (removal scheduled by Oct 2028); above £135 the normal tariff applies on the full CIF value. VAT applies from £0.',
+    other: 'Check your destination’s de minimis and tariff rules with its customs authority.'
+  };
 
   function computeLanded(p){
     var fx = p.rateCny > 0 ? p.rateCny : 1;
@@ -1155,20 +1272,47 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
     var inspect = p.inspect;
     var clearance = p.clearance;
     var itemValue = goods + cnyShip;                   // goods value (item + China domestic shipping)
-    var taxableBase = itemValue + intl;                // CIF value
-    var exempt = (p.mode === 'personal') && (itemValue <= DE_MINIMIS);
-    var duty = 0, vat = 0;
-    if (!exempt) {
-      duty = taxableBase * p.duty / 100;
-      vat = (taxableBase + duty) * p.vatRate / 100;
+    var cif = itemValue + intl;                        // CIF value (goods + international freight)
+    var duty = 0, vat = 0, regime = '', badgeCls = 'taxed';
+    if (p.dest === 'us') {
+      /* De minimis suspended for all countries since 29 Aug 2025 — every commercial parcel is dutiable on full CIF */
+      duty = cif * p.duty / 100;
+      vat = (cif + duty) * p.vatRate / 100;
+      regime = 'US · de minimis suspended — duty on the full CIF ' + usd(cif);
+    } else if (p.dest === 'eu') {
+      if (itemValue / EUR_USD <= EU_LOW_EUR) {
+        duty = p.euLines * EU_FLAT_EUR * EUR_USD;
+        vat = (cif + duty) * p.vatRate / 100;
+        regime = 'EU ≤ €150 · €3 × ' + p.euLines + ' item line' + (p.euLines === 1 ? '' : 's') + ' = ' + usd(duty) + ' flat duty · VAT from €0';
+        badgeCls = 'exempt';
+      } else {
+        duty = cif * p.duty / 100;
+        vat = (cif + duty) * p.vatRate / 100;
+        regime = 'EU > €150 · standard duty on the full CIF ' + usd(cif);
+      }
+    } else if (p.dest === 'uk') {
+      if (itemValue / GBP_USD <= UK_LOW_GBP) {
+        duty = 0;
+        vat = cif * p.vatRate / 100;
+        regime = 'UK ≤ £135 · duty relief in effect (removal by Oct 2028) · VAT from £0';
+        badgeCls = 'exempt';
+      } else {
+        duty = cif * p.duty / 100;
+        vat = (cif + duty) * p.vatRate / 100;
+        regime = 'UK > £135 · standard duty on the full CIF ' + usd(cif);
+      }
+    } else {
+      duty = cif * p.duty / 100;
+      vat = (cif + duty) * p.vatRate / 100;
+      regime = 'Other market · standard duty on the full CIF ' + usd(cif) + ' — check local rules';
     }
     var total = goods + cnyShip + fee + feeTax + intl + inspect + clearance + duty + vat;
     var perUnit = p.qty > 0 ? total / p.qty : 0;
     return {
       goods: goods, cnyShip: cnyShip, fee: fee, feeTax: feeTax, intl: intl,
       inspect: inspect, clearance: clearance, itemValue: itemValue,
-      taxableBase: taxableBase, exempt: exempt, duty: duty, vat: vat,
-      total: total, perUnit: perUnit
+      cif: cif, duty: duty, vat: vat, total: total, perUnit: perUnit,
+      regime: regime, badgeCls: badgeCls
     };
   }
 
@@ -1177,21 +1321,14 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
       cny: num('cny'), qty: num('qty'), rateCny: num('rateCny'),
       cnyShip: num('cnyShip'), intlShip: num('intlShip'), feePct: num('feePct'),
       inspect: num('inspect'), clearance: num('clearance'), duty: num('duty'),
-      vatRate: num('vatRate'), feeVat: document.getElementById('feeVat').checked, mode: state.mode
+      vatRate: num('vatRate'), feeVat: document.getElementById('feeVat').checked,
+      dest: state.dest, euLines: Math.max(1, Math.round(num('euLines')) || 1)
     };
     var r = computeLanded(p);
     document.getElementById('resUnit').innerHTML = usd(r.perUnit) + '<small>/ unit</small>';
     var badge = document.getElementById('resBadge');
-    if (r.exempt) {
-      badge.className = 'badge exempt';
-      badge.textContent = 'Duty-free · goods ' + usd(r.itemValue) + ' ≤ $800 · US Sec. 321 de minimis';
-    } else if (state.mode === 'personal') {
-      badge.className = 'badge taxed';
-      badge.textContent = 'Dutiable · goods ' + usd(r.itemValue) + ' > $800 · duty on full CIF value';
-    } else {
-      badge.className = 'badge taxed';
-      badge.textContent = 'Standard entry · no de minimis · duty & VAT/GST on full CIF';
-    }
+    badge.className = 'badge ' + r.badgeCls;
+    badge.textContent = r.regime;
     document.getElementById('bGoods').textContent = usd(r.goods);
     document.getElementById('bCnyShip').textContent = usd(r.cnyShip);
     document.getElementById('bFee').textContent = usd(r.fee + r.feeTax);
@@ -1213,29 +1350,47 @@ footer .fbrand small{display:block;font-family:var(--mono);font-size:9.5px;lette
     }
   }
 
-  ['cny','qty','rateCny','cnyShip','feePct','intlShip','inspect','clearance','duty','vatRate','sell'].forEach(function(id){
+  function renderDutyPresets(){
+    var list = DUTY_PRESETS[state.dest];
+    var seg = document.getElementById('dutySeg');
+    seg.innerHTML = list.map(function(x, i){
+      return '<button type="button" data-duty="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>';
+    }).join('');
+    var cur = String(num('duty'));
+    seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-duty') === cur ? 'true' : 'false'); });
+    document.getElementById('dutyHint').textContent = DUTY_HINT[state.dest];
+    document.getElementById('dutyNote').textContent = DUTY_NOTE[state.dest];
+  }
+
+  ['cny','qty','rateCny','cnyShip','feePct','intlShip','inspect','clearance','duty','vatRate','euLines','sell'].forEach(function(id){
     document.getElementById(id).addEventListener('input', render);
   });
   document.getElementById('feeVat').addEventListener('change', render);
 
-  document.querySelectorAll('#dutySeg button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('#dutySeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      document.getElementById('duty').value = btn.getAttribute('data-duty');
-      render();
-    });
+  document.getElementById('dutySeg').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-duty]');
+    if (!btn) return;
+    document.querySelectorAll('#dutySeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    document.getElementById('duty').value = btn.getAttribute('data-duty');
+    render();
   });
   document.getElementById('duty').addEventListener('input', function(){
     document.querySelectorAll('#dutySeg button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
   });
-  document.querySelectorAll('#modeSeg button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('#modeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      state.mode = btn.getAttribute('data-mode');
-      render();
-    });
+  document.getElementById('destSeg').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-dest]');
+    if (!btn) return;
+    var d = btn.getAttribute('data-dest');
+    state.dest = d;
+    document.querySelectorAll('#destSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    document.getElementById('euLinesField').style.display = (d === 'eu') ? '' : 'none';
+    document.getElementById('vatRate').value = VAT_DEFAULT[d];
+    document.getElementById('duty').value = DUTY_PRESETS[d][0][0];
+    renderDutyPresets();
+    render();
   });
 
+  renderDutyPresets();
   render();
 })();
 </script>
